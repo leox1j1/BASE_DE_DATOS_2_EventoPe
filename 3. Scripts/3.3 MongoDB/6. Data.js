@@ -5,7 +5,8 @@
 //   evento e: categoría ((e-1)%6)+1, lugar ((e-1)%8)+1, fecha 2026-02-01 20:00 + 8e días,
 //             CANCELADO si e%13=0, FINALIZADO si fecha < 2026-11-29, si no PROGRAMADO
 //   transacción t: cliente (t*7)%500+1, evento ((t-1)%40)+1, ANULADA si t%25=0,
-//             fecha 2026-01-05 08:00 + ((t*37)%320) días + ((t*13)%600) min
+//             fecha = día del evento 08:00 − (1 + (t*37) % min(60, 27+8e)) días + ((t*13)%600) min
+//             (siempre ANTES de su evento; corregido 03/12/2026)
 //   entrada j (1..800): transacción j (j<=600) o j-600; ANULADA si su transacción lo es;
 //             USADA si el evento está FINALIZADO y j%5<>0; si no VALIDA
 // Reglas de negocio que se respetan:
@@ -60,7 +61,10 @@ for (let e = 1; e <= 40; e++) {
 
 const trans = (t) => ({
   t, cliente: (t * 7) % 500 + 1, ev: ((t - 1) % 40) + 1, anulada: t % 25 === 0,
-  fecha: masMin(masDias(lima(2026, 1, 5, 8, 0), (t * 37) % 320), (t * 13) % 600)
+  // compra 1 a 60 días ANTES de su evento (nunca antes del 05/01/2026), de 08:00 a 18:00 (corregido 03/12/2026)
+  fecha: masMin(masDias(lima(2026, 2, 1, 8, 0),
+                        8 * (((t - 1) % 40) + 1) - (1 + (t * 37) % Math.min(60, 27 + 8 * (((t - 1) % 40) + 1)))),
+                (t * 13) % 600)
 });
 
 const entradas = [];

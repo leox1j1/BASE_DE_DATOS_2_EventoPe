@@ -15,7 +15,11 @@ contenedor de Cassandra).
 
 Fórmulas compartidas (transacción `t`, entrada `j`, evento `e`):
 - cliente de `t` = `(t*7) % 500 + 1`; evento de `t` = `(t-1) % 40 + 1`
-- fecha de `t` = 2026-01-05 08:00 + `(t*37) % 320` días + `(t*13) % 600` minutos (hora de Lima)
+- evento `e` se realiza el 2026-02-01 20:00 + `8e` días
+- fecha de `t` = día de su evento 08:00 − `(1 + (t*37) % min(60, 27+8e))` días + `(t*13) % 600` minutos
+  (hora de Lima): **siempre entre 1 y 60 días antes del evento** y nunca antes del 05/01/2026
+- registro del cliente `i` = 2025-01-05 + `i % 360` días (todo 2025: antes de cualquier compra)
+- verificado: las 600 fechas son idénticas en SQL, JavaScript y Python (corrección del 03/12/2026)
 - `t` ANULADA si `t % 25 = 0`; PENDIENTE si `t % 20 = 0`; si no PAGADA
 - entrada `j` pertenece a la transacción `j` (o `j-600`); zona `j % 3 + 1`
 - evento CANCELADO si `e % 13 = 0`; FINALIZADO si su fecha es anterior al 29/11/2026; si no PROGRAMADO

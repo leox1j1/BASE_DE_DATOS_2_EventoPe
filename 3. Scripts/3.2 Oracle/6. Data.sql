@@ -12,7 +12,17 @@
 --   comisión                     = 3%, 4% o 5% según MOD(t,3) -> plan 1, 2 o 3
 --   estado PG                    = ANULADA si MOD(t,25)=0; PENDIENTE si MOD(t,20)=0; si no PAGADA
 --   eventos CANCELADOS: 13, 26, 39 | PROGRAMADOS: 38, 40 | FINALIZADOS: el resto
+--   fecha de la compra/emisión   = día del evento (2026-02-01 + 8e) 08:00 − (1 + MOD(t*37, LEAST(60, 27+8e))) días
+--                                  + MOD(t*13, 600) minutos  -> siempre ANTES del evento (corregido 03/12/2026)
 -- Las transacciones PENDIENTES (24) no generan comprobante -> 576 comprobantes.
+--
+-- PARA VOLVER A CARGAR (esquema con datos), como eventope_owner, antes de este archivo:
+--   DELETE FROM auditoria_operacion; DELETE FROM reembolso; DELETE FROM liquidacion_organizador;
+--   DELETE FROM comprobante_pago; DELETE FROM comision_config; DELETE FROM usuario_interno;
+--   DELETE FROM rol; COMMIT;
+-- (DELETE y no TRUNCATE: TRUNCATE falla en tablas padre con llaves foráneas habilitadas)
+-- Después, para la liquidación 34 (evento 37), volver a ejecutar la prueba exitosa de
+-- "4. Procedure_Functions.sql".
 --
 -- DÓNDE EJECUTAR: SQL Developer, conexión "eventope_owner", F5 (script completo).
 -- Volúmenes esperados: rol 5, usuario_interno 12, comision_config 3,
@@ -84,7 +94,9 @@ BEGIN
             v_total,
             ROUND(v_total * 18 / 118, 2),                       -- IGV incluido en el precio
             ROUND(v_total * (3 + MOD(t, 3)) / 100, 2),          -- misma fórmula que PG
-            DATE '2026-01-05' + 8/24 + MOD(t * 37, 320) + MOD(t * 13, 600) / 1440,
+            -- = fecha de la compra en PG: 1 a 60 días ANTES del evento (nunca antes del 05/01/2026)
+            DATE '2026-02-01' + 8/24 + (8 * v_ev - (1 + MOD(t * 37, LEAST(60, 27 + 8 * v_ev))))
+                 + MOD(t * 13, 600) / 1440,
             v_estado);
   END LOOP;
   COMMIT;

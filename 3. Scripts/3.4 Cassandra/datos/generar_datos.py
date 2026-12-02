@@ -31,7 +31,10 @@ def precio(e, k):
     return round((40 + (e % 5) * 10) * ZONA[k][1], 2)
 
 def transaccion(t):
-    fecha = datetime(2026, 1, 5, 8, 0, tzinfo=LIMA) + timedelta(days=(t * 37) % 320, minutes=(t * 13) % 600)
+    # compra 1 a 60 días ANTES de su evento (nunca antes del 05/01/2026), de 08:00 a 18:00 (corregido 03/12/2026)
+    e = (t - 1) % 40 + 1
+    fecha = datetime(2026, 2, 1, 8, 0, tzinfo=LIMA) + timedelta(
+        days=8 * e - (1 + (t * 37) % min(60, 27 + 8 * e)), minutes=(t * 13) % 600)
     estado = "ANULADA" if t % 25 == 0 else ("PENDIENTE" if t % 20 == 0 else "PAGADA")
     return {"cliente": (t * 7) % 500 + 1, "evento": (t - 1) % 40 + 1, "fecha": fecha, "estado": estado}
 

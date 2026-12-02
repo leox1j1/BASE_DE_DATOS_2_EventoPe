@@ -1,4 +1,14 @@
 -- 6. Data.sql | EventoPe | PostgreSQL
+-- Autor: Leo | Propósito: datos de prueba con IDs explícitos. PostgreSQL es la FUENTE de los IDs que
+-- usan los demás motores (Oracle, MongoDB y Cassandra repiten estas mismas fórmulas).
+-- Reglas de fechas (corregidas el 03/12/2026): toda compra ocurre entre 1 y 60 días ANTES de su
+-- evento y cada cliente se registró en 2025, antes de cualquier compra.
+--
+-- PARA VOLVER A CARGAR (base con datos): ejecutar primero, sola, esta línea y luego todo el archivo:
+--   TRUNCATE eventope.entrada_digital, eventope.transaccion_compra, eventope.zona_evento,
+--            eventope.evento_cultural, eventope.cliente, eventope.categoria_evento,
+--            eventope.organizador RESTART IDENTITY CASCADE;
+-- (la réplica de 5433, si está encendida, recibe la recarga sola por streaming)
 SET search_path TO eventope;
 
 -- 1) Organizadores (10)
@@ -65,7 +75,7 @@ SELECT i,
        lpad((40000000 + i * 13)::text, 8, '0'),
        'cliente' || i || '@mail.pe',
        '9' || lpad(((i * 7919) % 100000000)::text, 8, '0'),
-       TIMESTAMP '2025-12-01' + (i % 300) * INTERVAL '1 day'
+       TIMESTAMP '2025-01-05' + (i % 360) * INTERVAL '1 day'   -- registro durante 2025: antes de cualquier compra
 FROM generate_series(1, 500) AS i;
 
 -- 6) Transacciones (600). Monto y comisión se calculan después (paso 8)
@@ -73,8 +83,11 @@ INSERT INTO transaccion_compra (id_transaccion, id_cliente, fecha, monto_total, 
                                 metodo_pago, estado)
 SELECT t,
        ((t * 7) % 500) + 1,
-       TIMESTAMP '2026-01-05 08:00' + ((t * 37) % 320) * INTERVAL '1 day'
-                                    + ((t * 13) % 600) * INTERVAL '1 minute',
+       -- La compra ocurre ANTES de su evento: entre 1 y 60 días antes (nunca antes del 05/01/2026),
+       -- de 08:00 a 18:00. Evento e = ((t-1) % 40) + 1, que se realiza el 2026-02-01 + 8e días.
+       TIMESTAMP '2026-02-01 08:00'
+         + (8 * (((t - 1) % 40) + 1) - (1 + (t * 37) % LEAST(60, 27 + 8 * (((t - 1) % 40) + 1)))) * INTERVAL '1 day'
+         + ((t * 13) % 600) * INTERVAL '1 minute',
        0, 0,
        (ARRAY['TARJETA','YAPE','PLIN','TRANSFERENCIA'])[(t % 4) + 1],
        CASE WHEN t % 25 = 0 THEN 'ANULADA'
