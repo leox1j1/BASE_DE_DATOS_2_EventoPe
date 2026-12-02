@@ -41,6 +41,9 @@ Notas:
 - Corrección del 02/12/2026: los CSV tenían horas con desfase `-0500` y `cqlsh COPY FROM` lo aplicó al revés
   (horas 10 h antes). El generador ahora escribe en UTC (`+0000`) y los datos se recargaron (TRUNCATE + `6. Data.cql`).
   Las capturas 03–09 tomadas antes muestran esas horas antiguas; conteos e IDs no cambian.
+- Recarga del 03/12/2026: además, las fechas de compra ahora son siempre ANTERIORES a su evento (corrección en
+  los 4 generadores). Datos recargados con TRUNCATE + `6. Data.cql`; las consultas `10_q1`–`10_q8` ya usan
+  estos datos (Q6: ventas del evento 1 entre el 07/01 y el 06/02, total 1980.00 = PostgreSQL).
 - Los respaldos (`.tgz`, `schema_eventope_qr.cql`) viven en `C:\backups\cassandra`, fuera del repo.
 
 ## Resultados reales (02/12/2026)
