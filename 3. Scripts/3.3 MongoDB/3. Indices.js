@@ -1,5 +1,5 @@
 // 3. Indices.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: (A) medir con explain("executionStats") el efecto de un índice
+// Autor: Williams | Propósito: (A) medir con explain("executionStats") el efecto de un índice
 // sobre una colección de prueba de 500 000 documentos; (B) crear los índices reales,
 // cada uno derivado de una operación del análisis de carga (ver 2. Colecciones.js).
 //
@@ -47,7 +47,7 @@ print("\n=== A.2 ANTES (sin índice) ===");
 db.prueba_resenas.find(consulta).toArray();                                    // calienta caché
 printjson(resumen(db.prueba_resenas.find(consulta).explain("executionStats")));
 // Esperado: COLLSCAN, docs_examinados = 500000
-// >>> CAPTURA: 04_indice_antes.png
+// en: 04_indice_antes.png
 
 print("\n=== A.3 Crear índice { id_cliente: 1 } ===");
 db.prueba_resenas.createIndex({ id_cliente: 1 }, { name: "idx_prueba_cliente" });
@@ -56,7 +56,7 @@ print("\n=== A.4 DESPUÉS (con índice) ===");
 db.prueba_resenas.find(consulta).toArray();
 printjson(resumen(db.prueba_resenas.find(consulta).explain("executionStats")));
 // Esperado: FETCH <- IXSCAN(idx_prueba_cliente), docs_examinados = 10
-// >>> CAPTURA: 04_indice_despues.png
+// en: 04_indice_despues.png
 // RESULTADO REAL (01/12/2026): COLLSCAN 500000 docs, 213 ms -> IXSCAN 10 docs, 0 ms.
 
 db.prueba_resenas.drop();                                                      // A.5 limpiar
@@ -104,7 +104,7 @@ db.tickets_soporte.createIndex({ id_ticket: 1 }, { unique: true, name: "uq_ticke
 print("\n=== B.1 Índices creados ===");
 db.getCollectionNames().sort().forEach((c) =>
   print(c.padEnd(24) + db.getCollection(c).getIndexes().map((i) => i.name).join(", ")));
-// >>> CAPTURA: 04_indices_creados.png
+// en: 04_indices_creados.png
 
 // B.2 Uso real: reseñas del evento 7 más recientes -> IXSCAN y SIN etapa SORT
 // (los eventos 5, 10, 15... no tienen reseñas: en PG sus entradas quedaron VALIDA, no USADA)
@@ -118,7 +118,7 @@ print("\n=== B.3 Eventos a menos de 3 km del Gran Teatro Nacional ===");
 printjson(db.eventos_detalle.find({ "ubicacion.coordenadas": {
   $near: { $geometry: { type: "Point", coordinates: [-76.9960, -12.0880] }, $maxDistance: 3000 } } },
   { _id: 0, id_evento: 1, "ubicacion.lugar": 1 }).limit(5).toArray());
-// >>> CAPTURA: 04_indice_uso_real.png
+// en: 04_indice_uso_real.png
 
 // B.4 La regla "una reseña por entrada" la hace cumplir el índice único -> debe FALLAR
 print("\n=== B.4 Reseña duplicada de una entrada ya reseñada (debe fallar con E11000) ===");
@@ -126,4 +126,4 @@ try {
   const r = db.comentarios_asistentes.findOne({}, { _id: 0 });
   db.comentarios_asistentes.insertOne(r);
 } catch (e) { print("Rechazado: " + e.message); }
-// >>> CAPTURA: 04_indice_unico.png
+// en: 04_indice_unico.png

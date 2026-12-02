@@ -1,5 +1,5 @@
 -- 3. Indices.sql | EventoPe | Oracle AI Database 26ai Free
--- Autor: Leo | Propósito: (A) demostrar con EXPLAIN PLAN y tiempos cuánto mejora
+-- Autor: Williams | Propósito: (A) demostrar con EXPLAIN PLAN y tiempos cuánto mejora
 -- una consulta con índice, usando una tabla de prueba grande (500 000 filas);
 -- (B) crear los índices reales del esquema, cada uno justificado.
 --
@@ -47,12 +47,12 @@ EXPLAIN PLAN FOR
 SELECT COUNT(*), SUM(monto_total) FROM prueba_comprobante WHERE id_cliente_ref = 12345;
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 -- Esperado: TABLE ACCESS FULL (lee las 500 000 filas)
--- >>> CAPTURA: 04_plan_antes.png
+-- en: 04_plan_antes.png
 
 SELECT COUNT(*), SUM(monto_total) FROM prueba_comprobante WHERE id_cliente_ref = 12345;
 SELECT COUNT(*), SUM(monto_total) FROM prueba_comprobante WHERE id_cliente_ref = 12345;
 -- (se ejecuta 2 veces: anotar el tiempo de la 2.ª, con la caché ya caliente)
--- >>> CAPTURA: 04_indice_antes.png  (tiempos "Transcurrido")
+-- en: 04_indice_antes.png  (tiempos "Transcurrido")
 
 -- A.3 Crear índice compuesto (cliente + monto): la consulta se responde
 -- solo con el índice, sin tocar la tabla (índice "cubriente")
@@ -63,11 +63,11 @@ EXPLAIN PLAN FOR
 SELECT COUNT(*), SUM(monto_total) FROM prueba_comprobante WHERE id_cliente_ref = 12345;
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 -- Esperado: INDEX RANGE SCAN sobre IDX_PRUEBA_CLIENTE (Cost mucho menor)
--- >>> CAPTURA: 04_plan_despues.png
+-- en: 04_plan_despues.png
 
 SELECT COUNT(*), SUM(monto_total) FROM prueba_comprobante WHERE id_cliente_ref = 12345;
 SELECT COUNT(*), SUM(monto_total) FROM prueba_comprobante WHERE id_cliente_ref = 12345;
--- >>> CAPTURA: 04_indice_despues.png  (tiempos "Transcurrido")
+-- en: 04_indice_despues.png  (tiempos "Transcurrido")
 -- Anotar: Cost antes / Cost después y tiempo antes / tiempo después (para el informe).
 -- RESULTADO REAL (01/12/2026, 2.ª ejecución): sin índice 0.008 s -> con índice 0.001 s
 -- (~8x; 1.ª ejecución 0.039 s -> 0.003 s, ~13x). Ambas devuelven 10 filas / S/ 2360.
@@ -106,7 +106,7 @@ SELECT index_name, table_name, uniqueness, partitioned
 FROM user_indexes
 WHERE index_name LIKE 'IDX%'
 ORDER BY table_name, index_name;
--- >>> CAPTURA: 04_indices_creados.png
+-- en: 04_indices_creados.png
 
 -- B.7 Uso real: plan de la consulta que usará el procedimiento.
 -- Con estadísticas al día debería usar IDX_COMPROBANTE_EVENTO. Si sale
@@ -121,5 +121,5 @@ SELECT SUM(monto_total), SUM(monto_comision)
 FROM comprobante_pago
 WHERE id_evento_ref = 37 AND estado = 'EMITIDO';
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
--- >>> CAPTURA: 04_indice_uso_real.png
+-- en: 04_indice_uso_real.png
 -- RESULTADO REAL: TABLE ACCESS FULL, Cost 5 (576 filas: leer todo es más barato).

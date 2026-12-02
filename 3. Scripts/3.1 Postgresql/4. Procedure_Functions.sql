@@ -108,7 +108,7 @@ CALL eventope.sp_comprar_entrada(1, 118, 7, 'YAPE', NULL::INT);
 -- B.6 Error controlado: evento FINALIZADO (zona 1 pertenece al evento 1)
 CALL eventope.sp_comprar_entrada(1, 1, 1, 'YAPE', NULL::INT);
 
--- B.7 (OPCIONAL, para la sustentación) Concurrencia con dos pestañas del Query Tool:
+-- B.7 (OPCIONAL, demostración en vivo) Concurrencia con dos pestañas del Query Tool:
 --   Pestaña A:  BEGIN;  CALL eventope.sp_comprar_entrada(2, 118, 1, 'PLIN', NULL::INT);   (sin COMMIT)
 --   Pestaña B:  CALL eventope.sp_comprar_entrada(3, 118, 1, 'PLIN', NULL::INT);           (queda esperando)
 --   Pestaña A:  COMMIT;   -> la pestaña B termina. Demuestra el bloqueo FOR UPDATE.

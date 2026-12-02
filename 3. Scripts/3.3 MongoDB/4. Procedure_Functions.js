@@ -1,5 +1,5 @@
 // 4. Procedure_Functions.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: equivalente a "1 procedimiento o función por base de datos".
+// Autor: Williams | Propósito: equivalente a "1 procedimiento o función por base de datos".
 //
 // MongoDB no tiene procedimientos almacenados como PostgreSQL u Oracle (el JavaScript
 // en el servidor está obsoleto). Sus equivalentes son:
@@ -61,7 +61,7 @@ db.createView("v_calificacion_evento", "comentarios_asistentes", [
                 pct_positivas: { $round: [{ $multiply: [{ $divide: ["$positivas", "$resenas"] }, 100] }, 1] } } }
 ]);
 print("Vista creada. Objetos de la base: " + db.getCollectionInfos({ type: "view" }).map((v) => v.name));
-// >>> CAPTURA: 05_funcion_vista_creada.png
+// en: 05_funcion_vista_creada.png
 
 // ===========================================================================
 // PRUEBAS
@@ -79,18 +79,18 @@ probar("P1. Caso correcto: cliente 1 guarda el evento 38 (PROGRAMADO)", () => sp
 
 print("\n=== P2. Favoritos del cliente 1 (después) ===");
 printjson(db.favoritos.findOne({ id_cliente: 1 }, { _id: 0, id_cliente: 1, "eventos.id_evento": 1 }));
-// >>> CAPTURA: 05_favorito_ok.png  (P0, P1 y P2)
+// en: 05_favorito_ok.png  (P0, P1 y P2)
 
 probar("P3. Error: repetir el evento 38", () => sp_agregar_favorito(1, 38));
 probar("P4. Error: evento 37 ya FINALIZADO", () => sp_agregar_favorito(1, 37));
 probar("P5. Error: evento 999 no existe", () => sp_agregar_favorito(1, 999));
 probar("P6. Error: cliente 9999 no existe", () => sp_agregar_favorito(9999, 40));
-// >>> CAPTURA: 05_favorito_errores.png
+// en: 05_favorito_errores.png
 
 // P7. Uso de la vista: los 5 eventos mejor calificados
 print("\n=== P7. Top 5 eventos por calificación (vista v_calificacion_evento) ===");
 printjson(db.v_calificacion_evento.find().sort({ promedio: -1, resenas: -1 }).limit(5).toArray());
-// >>> CAPTURA: 05_vista_top5.png
+// en: 05_vista_top5.png
 
 // Limpieza opcional para volver a ejecutar la prueba P1 desde cero:
 //   db.favoritos.updateOne({ id_cliente: 1 }, { $pull: { eventos: { id_evento: 38 } } })

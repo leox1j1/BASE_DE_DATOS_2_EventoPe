@@ -1,5 +1,5 @@
 -- 4. Procedure_Functions.sql | EventoPe | Oracle AI Database 26ai Free
--- Autor: Leo | Propósito: procedimiento transaccional sp_liquidar_evento.
+-- Autor: Williams | Propósito: procedimiento transaccional sp_liquidar_evento.
 --
 -- Qué hace: liquida un evento ya realizado. Suma los comprobantes EMITIDOS del
 -- evento (bruto), su comisión (3/4/5 % según el plan de cada venta) y registra
@@ -128,7 +128,7 @@ END sp_liquidar_evento;
 
 -- Verificar que compiló sin errores (STATUS = VALID)
 SELECT object_name, object_type, status FROM user_objects WHERE object_name = 'SP_LIQUIDAR_EVENTO';
--- >>> CAPTURA: 05_procedimiento_creado.png
+-- en: 05_procedimiento_creado.png
 
 -- =====================================================================
 -- PRUEBAS (ejecutar una por una)
@@ -138,7 +138,7 @@ SELECT object_name, object_type, status FROM user_objects WHERE object_name = 'S
 SELECT COUNT(*) AS liquidaciones_ev37 FROM liquidacion_organizador WHERE id_evento_ref = 37;
 SELECT COUNT(*) AS ventas, SUM(monto_total) AS bruto, SUM(monto_comision) AS comision
 FROM comprobante_pago WHERE id_evento_ref = 37 AND estado = 'EMITIDO';
--- >>> CAPTURA: 05_antes.png
+-- en: 05_antes.png
 
 -- P1. Caso correcto: evento 37 (organizador 7), aprobado por usuario 1 (ADMIN_FINANZAS)
 DECLARE
@@ -148,7 +148,7 @@ BEGIN
                        p_id_usuario => 1, p_id_liquidacion => v_id);
 END;
 /
--- >>> CAPTURA: 05_liquidacion_ok.png
+-- en: 05_liquidacion_ok.png
 
 -- P2. Verificación: liquidación creada (neto = bruto - comisión) y su auditoría
 SELECT id_liquidacion, id_evento_ref, monto_bruto, monto_comision, monto_neto, estado
@@ -157,7 +157,7 @@ SELECT id_auditoria, id_usuario, operacion, tabla_afectada, fecha_operacion, det
 FROM auditoria_operacion
 WHERE tabla_afectada = 'LIQUIDACION_ORGANIZADOR'
 ORDER BY id_auditoria DESC FETCH FIRST 1 ROWS ONLY;
--- >>> CAPTURA: 05_verificacion.png
+-- en: 05_verificacion.png
 
 -- P3. Error: liquidar otra vez el evento 37 (regla 2 -> ORA-20002)
 DECLARE
@@ -166,7 +166,7 @@ BEGIN
     sp_liquidar_evento(37, 7, 1, v_id);
 END;
 /
--- >>> CAPTURA: 05_error_duplicado.png
+-- en: 05_error_duplicado.png
 
 -- P4. Error: un auditor (usuario 8) intenta liquidar (regla 1 -> ORA-20001)
 DECLARE
@@ -175,7 +175,7 @@ BEGIN
     sp_liquidar_evento(38, 8, 8, v_id);
 END;
 /
--- >>> CAPTURA: 05_error_permiso.png
+-- en: 05_error_permiso.png
 
 -- P5. Error: evento 39 fue cancelado y tiene reembolsos (regla 4 -> ORA-20004)
 DECLARE
@@ -184,7 +184,7 @@ BEGIN
     sp_liquidar_evento(39, 9, 1, v_id);
 END;
 /
--- >>> CAPTURA: 05_error_reembolsos.png
+-- en: 05_error_reembolsos.png
 
 -- P6. Error: evento inexistente (regla 3 -> ORA-20003)
 DECLARE
@@ -193,4 +193,4 @@ BEGIN
     sp_liquidar_evento(999, 1, 1, v_id);
 END;
 /
--- >>> CAPTURA: 05_error_sin_ventas.png
+-- en: 05_error_sin_ventas.png

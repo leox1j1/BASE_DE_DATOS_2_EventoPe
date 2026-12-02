@@ -1,5 +1,5 @@
 -- 6. Data.sql | EventoPe | PostgreSQL
--- Autor: Leo | Propósito: datos de prueba con IDs explícitos. PostgreSQL es la FUENTE de los IDs que
+-- Autor: Williams | Propósito: datos de prueba con IDs explícitos. PostgreSQL es la FUENTE de los IDs que
 -- usan los demás motores (Oracle, MongoDB y Cassandra repiten estas mismas fórmulas).
 -- Reglas de fechas (corregidas el 03/12/2026): toda compra ocurre entre 1 y 60 días ANTES de su
 -- evento y cada cliente se registró en 2025, antes de cualquier compra.

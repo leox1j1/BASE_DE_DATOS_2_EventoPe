@@ -1,5 +1,5 @@
 # docker-compose.yml | EventoPe | Hadoop 3.5.0 (HDFS + YARN) + JupyterLab con PySpark 3.5.0
-# Autor: Leo | Propósito: capa de analítica Big Data (guía S16), que une los 4 motores.
+# Autor: Williams | Propósito: capa de analítica Big Data, que une los 4 motores.
 #
 # | Contenedor      | Puerto | Rol                                                          |
 # |-----------------|--------|--------------------------------------------------------------|
@@ -10,8 +10,7 @@
 # | nodemanager     | 8042   | YARN: ejecuta los trabajos en el nodo                        |
 # | jupyter         | 8888   | JupyterLab + PySpark (Spark SQL), token: eventope            |
 #
-# Diferencia con el laboratorio S16: allí PostgreSQL y MongoDB son contenedores con datos de
-# ejemplo; aquí Spark lee las bases REALES de EventoPe que corren en Windows, a través del
+# Spark no trabaja con copias de ejemplo: lee las bases REALES de EventoPe que corren en Windows, a través del
 # nombre especial host.docker.internal (= la PC anfitriona):
 #   PostgreSQL 18 (5432) -> JDBC      MongoDB 9.0 (27017) -> conector Spark
 #   Oracle 26ai (1521)   -> JDBC      Cassandra (Docker)  -> CSV exportado e ingestado a HDFS
@@ -51,7 +50,7 @@ x-hadoop-env: &hadoop-env
   HADOOP_HEAPSIZE_MAX: 512m
 
 services:
-  # Paso previo automático (reemplaza los "chown" manuales de la guía S16): los volúmenes
+  # Paso previo automático (evita hacer "chown" a mano): los volúmenes
   # nacen con dueño root y Hadoop corre como el usuario hadoop (uid 1001, gid 100).
   hdfs-init:
     image: apache/hadoop:3.5.0

@@ -1,5 +1,5 @@
 // 1_Iniciar_ReplicaSet.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: replicación ASÍNCRONA con un replica set de 3 nodos (rs_eventope).
+// Autor: Williams | Propósito: replicación ASÍNCRONA con un replica set de 3 nodos (rs_eventope).
 //
 // ARQUITECTURA (los 3 nodos en la misma PC, puertos distintos; en producción, 3 servidores)
 // | Nodo | Puerto | Rol            | Configuración                     | Para qué                          |
@@ -13,7 +13,7 @@
 // Cómo replica: el primario anota cada cambio en su oplog (local.oplog.rs); cada secundario
 // lo copia y lo aplica DESPUÉS, por su cuenta -> replicación asíncrona (el primario no espera
 // a los secundarios, salvo que la escritura pida writeConcern "majority").
-// Laboratorio: los nodos solo escuchan en 127.0.0.1 y no tienen autenticación interna;
+// Entorno de pruebas: los nodos solo escuchan en 127.0.0.1 y no tienen autenticación interna;
 // en producción se agrega keyFile/x.509 entre nodos. El servicio principal (27017) NO se toca.
 //
 // ===========================================================================
@@ -24,7 +24,7 @@
 //   foreach ($n in 1..3) { $p = 27017 + $n; Start-Process -WindowStyle Hidden -FilePath $mongod -ArgumentList "--replSet rs_eventope --port $p --dbpath C:\mongo_rs\n$n --bind_ip 127.0.0.1 --logpath C:\mongo_rs\n$n.log --wiredTigerCacheSizeGB 0.25" }
 //   Get-Process mongod | Select-Object Id, StartTime
 // (deben verse 4 procesos mongod: el servicio 27017 + los 3 nodos)
-// >>> CAPTURA: 09_nodos_iniciados.png
+// en: 09_nodos_iniciados.png
 //
 // ===========================================================================
 // PASO 2 (PowerShell): ejecutar ESTE archivo contra el nodo 1
@@ -58,12 +58,12 @@ rs.status().members.forEach((m) =>
 print("\n=== Configuración (prioridad / oculto / retraso) ===");
 rs.conf().members.forEach((m) =>
   print(m.host.padEnd(18) + "priority=" + m.priority + "  hidden=" + m.hidden + "  secondaryDelaySecs=" + m.secondaryDelaySecs));
-// >>> CAPTURA: 09_rs_status.png
+// en: 09_rs_status.png
 
 // ===========================================================================
 // PASO 3 (PowerShell): cargar los datos de EventoPe en el replica set reutilizando el
 // respaldo del script 7 (se escribe SOLO en el primario; los secundarios copian solos)
 //   mongorestore --host "rs_eventope/localhost:27018,localhost:27019" --gzip --archive="C:\backups\mongo\eventope_nosql_20261201.archive.gz" --nsInclude="eventope_nosql.*"
-// >>> CAPTURA: 09_restore_en_primario.png
+// en: 09_restore_en_primario.png
 // Luego seguir con 2_Pruebas_Replicacion.js
 // ===========================================================================

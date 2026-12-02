@@ -1,5 +1,5 @@
 -- 6. Data.cql | EventoPe | Apache Cassandra 5.0.9
--- Autor: Leo | Propósito: cargar las 7 tablas con COPY FROM desde los CSV de "datos/".
+-- Autor: Williams | Propósito: cargar las 7 tablas con COPY FROM desde los CSV de "datos/".
 --
 -- Los CSV salen de datos/generar_datos.py, que aplica las MISMAS fórmulas de
 -- "3.1 Postgresql/6. Data.sql": el evento 1, el cliente 8 o la entrada 1 son los mismos
@@ -34,7 +34,7 @@ COPY ventas_por_hora_evento (id_evento, hora_venta, id_transaccion, fecha, canti
 
 COPY entradas_por_cliente (id_cliente, fecha_compra, id_entrada, id_evento, evento, zona, precio, codigo_entrada, estado)
   FROM '/scripts/datos/entradas_por_cliente.csv' WITH HEADER = true;
--- >>> CAPTURA: 03_copy_from.png   (cada COPY dice "N rows imported ... 0 skipped")
+-- en: 03_copy_from.png   (cada COPY dice "N rows imported ... 0 skipped")
 
 -- 6.2 Conteos (en tablas pequeñas COUNT(*) está bien; en producción se evita: recorre todo el clúster)
 SELECT COUNT(*) AS qr_tokens            FROM qr_tokens_activos;
@@ -45,7 +45,7 @@ SELECT COUNT(*) AS escaneos_puerta      FROM escaneos_por_puerta;
 SELECT COUNT(*) AS ventas_hora          FROM ventas_por_hora_evento;
 SELECT COUNT(*) AS entradas_cliente     FROM entradas_por_cliente;
 -- Esperado: 800, 800, 800, 240, 800, 600, 800
--- >>> CAPTURA: 03_conteos.png
+-- en: 03_conteos.png
 
 -- 6.3 Coherencia con PostgreSQL
 -- Ingresos PERMITIDOS = entradas USADAS en PostgreSQL (560). En PG:
@@ -55,4 +55,4 @@ SELECT COUNT(*) AS usados FROM qr_tokens_activos WHERE usado = true ALLOW FILTER
 -- Mismo cliente y entrada que en PostgreSQL: la entrada 1 es del cliente 8, evento 1
 SELECT id_entrada, id_evento, evento.nombre, zona, precio, codigo_entrada, estado
   FROM entradas_por_cliente WHERE id_cliente = 8;
--- >>> CAPTURA: 03_coherencia_pg.png
+-- en: 03_coherencia_pg.png

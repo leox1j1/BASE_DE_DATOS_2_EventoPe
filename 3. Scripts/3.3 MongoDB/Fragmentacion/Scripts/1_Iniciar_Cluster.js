@@ -1,9 +1,9 @@
 // 1_Iniciar_Cluster.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: FRAGMENTACIÓN HORIZONTAL con sharding. Se levanta un clúster
+// Autor: Williams | Propósito: FRAGMENTACIÓN HORIZONTAL con sharding. Se levanta un clúster
 // fragmentado (sharded cluster) en la misma PC, en puertos distintos.
 //
 // ARQUITECTURA (en producción cada pieza va en su propio servidor y cada shard es un
-// replica set de 3 nodos como el del lab 09; aquí 1 nodo por pieza para no agotar la RAM)
+// replica set de 3 nodos como el de Replicacion/; aquí 1 nodo por pieza para no agotar la RAM)
 // | Pieza          | Puerto | Replica set   | Para qué                                          |
 // |----------------|--------|---------------|---------------------------------------------------|
 // | config server  | 27030  | cfg_eventope  | guarda el "mapa": qué rango de datos (chunk) vive |
@@ -13,9 +13,9 @@
 // | mongos         | 27040  | (router)      | la aplicación se conecta SOLO aquí; mira el mapa  |
 // |                |        |               | y envía cada consulta al shard que corresponde    |
 //
-// ANTES: apagar el replica set del lab 09 (comando al final de Replicacion/Scripts/3_Failover.js)
+// ANTES: apagar el replica set de Replicacion/ (comando al final de Replicacion/Scripts/3_Failover.js)
 // y cerrar Oracle, para liberar RAM. El servicio principal (27017) NO se toca.
-// Laboratorio sin autenticación interna (en producción: keyFile/x.509 entre nodos).
+// Entorno de pruebas sin autenticación interna (en producción: keyFile/x.509 entre nodos).
 //
 // ===========================================================================
 // PASO 1 (PowerShell, carpeta "3.3 MongoDB"): carpetas y arranque de los 3 mongod
@@ -58,7 +58,7 @@ piezas.forEach((x) => {
   print(("localhost:" + x.p).padEnd(18) + h.setName.padEnd(14) +
         (x.conf.configsvr ? "CONFIG SERVER" : "SHARD").padEnd(15) + (h.isWritablePrimary ? "PRIMARY" : "-"));
 });
-// >>> CAPTURA: 07_piezas_cluster.png
+// en: 07_piezas_cluster.png
 
 // ===========================================================================
 // PASO 3 (PowerShell): arrancar el router mongos (necesita el config server ya iniciado)

@@ -1,5 +1,5 @@
 -- 1_Consultas_SQL.sql | EventoPe | Oracle AI Database 26ai Free
--- Autor: Leo | Propósito: consultas de NEGOCIO del área de finanzas (comisiones, liquidaciones,
+-- Autor: Williams | Propósito: consultas de NEGOCIO del área de finanzas (comisiones, liquidaciones,
 -- reembolsos y control interno). Técnicas: ROLLUP, PIVOT, funciones de ventana (RANK), LISTAGG,
 -- NOT EXISTS y EXPLAIN PLAN con DBMS_XPLAN para comprobar el uso de índices.
 --
@@ -20,7 +20,7 @@ GROUP BY ROLLUP ((cc.nombre_plan, cc.porcentaje),
                  TO_CHAR(c.fecha_emision, 'YYYY') || '-T' || TO_CHAR(c.fecha_emision, 'Q'))
 ORDER BY cc.nombre_plan NULLS LAST, trimestre NULLS LAST;
 -- (fila con trimestre vacío = subtotal del plan; última fila = total general)
--- >>> CAPTURA: 10_o1_comision_plan_trimestre.png
+-- en: 10_o1_comision_plan_trimestre.png
 
 -- O2. Reembolsos: monto por motivo y estado (PIVOT convierte los estados en columnas)
 SELECT *
@@ -28,7 +28,7 @@ FROM (SELECT motivo, estado, monto FROM reembolso)
 PIVOT (SUM(monto) FOR estado IN ('SOLICITADO' AS solicitado, 'APROBADO' AS aprobado,
                                  'RECHAZADO'  AS rechazado,  'PAGADO'   AS pagado))
 ORDER BY motivo;
--- >>> CAPTURA: 10_o2_reembolsos_pivot.png
+-- en: 10_o2_reembolsos_pivot.png
 
 -- O3. Ranking de organizadores por monto neto liquidado y sus eventos (RANK + LISTAGG)
 SELECT l.id_organizador_ref                                   AS organizador,
@@ -41,7 +41,7 @@ SELECT l.id_organizador_ref                                   AS organizador,
 FROM liquidacion_organizador l
 GROUP BY l.id_organizador_ref
 ORDER BY puesto;
--- >>> CAPTURA: 10_o3_ranking_organizadores.png
+-- en: 10_o3_ranking_organizadores_a.png y 10_o3_ranking_organizadores_b.png
 
 -- O4. Dinero pendiente: eventos con ventas EMITIDAS que todavía NO tienen liquidación
 SELECT c.id_evento_ref                AS evento,
@@ -55,7 +55,7 @@ WHERE c.estado = 'EMITIDO'
 GROUP BY c.id_evento_ref
 ORDER BY c.id_evento_ref;
 -- (eventos PROGRAMADOS aún no realizados, y los CANCELADOS, que se reembolsan en vez de liquidarse)
--- >>> CAPTURA: 10_o4_pendiente_liquidar.png
+-- en: 10_o4_pendiente_liquidar.png
 
 -- O5. Control interno: qué hizo cada usuario de finanzas según la bitácora (auditoria_operacion)
 SELECT r.nombre                                         AS rol,
@@ -68,7 +68,7 @@ JOIN rol r                      ON r.id_rol = u.id_rol
 LEFT JOIN auditoria_operacion a ON a.id_usuario = u.id_usuario
 GROUP BY r.nombre, u.nombres
 ORDER BY operaciones DESC, r.nombre;
--- >>> CAPTURA: 10_o5_bitacora_por_usuario.png
+-- en: 10_o5_bitacora_por_usuario.png
 
 -- O6. Optimización basada en costos: el optimizador usa el índice SOLO cuando conviene.
 --     Primero se actualizan las estadísticas (los datos se recargaron), luego se comparan 2 planes:
@@ -92,4 +92,4 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'o6_evento',  'TYPICAL'));
 --           b) TABLE ACCESS FULL de COMPROBANTE_PAGO con un costo bajo: con 576 filas la tabla ocupa
 --              muy pocos bloques y el optimizador calcula que recorrerla cuesta menos que ir al índice.
 -- La mejora con volumen real se midió en "3. Indices.sql" (tabla grande: Cost 580 -> 3).
--- >>> CAPTURA: 10_o6_plan_indice.png
+-- en: 10_o6_plan_indice_a.png y 10_o6_plan_indice_b.png

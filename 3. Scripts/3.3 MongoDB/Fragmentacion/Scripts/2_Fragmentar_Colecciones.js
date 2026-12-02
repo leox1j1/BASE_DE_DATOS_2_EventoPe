@@ -1,5 +1,5 @@
 // 2_Fragmentar_Colecciones.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: registrar los shards y definir CÓMO se fragmenta cada colección.
+// Autor: Williams | Propósito: registrar los shards y definir CÓMO se fragmenta cada colección.
 //
 // DISEÑO DE FRAGMENTACIÓN
 // | Colección              | Tipo                         | Clave de fragmentación             | Por qué                                        |
@@ -14,7 +14,7 @@
 // | las otras 5            | Sin fragmentar               | -                                  | son pequeñas (40-1000 docs); viven en el shard |
 // |                        |                              |                                    | primario de la base (sh1_eventope)             |
 //
-// Reglas de corrección de la fragmentación (S08), aplicadas a notificaciones:
+// Reglas de corrección de la fragmentación, aplicadas a notificaciones:
 //   completitud    : MinKey..251 + 251..MaxKey cubren todo valor de id_cliente
 //   disyunción     : los rangos no se solapan (cada documento vive en un solo shard)
 //   reconstrucción : el mongos une los fragmentos (unión) -> el script 3 lo comprueba
@@ -39,7 +39,7 @@ print("=== F1. Registrar los shards en el clúster ===");
   print(s.padEnd(32) + "ok=" + r.ok);
 });
 db.adminCommand({ listShards: 1 }).shards.forEach((s) => print("  shard " + s._id.padEnd(14) + s.host));
-// >>> CAPTURA: 07_shards_registrados.png
+// en: 07_shards_registrados.png
 
 // F2. Crear las 7 colecciones con su validación (se reutiliza "2. Colecciones.js").
 // La prueba 2.9 de ese archivo inserta un documento inválido a propósito: ese error se ignora.
@@ -71,7 +71,7 @@ cfg.tags.find({ ns: "eventope_nosql.notificaciones" }).sort({ min: 1 }).forEach(
   print("  " + t.tag.padEnd(12) + fmt(t.min) + "  ->  " + fmt(t.max)));
 print("\nShard primario de eventope_nosql (aloja las colecciones sin fragmentar): " +
       cfg.databases.findOne({ _id: "eventope_nosql" }).primary);
-// >>> CAPTURA: 07_mapa_chunks.png
+// en: 07_mapa_chunks.png
 
 // ===========================================================================
 // PASO SIGUIENTE (PowerShell): cargar los datos A TRAVÉS del mongos reutilizando el
@@ -79,6 +79,6 @@ print("\nShard primario de eventope_nosql (aloja las colecciones sin fragmentar)
 // --noIndexRestore: los índices se crean en el script 3, adaptados al sharding.
 //   mongorestore --host localhost --port 27040 --gzip --archive="C:\backups\mongo\eventope_nosql_20261201.archive.gz" --nsInclude="eventope_nosql.*" --noIndexRestore
 // Debe terminar con "3100 document(s) restored successfully. 0 document(s) failed".
-// >>> CAPTURA: 07_restore_mongos.png
+// en: 07_restore_mongos.png
 // Luego seguir con 3_Pruebas_Fragmentacion.js
 // ===========================================================================

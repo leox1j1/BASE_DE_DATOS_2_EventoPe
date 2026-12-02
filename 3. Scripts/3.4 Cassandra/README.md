@@ -1,8 +1,8 @@
 # 3.4 Cassandra — EventoPe (QR dinámico y control de acceso)
 
 Motor: Apache Cassandra **5.0.9**, 2 nodos (`cass1`, `cass2`) en Docker Desktop, data center `dc_lima`,
-keyspace `eventope_qr` con `NetworkTopologyStrategy` RF=2. Cliente gráfico **DbGate** (http://localhost:3000),
-como en la guía S14. Todo se levanta con `docker-compose.yml` (esta carpeta se monta en `/scripts`).
+keyspace `eventope_qr` con `NetworkTopologyStrategy` RF=2. Cliente gráfico **DbGate** (http://localhost:3000).
+Todo se levanta con `docker-compose.yml` (esta carpeta se monta en `/scripts`).
 
 Tablas (7, una por consulta): `qr_tokens_activos` (TTL), `accesos_por_evento_dia` (partición `(id_evento, fecha)`),
 `accesos_por_entrada`, `alertas_fraude_por_evento`, `escaneos_por_puerta`, `ventas_por_hora_evento`,

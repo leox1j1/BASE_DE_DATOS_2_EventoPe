@@ -1,5 +1,5 @@
 -- 3. Indices.cql | EventoPe | Apache Cassandra 5.0.9
--- Autor: Leo | Propósito: índices en Cassandra, con evidencia ANTES / DESPUÉS.
+-- Autor: Williams | Propósito: índices en Cassandra, con evidencia ANTES / DESPUÉS.
 --
 -- IDEA CLAVE: en Cassandra el "índice" principal es la CLAVE PRIMARIA. La clave de
 -- partición dice en qué nodo está el dato (hash) y el clustering lo deja ordenado dentro
@@ -44,25 +44,25 @@ COPY prueba_con_sai (id_escaneo, id_evento, id_cliente, puerta, resultado)
 -- 3.3 ANTES: sin índice, filtrar por una columna que no es clave es rechazado
 SELECT * FROM prueba_sin_indice WHERE id_cliente = 12345;
 -- Esperado: InvalidRequest "... might involve data filtering ... use ALLOW FILTERING"
--- >>> CAPTURA: 04_sin_indice_rechazado.png
+-- en: 04_sin_indice_rechazado.png
 
 -- 3.4 ANTES: forzando con ALLOW FILTERING (recorre toda la tabla)
 TRACING ON;
 SELECT id_escaneo, id_evento, id_cliente FROM prueba_sin_indice WHERE id_cliente = 12345 ALLOW FILTERING;
 TRACING OFF;
--- >>> CAPTURA: 04_allow_filtering_traza.png   ("Read ~100000 live rows" y "Request complete")
+-- en: 04_allow_filtering_traza.png   ("Read ~100000 live rows" y "Request complete")
 
 -- 3.5 DESPUÉS: misma consulta en la tabla con índice SAI (sin ALLOW FILTERING)
 TRACING ON;
 SELECT id_escaneo, id_evento, id_cliente FROM prueba_con_sai WHERE id_cliente = 12345;
 TRACING OFF;
--- >>> CAPTURA: 04_con_indice_sai.png   (lee solo las filas del cliente; "Request complete" menor)
+-- en: 04_con_indice_sai.png   (lee solo las filas del cliente; "Request complete" menor)
 
 -- 3.6 La solución de diseño: buscar por la clave de partición (1 sola partición, sin índice)
 TRACING ON;
 SELECT id_entrada, id_evento, zona, estado FROM entradas_por_cliente WHERE id_cliente = 8;
 TRACING OFF;
--- >>> CAPTURA: 04_por_particion.png   ("Executing single-partition query")
+-- en: 04_por_particion.png   ("Executing single-partition query")
 
 -- 3.7 Uso de los índices reales del proyecto
 SELECT fecha_hora, id_entrada, tipo_alerta, puerta FROM alertas_fraude_por_evento
@@ -70,7 +70,7 @@ SELECT fecha_hora, id_entrada, tipo_alerta, puerta FROM alertas_fraude_por_event
 SELECT id_entrada, id_evento, estado FROM entradas_por_cliente
  WHERE id_cliente = 8 AND estado = 'USADA';
 SELECT index_name, table_name, options FROM system_schema.indexes WHERE keyspace_name = 'eventope_qr';
--- >>> CAPTURA: 04_indices_proyecto.png
+-- en: 04_indices_proyecto.png
 
 -- 3.8 Limpieza de las tablas de prueba (los índices reales se quedan)
 DROP TABLE prueba_sin_indice;

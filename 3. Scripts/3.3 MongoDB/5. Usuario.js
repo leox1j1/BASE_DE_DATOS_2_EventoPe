@@ -1,8 +1,8 @@
 // 5. Usuario.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: roles personalizados y usuarios con MÍNIMO PRIVILEGIO,
+// Autor: Williams | Propósito: roles personalizados y usuarios con MÍNIMO PRIVILEGIO,
 // y activación de la autenticación (antes MongoDB aceptaba conexiones sin clave).
 //
-// ORDEN (como pidió el docente: primero roles, luego usuarios, luego activar y probar)
+// ORDEN: primero roles, luego usuarios, luego activar la autenticación y probar
 //   PARTE A  crear administrador + roles + usuarios   (este archivo, sin autenticación aún)
 //   PARTE B  activar authorization en mongod.cfg y reiniciar el servicio (PowerShell admin)
 //   PARTE C  pruebas de permitido / denegado con cada usuario
@@ -103,7 +103,7 @@ const roles = app.getRoles({ showPrivileges: true });
 print("\n=== Usuarios ===");
 admin.getUsers().users.concat(app.getUsers().users).forEach((u) =>
   print(u.user.padEnd(18) + u.db.padEnd(16) + u.roles.map((r) => r.role).join(", ")));
-// >>> CAPTURA: 06_usuarios_roles.png
+// en: 06_usuarios_roles.png
 
 // ===========================================================================
 // PARTE B — Activar la autenticación (PowerShell COMO ADMINISTRADOR)
@@ -113,7 +113,7 @@ admin.getUsers().users.concat(app.getUsers().users).forEach((u) =>
 //   (Get-Content $cfg) -replace '^#security:', "security:`n  authorization: enabled" | Set-Content $cfg
 //   Select-String -Path $cfg -Pattern "security|authorization"
 //   Restart-Service MongoDB
-// >>> CAPTURA: 06_auth_activada.png  (se ven "security:" y "authorization: enabled")
+// en: 06_auth_activada.png  (se ven "security:" y "authorization: enabled")
 //
 // Desde ahora conectar SIEMPRE con usuario. Compass:
 //   mongodb://u_admin_mongo@localhost:27017/?authSource=admin   (pide la clave)
@@ -125,22 +125,22 @@ admin.getUsers().users.concat(app.getUsers().users).forEach((u) =>
 // C.1 Sin usuario: ya no se puede leer nada
 //   mongosh "mongodb://localhost:27017/eventope_nosql" --quiet --eval "db.comentarios_asistentes.countDocuments()"
 //   Esperado: MongoServerError: Command aggregate requires authentication
-// >>> CAPTURA: 06_sin_auth_denegado.png
+// en: 06_sin_auth_denegado.png
 //
 // C.2 Analista: lee y agrega, pero no puede escribir
 //   mongosh "mongodb://localhost:27017/eventope_nosql" -u u_analista_mongo -p --quiet --eval "printjson(db.v_calificacion_evento.find().limit(2).toArray()); db.comentarios_asistentes.insertOne({x:1})"
 //   Esperado: 2 documentos de la vista y luego "not authorized ... to execute command { insert"
-// >>> CAPTURA: 06_analista.png
+// en: 06_analista.png
 //
 // C.3 App web: registra navegación, pero no puede borrar reseñas
 //   mongosh "mongodb://localhost:27017/eventope_nosql" -u u_app_mongo -p --quiet --eval "printjson(db.historial_navegacion.insertOne({id_sesion:'PRUEBA-APP',id_cliente:NumberInt(1),dispositivo:'Mobile',inicio:new Date(),eventos_vistos:[]})); db.comentarios_asistentes.deleteOne({id_entrada:1})"
 //   Esperado: acknowledged: true y luego "not authorized ... to execute command { delete"
-// >>> CAPTURA: 06_app.png
+// en: 06_app.png
 //
 // C.4 Soporte: cierra un ticket, pero no ve la navegación de los clientes
 //   mongosh "mongodb://localhost:27017/eventope_nosql" -u u_soporte_mongo -p --quiet --eval "printjson(db.tickets_soporte.updateOne({id_ticket:3},{`$set:{estado:'CERRADO'}})); db.historial_navegacion.findOne()"
 //   Esperado: modifiedCount 0 o 1 y luego "not authorized ... to execute command { find"
-// >>> CAPTURA: 06_soporte.png
+// en: 06_soporte.png
 //
 // C.5 Limpieza del documento de prueba (como administrador)
 //   mongosh "mongodb://localhost:27017/eventope_nosql" -u u_admin_mongo -p --authenticationDatabase admin --quiet --eval "db.historial_navegacion.deleteOne({id_sesion:'PRUEBA-APP'})"

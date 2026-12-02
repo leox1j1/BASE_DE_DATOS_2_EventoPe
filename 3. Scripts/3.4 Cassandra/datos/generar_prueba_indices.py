@@ -1,5 +1,5 @@
 # generar_prueba_indices.py | EventoPe | Apache Cassandra 5.0.9
-# Autor: Leo | Propósito: CSV de 100 000 escaneos de prueba para medir índices
+# Autor: Williams | Propósito: CSV de 100 000 escaneos de prueba para medir índices
 # (script "3. Indices.cql"). Se escribe en /tmp del contenedor, NO en el repo (~3.5 MB).
 #   docker exec cass1 python3 /scripts/datos/generar_prueba_indices.py
 import csv, random

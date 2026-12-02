@@ -1,5 +1,5 @@
 -- 4. Procedure_Functions.cql | EventoPe | Apache Cassandra 5.0.9
--- Autor: Leo | Propósito: lógica en el servidor. Cassandra no tiene procedimientos
+-- Autor: Williams | Propósito: lógica en el servidor. Cassandra no tiene procedimientos
 -- almacenados; sus equivalentes son:
 --   (A) FUNCIÓN y AGREGADO definidos por el usuario (UDF/UDA, en Java dentro de Cassandra):
 --       agg_resumen_puerta(resultado) -> "N permitidos, M rechazados (x% rechazo)"
@@ -54,10 +54,10 @@ SELECT puerta, agg_resumen_puerta(resultado) AS resumen FROM escaneos_por_puerta
  WHERE id_evento = 7 AND puerta = 'PUERTA_PREFERENCIAL';
 SELECT puerta, agg_resumen_puerta(resultado) AS resumen FROM escaneos_por_puerta
  WHERE id_evento = 7 AND puerta = 'PUERTA_VIP';
--- >>> CAPTURA: 05_agregado_puerta.png
+-- en: 05_agregado_puerta.png
 SELECT function_name, argument_types, return_type FROM system_schema.functions WHERE keyspace_name = 'eventope_qr';
 SELECT aggregate_name, state_func, final_func FROM system_schema.aggregates WHERE keyspace_name = 'eventope_qr';
--- >>> CAPTURA: 05_funciones_creadas.png
+-- en: 05_funciones_creadas.png
 
 -- ===========================================================================
 -- (B) Validación en puerta del evento 40 (PROGRAMADO), entrada 40 del cliente 281
@@ -69,7 +69,7 @@ VALUES (a0e0b0c0-0040-4000-8000-000000000040, 40, 40, 281, toTimestamp(now()), f
 USING TTL 30;
 SELECT codigo_qr, id_entrada, usado, TTL(usado) AS segundos_de_vida, WRITETIME(usado) AS escrito_microseg
   FROM qr_tokens_activos WHERE codigo_qr = a0e0b0c0-0040-4000-8000-000000000040;
--- >>> CAPTURA: 05_qr_ttl.png
+-- en: 05_qr_ttl.png
 
 -- B2. Puerta GENERAL escanea el QR: transacción ligera (LWT, Paxos entre los nodos).
 --     Solo se aplica SI el token todavía no fue usado -> [applied] = True
@@ -80,7 +80,7 @@ UPDATE qr_tokens_activos USING TTL 30 SET usado = true
 --     mismo UPDATE -> [applied] = False y Cassandra muestra que ya estaba usado
 UPDATE qr_tokens_activos USING TTL 30 SET usado = true
  WHERE codigo_qr = a0e0b0c0-0040-4000-8000-000000000040 IF usado = false;
--- >>> CAPTURA: 05_lwt_doble_ingreso.png
+-- en: 05_lwt_doble_ingreso.png
 
 -- B4. El ingreso válido se registra en las 3 tablas de accesos A LA VEZ (BATCH "logged":
 --     o se escriben todas o ninguna) y el intento rechazado va a alertas de fraude.
@@ -101,9 +101,9 @@ APPLY BATCH;
 
 SELECT fecha_hora, puerta, resultado FROM accesos_por_entrada WHERE id_entrada = 40;
 SELECT fecha_hora, tipo_alerta, puerta FROM alertas_fraude_por_evento WHERE id_evento = 40;
--- >>> CAPTURA: 05_ingreso_registrado.png
+-- en: 05_ingreso_registrado.png
 
 -- B5. Pasados 30 s el QR ya no existe (expiró solo). En PowerShell:
 --   Start-Sleep 31; docker exec cass1 cqlsh -u cassandra -p cassandra -e "SELECT * FROM eventope_qr.qr_tokens_activos WHERE codigo_qr = a0e0b0c0-0040-4000-8000-000000000040"
 -- Esperado: (0 rows)
--- >>> CAPTURA: 05_qr_expirado.png
+-- en: 05_qr_expirado.png

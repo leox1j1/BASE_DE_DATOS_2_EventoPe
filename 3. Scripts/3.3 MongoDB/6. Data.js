@@ -1,5 +1,5 @@
 // 6. Data.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: poblar las 7 colecciones con datos COHERENTES con PostgreSQL.
+// Autor: Williams | Propósito: poblar las 7 colecciones con datos COHERENTES con PostgreSQL.
 //
 // Igual que en Oracle, se usan las MISMAS fórmulas de "3.1 Postgresql/6. Data.sql":
 //   evento e: categoría ((e-1)%6)+1, lugar ((e-1)%8)+1, fecha 2026-02-01 20:00 + 8e días,
@@ -257,14 +257,14 @@ print("=== Documentos por colección ===");
 ["eventos_detalle", "artistas_lineup", "comentarios_asistentes", "historial_navegacion",
  "notificaciones", "favoritos", "tickets_soporte"].forEach((c) =>
   print(c.padEnd(24) + db.getCollection(c).countDocuments()));
-// >>> CAPTURA: 03_data_conteos.png  (la salida de la consola de PowerShell)
+// en: 03_data_conteos.png  (la salida de la consola de PowerShell)
 
 // En Compass/mongosh, ejemplo de un documento de cada tipo embebido:
 //   db.eventos_detalle.findOne({ id_evento: 1 })
 //   db.tickets_soporte.findOne({ estado: "CERRADO" })
-// >>> CAPTURA: 03_data_documento.png
+// en: 03_data_documento.png
 //
 // Coherencia con PostgreSQL: el número de reseñas debe ser IGUAL al de entradas USADAS.
 //   Mongo:  db.comentarios_asistentes.countDocuments()
 //   PG:     SELECT COUNT(*) FROM eventope.entrada_digital WHERE estado = 'USADA';
-// >>> CAPTURA: 03_coherencia_mongo.png y 03_coherencia_pg.png
+// en: 03_coherencia_mongo.png y 03_coherencia_pg.png

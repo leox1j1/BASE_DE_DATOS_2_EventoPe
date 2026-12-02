@@ -1,8 +1,8 @@
 // 3_Pruebas_Fragmentacion.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: DEMOSTRAR la fragmentación:
+// Autor: Williams | Propósito: DEMOSTRAR la fragmentación:
 //   P1  índices adaptados al sharding (un índice único debe incluir la clave de fragmentación)
 //   P2  cómo quedaron repartidos los documentos en los 2 shards
-//   P3  completitud, disyunción y reconstrucción (reglas de S08)
+//   P3  completitud, disyunción y reconstrucción (reglas de corrección de la fragmentación)
 //   P4  consulta DIRIGIDA (va a 1 shard) vs consulta a TODOS los shards (scatter-gather)
 //
 // DÓNDE EJECUTAR (PowerShell, carpeta "3.3 MongoDB"; después del mongorestore del script 2):
@@ -39,7 +39,7 @@ ev.tickets_soporte.createIndex({ estado: 1, prioridad: 1, creado: 1 }, { name: "
 ev.tickets_soporte.createIndex({ id_ticket: 1 }, { unique: true, name: "uq_ticket" });
 print("ACEPTADO uq_resena_entrada_sh {id_evento, id_cliente, id_entrada}");
 print("índices en comentarios_asistentes: " + ev.comentarios_asistentes.getIndexes().map((i) => i.name).join(", "));
-// >>> CAPTURA: 07_indice_unico_sharding.png
+// en: 07_indice_unico_sharding.png
 
 // ---------------------------------------------------------------------------
 print("\n=== P2. Distribución de documentos por shard ===");
@@ -48,13 +48,13 @@ printjson(ev.comentarios_asistentes.getShardDistribution());
 // El hash no reparte 50/50 aquí porque solo 28 eventos tienen reseñas (pocos valores
 // distintos de id_evento): un evento entero cae en un shard. Con miles de eventos el
 // reparto se equilibra; y si un evento masivo crece, su chunk se puede partir por id_cliente.
-// >>> CAPTURA: 07_distribucion_hash.png
+// en: 07_distribucion_hash.png
 print("\n--- notificaciones (rango con zonas) ---");
 printjson(ev.notificaciones.getShardDistribution());
 const rango = (d) => d.notificaciones.aggregate([{ $group: { _id: null, min: { $min: "$id_cliente" }, max: { $max: "$id_cliente" } } }]).toArray()[0];
 print("id_cliente guardados en sh1_eventope: " + rango(S1).min + ".." + rango(S1).max + "   (zona CLIENTES_A 1..250)");
 print("id_cliente guardados en sh2_eventope: " + rango(S2).min + ".." + rango(S2).max + "   (zona CLIENTES_B 251..500)");
-// >>> CAPTURA: 07_distribucion_zonas.png
+// en: 07_distribucion_zonas.png
 
 // ---------------------------------------------------------------------------
 print("\n=== P3. Completitud, disyunción y reconstrucción ===");
@@ -72,7 +72,7 @@ print("notificaciones repetidas en ambos shards: " + ids(S1).filter((i) => en2.h
 print("total de la base vía mongos: " +
       ev.getCollectionInfos({ type: "collection" }).filter((c) => !c.name.startsWith("system."))
         .reduce((s, c) => s + ev.getCollection(c.name).countDocuments(), 0) + " documentos (3100 esperados)");
-// >>> CAPTURA: 07_reconstruccion.png
+// en: 07_reconstruccion.png
 
 // ---------------------------------------------------------------------------
 print("\n=== P4. Enrutamiento de consultas por el mongos ===");
@@ -86,11 +86,11 @@ const ver = (c, filtro, pregunta) => {
 ver("comentarios_asistentes", { id_evento: 7 }, "Reseñas del evento 7 (incluye la clave -> DIRIGIDA):");
 ver("notificaciones", { id_cliente: 253, leida: false }, "No leídas del cliente 253 (zona CLIENTES_B -> DIRIGIDA):");
 ver("notificaciones", { id_cliente: { $lte: 100 } }, "Clientes 1..100 (rango dentro de CLIENTES_A -> DIRIGIDA):");
-// >>> CAPTURA: 07_consulta_dirigida.png
+// en: 07_consulta_dirigida.png
 ver("comentarios_asistentes", { calificacion: 5 }, "Reseñas de 5 estrellas (sin la clave -> TODOS los shards):");
 print("\nSINGLE_SHARD = el mongos fue a un solo shard; SHARD_MERGE = preguntó a todos y unió.");
 print("Por eso la clave se eligió según la consulta más frecuente (análisis de carga de 2. Colecciones.js).");
-// >>> CAPTURA: 07_consulta_todos_shards.png
+// en: 07_consulta_todos_shards.png
 
 // ===========================================================================
 // APAGAR TODO al terminar (libera RAM; el servicio 27017 sigue normal). Primero el router:

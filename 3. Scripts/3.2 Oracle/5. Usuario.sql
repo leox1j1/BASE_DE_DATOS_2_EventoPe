@@ -1,5 +1,5 @@
 -- 5. Usuario.sql | EventoPe | Oracle AI Database 26ai Free
--- Autor: Leo | Propósito: perfil, roles y usuarios del área de finanzas con
+-- Autor: Williams | Propósito: perfil, roles y usuarios del área de finanzas con
 -- MÍNIMO PRIVILEGIO sobre el esquema eventope.
 --
 -- Diseño (nombres distintos a los de PostgreSQL para no confundir motores):
@@ -95,7 +95,7 @@ ORDER BY username;
 SELECT grantee, granted_role FROM dba_role_privs
 WHERE grantee IN ('U_ADMIN_FIN','U_ANALISTA_FIN','U_TESORERO','U_AUDITOR_FIN')
 ORDER BY grantee;
--- >>> CAPTURA: 06_usuarios_roles.png
+-- en: 06_usuarios_roles.png
 
 SELECT grantee AS rol, table_name, privilege
 FROM dba_tab_privs
@@ -106,7 +106,7 @@ SELECT grantee AS rol, table_name, column_name, privilege
 FROM dba_col_privs
 WHERE owner = 'EVENTOPE'
 ORDER BY grantee, table_name;
--- >>> CAPTURA: 06_permisos_por_rol.png
+-- en: 06_permisos_por_rol.png
 
 -- =====================================================================
 -- PARTE B. Pruebas de mínimo privilegio
@@ -118,27 +118,27 @@ ORDER BY grantee, table_name;
 -- B.1 Conexión u_auditor_fin: lee, pero no puede modificar
 SELECT COUNT(*) AS comprobantes FROM eventope.comprobante_pago;
 SELECT COUNT(*) AS auditoria    FROM eventope.auditoria_operacion;
--- >>> CAPTURA: 06_auditor_lee.png
+-- en: 06_auditor_lee.png
 DELETE FROM eventope.reembolso WHERE id_reembolso = 1;
 -- Esperado: ORA-01031: privilegios insuficientes
--- >>> CAPTURA: 06_auditor_denegado.png
+-- en: 06_auditor_denegado.png
 
 -- B.2 Conexión u_analista_fin: puede anular (columna estado) pero NO cambiar montos
 UPDATE eventope.comprobante_pago SET estado = 'ANULADO' WHERE id_comprobante = 1;
 ROLLBACK;   -- solo era una prueba
--- >>> CAPTURA: 06_analista_update_ok.png
+-- en: 06_analista_update_ok.png
 UPDATE eventope.comprobante_pago SET monto_total = 1 WHERE id_comprobante = 1;
 -- Esperado: ORA-01031: privilegios insuficientes
--- >>> CAPTURA: 06_analista_denegado.png
+-- en: 06_analista_denegado.png
 
 -- B.3 Conexión u_tesorero: aprueba un reembolso, pero no ve liquidaciones
 UPDATE eventope.reembolso SET estado = 'PAGADO', id_usuario_aprueba = 6
 WHERE estado = 'APROBADO' AND ROWNUM = 1;
 ROLLBACK;   -- solo era una prueba
--- >>> CAPTURA: 06_tesorero_update_ok.png
+-- en: 06_tesorero_update_ok.png
 SELECT COUNT(*) FROM eventope.liquidacion_organizador;
 -- Esperado: ORA-00942: la tabla o vista no existe (para él la tabla es invisible)
--- >>> CAPTURA: 06_tesorero_denegado.png
+-- en: 06_tesorero_denegado.png
 
 -- B.4 Conexión u_admin_fin: ejecuta el procedimiento, pero no puede tocar la tabla
 -- directamente. (El evento 37 ya está liquidado: el ORA-20002 prueba que SÍ tiene
@@ -150,7 +150,7 @@ BEGIN
     eventope.sp_liquidar_evento(37, 7, 1, v_id);
 END;
 /
--- >>> CAPTURA: 06_admin_ejecuta.png
+-- en: 06_admin_ejecuta.png
 DELETE FROM eventope.liquidacion_organizador WHERE id_evento_ref = 37;
 -- Esperado: ORA-01031: privilegios insuficientes
--- >>> CAPTURA: 06_admin_denegado.png
+-- en: 06_admin_denegado.png

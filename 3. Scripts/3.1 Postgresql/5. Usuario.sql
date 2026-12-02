@@ -40,7 +40,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA eventope TO rol_auditor;
 
 -- 3. USUARIOS (LOGIN) con límite de conexiones
 -- Las contraseñas NO se guardan en el repositorio (igual que en Oracle, MongoDB y Cassandra):
--- al ejecutar, reemplazar cada <PASSWORD_...> por la clave de laboratorio, solo en la pestaña de
+-- al ejecutar, reemplazar cada <PASSWORD_...> por la clave de prueba, solo en la pestaña de
 -- pgAdmin, SIN guardar el archivo. (PostgreSQL guarda solo el hash SCRAM-SHA-256, nunca la clave.)
 CREATE ROLE u_admin    LOGIN PASSWORD '<PASSWORD_U_ADMIN>'    CONNECTION LIMIT 5;
 CREATE ROLE u_organiza LOGIN PASSWORD '<PASSWORD_U_ORGANIZA>' CONNECTION LIMIT 10;

@@ -1,5 +1,5 @@
 -- 5. Usuario.cql | EventoPe | Apache Cassandra 5.0.9
--- Autor: Leo | Propósito: autenticación, roles y mínimo privilegio.
+-- Autor: Williams | Propósito: autenticación, roles y mínimo privilegio.
 --
 -- Autenticación activa desde el arranque (docker-compose.yml): PasswordAuthenticator
 -- (usuario + contraseña) y CassandraAuthorizer (GRANT/REVOKE). En Cassandra usuarios y
@@ -36,7 +36,7 @@
 ALTER KEYSPACE system_auth WITH replication = {'class': 'NetworkTopologyStrategy', 'dc_lima': 2};
 -- luego, en PowerShell (copia completa de las credenciales al nodo 2):
 --   docker exec cass1 nodetool repair -full system_auth
--- >>> CAPTURA: 06_repair_system_auth.png   ("Repair completed successfully")
+-- en: 06_repair_system_auth.png   ("Repair completed successfully")
 
 -- B.2 Roles de grupo (sin login)
 CREATE ROLE IF NOT EXISTS rol_app_puerta WITH LOGIN = false;
@@ -68,10 +68,10 @@ GRANT rol_analista   TO u_analista_cass;
 
 -- B.5 Verificación
 LIST ROLES;
--- >>> CAPTURA: 06_roles.png
+-- en: 06_roles.png
 LIST ALL PERMISSIONS OF rol_app_puerta;
 LIST ALL PERMISSIONS OF rol_analista;
--- >>> CAPTURA: 06_permisos.png
+-- en: 06_permisos.png
 
 -- ===========================================================================
 -- PARTE C. Pruebas (PowerShell). Sin -p, cqlsh PIDE la contraseña (no queda en el historial)
@@ -80,17 +80,17 @@ LIST ALL PERMISSIONS OF rol_analista;
 --   docker exec -it cass1 cqlsh -u u_puerta_cass -e "SELECT id_entrada, usado FROM eventope_qr.qr_tokens_activos LIMIT 1"
 -- ...pero NO puede ver las ventas (Unauthorized ... has no SELECT permission)
 --   docker exec -it cass1 cqlsh -u u_puerta_cass -e "SELECT * FROM eventope_qr.ventas_por_hora_evento LIMIT 1"
--- >>> CAPTURA: 06_puerta_permitido_denegado.png
+-- en: 06_puerta_permitido_denegado.png
 --
 -- C.2 El analista PUEDE leer y usar el agregado...
 --   docker exec -it cass1 cqlsh -u u_analista_cass -e "SELECT eventope_qr.agg_resumen_puerta(resultado) FROM eventope_qr.escaneos_por_puerta WHERE id_evento = 7 AND puerta = 'PUERTA_VIP'"
 -- ...pero NO puede escribir (Unauthorized ... has no MODIFY permission)
 --   docker exec -it cass1 cqlsh -u u_analista_cass -e "DELETE FROM eventope_qr.qr_tokens_activos WHERE codigo_qr = a0e0b0c0-0040-4000-8000-000000000040"
--- >>> CAPTURA: 06_analista_permitido_denegado.png
+-- en: 06_analista_permitido_denegado.png
 --
 -- C.3 Contraseña incorrecta -> AuthenticationFailed
 --   docker exec -it cass1 cqlsh -u u_ventas_cass -p clave_falsa -e "SELECT now() FROM system.local"
--- >>> CAPTURA: 06_login_fallido.png
+-- en: 06_login_fallido.png
 --
 -- ===========================================================================
 -- PARTE D. Desactivar el superusuario por defecto "cassandra" (su contraseña es pública)
@@ -99,7 +99,7 @@ LIST ALL PERMISSIONS OF rol_analista;
 --   docker exec -it cass1 cqlsh -u u_admin_cass -e "ALTER ROLE cassandra WITH SUPERUSER = false AND LOGIN = false; LIST ROLES;"
 -- Comprobar que "cassandra" ya no entra (AuthenticationFailed ... is not permitted to log in):
 --   docker exec -it cass1 cqlsh -u cassandra -p cassandra -e "SELECT now() FROM system.local"
--- >>> CAPTURA: 06_cassandra_desactivado.png
+-- en: 06_cassandra_desactivado.png
 --
 -- DESDE AQUÍ todos los scripts se ejecutan con:  docker exec -it cass1 cqlsh -u u_admin_cass -f "/scripts/<archivo>"
 -- (pide la contraseña), y DbGate se conecta con u_admin_cass.

@@ -1,5 +1,5 @@
 -- 2. Tablas.sql | EventoPe | Oracle AI Database 26ai Free
--- Autor: Leo | Propósito: 7 tablas de "dinero y control interno":
+-- Autor: Williams | Propósito: 7 tablas de "dinero y control interno":
 --   rol, usuario_interno, comision_config, liquidacion_organizador,
 --   comprobante_pago, reembolso, auditoria_operacion (particionada por rango).
 --
@@ -15,7 +15,7 @@
 --     Si dice FALSE, avisar antes de seguir (auditoria_operacion cambia).
 -- =====================================================================
 SELECT parameter, value FROM v$option WHERE parameter = 'Partitioning';
--- >>> CAPTURA: 02_opcion_particionamiento.png
+-- en: 02_opcion_particionamiento.png
 
 -- =====================================================================
 -- Desde aquí: conexión eventope_owner
@@ -150,18 +150,18 @@ PARTITION BY RANGE (fecha_operacion) (
 SELECT table_name, tablespace_name, partitioned
 FROM user_tables
 ORDER BY table_name;
--- >>> CAPTURA: 02_tablas.png   (deben salir 7 tablas; AUDITORIA_OPERACION con PARTITIONED = YES)
+-- en: 02_tablas.png   (deben salir 7 tablas; AUDITORIA_OPERACION con PARTITIONED = YES)
 
 SELECT table_name, partition_name, high_value
 FROM user_tab_partitions
 ORDER BY partition_position;
--- >>> CAPTURA: 02_particiones.png
+-- en: 02_particiones.png
 
 SELECT table_name, constraint_name, constraint_type
 FROM user_constraints
 WHERE constraint_type IN ('P','R','U')
 ORDER BY table_name, constraint_type;
--- >>> CAPTURA: 02_restricciones.png
+-- en: 02_restricciones.png
 
 -- Diagrama lógico: en SQL Developer, Archivo > Data Modeler > Importar >
 -- Diccionario de Datos > conexión eventope_owner > esquema EVENTOPE > 7 tablas.

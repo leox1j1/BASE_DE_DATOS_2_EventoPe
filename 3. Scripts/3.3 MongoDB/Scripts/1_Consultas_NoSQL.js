@@ -1,5 +1,5 @@
 // 1_Consultas_NoSQL.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: consultas de negocio en 4 niveles (estructura de la guía S12):
+// Autor: Williams | Propósito: consultas de negocio en 4 niveles de dificultad:
 //   Nivel 1  filtros y operadores de comparación
 //   Nivel 2  lógica ($and, $or, $nor, $not, $elemMatch, $expr)
 //   Nivel 3  ordenar, paginar y contar (sort, skip, limit, countDocuments)
@@ -49,7 +49,7 @@ ver("1.4 Tickets ALTA sin cerrar (primeros 5)",
 // 1.5 Eventos que tienen restricción de edad (campo anidado con $gt) y su edad mínima
 ver("1.5 Eventos con restricción de edad",
   db.eventos_detalle.find({ "politicas.edad_minima": { $gt: 0 } }, { _id: 0, nombre: 1, "politicas.edad_minima": 1 }).limit(5));
-// >>> CAPTURA: 10_consultas_nivel1.png
+// en: 10_consultas_nivel1.png
 
 // ===========================================================================
 print("\n================ NIVEL 2: lógica y arrays ================");
@@ -79,7 +79,7 @@ ver("2.5 Tickets sin respuesta de soporte",
 // 2.6 Reseñas que NO son ni muy malas ni muy buenas ($nor)
 ver("2.6 Reseñas neutras (ni 1 ni 5)",
   db.comentarios_asistentes.countDocuments({ $nor: [{ calificacion: 1 }, { calificacion: 5 }] }));
-// >>> CAPTURA: 10_consultas_nivel2.png
+// en: 10_consultas_nivel2.png
 
 // ===========================================================================
 print("\n================ NIVEL 3: ordenar, paginar y contar ================");
@@ -104,7 +104,7 @@ plan(c33());   // usa idx_notif_bandeja
 
 // 3.4 ¿Cuántas sesiones fueron de visitantes anónimos?
 ver("3.4 Sesiones anónimas", db.historial_navegacion.countDocuments({ id_cliente: null }));
-// >>> CAPTURA: 10_consultas_nivel3.png
+// en: 10_consultas_nivel3.png
 
 // ===========================================================================
 print("\n================ NIVEL 4: agregaciones (analítica) ================");
@@ -204,4 +204,4 @@ ver("4.9 Ficha 360 del evento 12", db.eventos_detalle.aggregate([
                 vistas: { $ifNull: [{ $first: "$vistas.n" }, 0] },
                 en_favoritos: { $ifNull: [{ $first: "$favs.n" }, 0] } } }
 ]));
-// >>> CAPTURA: 10_consultas_nivel4a.png (4.1 a 4.5) y 10_consultas_nivel4b.png (4.6 a 4.9)
+// en: 10_consultas_nivel4a.png (4.1 a 4.5) y 10_consultas_nivel4b.png (4.6 a 4.9)

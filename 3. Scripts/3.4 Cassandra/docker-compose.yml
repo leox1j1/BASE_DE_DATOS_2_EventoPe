@@ -1,6 +1,6 @@
 # docker-compose.yml | EventoPe | Apache Cassandra 5.0.9 (2 nodos) + DbGate
-# Autor: Leo | Propósito: clúster de 2 nodos en un mismo data center (dc_lima), como la
-# guía S14 (red Docker compartida + DbGate), pero con 2 nodos para replicar con RF=2.
+# Autor: Williams | Propósito: clúster de 2 nodos en un mismo data center (dc_lima),
+# en una red Docker compartida con DbGate; 2 nodos para replicar con RF=2.
 #
 # | Contenedor | Puerto en la PC | Rol                                                     |
 # |------------|-----------------|---------------------------------------------------------|

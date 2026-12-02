@@ -1,5 +1,5 @@
 -- 6. Data.sql | EventoPe | Oracle AI Database 26ai Free
--- Autor: Leo | Propósito: poblar las 7 tablas con datos COHERENTES con PostgreSQL.
+-- Autor: Williams | Propósito: poblar las 7 tablas con datos COHERENTES con PostgreSQL.
 --
 -- Cómo se logra la coherencia sin conectar los motores: los datos de PostgreSQL
 -- se generaron con fórmulas fijas (ver 3.1 Postgresql/6. Data.sql). Aquí se usan
@@ -194,7 +194,7 @@ UNION ALL SELECT 'comprobante_pago',        COUNT(*) FROM comprobante_pago
 UNION ALL SELECT 'reembolso',               COUNT(*) FROM reembolso
 UNION ALL SELECT 'liquidacion_organizador', COUNT(*) FROM liquidacion_organizador
 UNION ALL SELECT 'auditoria_operacion',     COUNT(*) FROM auditoria_operacion;
--- >>> CAPTURA: 03_data_conteos.png
+-- en: 03_data_conteos.png
 
 -- Filas por fragmento (partición) de auditoria_operacion
 SELECT 'audit_2026_q1' AS particion, COUNT(*) AS filas FROM auditoria_operacion PARTITION (audit_2026_q1)
@@ -202,15 +202,15 @@ UNION ALL SELECT 'audit_2026_q2', COUNT(*) FROM auditoria_operacion PARTITION (a
 UNION ALL SELECT 'audit_2026_q3', COUNT(*) FROM auditoria_operacion PARTITION (audit_2026_q3)
 UNION ALL SELECT 'audit_2026_q4', COUNT(*) FROM auditoria_operacion PARTITION (audit_2026_q4)
 UNION ALL SELECT 'audit_max',     COUNT(*) FROM auditoria_operacion PARTITION (audit_max);
--- >>> CAPTURA: 03_data_particiones.png
+-- en: 03_data_particiones.png
 
 -- Coherencia con PostgreSQL: estos 3 números deben ser IGUALES a los de pgAdmin
 SELECT COUNT(*) AS comprobantes, SUM(monto_total) AS total_ventas, SUM(monto_comision) AS total_comision
 FROM comprobante_pago;
--- >>> CAPTURA: 03_coherencia_oracle.png
+-- en: 03_coherencia_oracle.png
 --
 -- En pgAdmin (base eventope), ejecutar:
 --   SELECT COUNT(*) AS transacciones, SUM(monto_total) AS total_ventas, SUM(comision) AS total_comision
 --   FROM eventope.transaccion_compra
 --   WHERE id_transaccion <= 600 AND estado <> 'PENDIENTE';
--- >>> CAPTURA: 03_coherencia_pg.png
+-- en: 03_coherencia_pg.png

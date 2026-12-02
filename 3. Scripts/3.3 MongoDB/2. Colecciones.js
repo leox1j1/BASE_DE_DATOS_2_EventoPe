@@ -1,5 +1,5 @@
 // 2. Colecciones.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: 7 colecciones con validación $jsonSchema (guía S11).
+// Autor: Williams | Propósito: 7 colecciones con validación $jsonSchema.
 //
 // ANÁLISIS DE CARGA (de aquí salen el modelo y los índices de "3. Indices.js")
 // | # | Colección              | Operación                               | Tipo                 | Tasa estimada  |
@@ -194,7 +194,7 @@ db.createCollection("tickets_soporte", {
 
 // 2.8 Verificación
 db.getCollectionNames()
-// >>> CAPTURA: 02_colecciones.png
+// en: 02_colecciones.png
 
 db.getCollectionInfos({}, { nameOnly: false }).map(c => ({ coleccion: c.name, validacion: c.options.validationAction }))
 
@@ -204,4 +204,4 @@ db.comentarios_asistentes.insertOne({
   calificacion: NumberInt(7), fecha: new Date()
 })
 // Esperado: MongoServerError: Document failed validation
-// >>> CAPTURA: 02_validacion_rechaza.png
+// en: 02_validacion_rechaza.png

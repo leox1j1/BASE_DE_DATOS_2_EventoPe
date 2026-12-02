@@ -1,5 +1,5 @@
 # generar_datos.py | EventoPe | Apache Cassandra 5.0.9
-# Autor: Leo | Propósito: generar los CSV de las 7 tablas de Cassandra con las MISMAS
+# Autor: Williams | Propósito: generar los CSV de las 7 tablas de Cassandra con las MISMAS
 # fórmulas de "3.1 Postgresql/6. Data.sql" (mismos id_evento, id_cliente, id_entrada,
 # id_transaccion), para que todos los motores cuenten la misma historia.
 # Solo usa la biblioteca estándar de Python. Se ejecuta DENTRO del contenedor (trae python3):

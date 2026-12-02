@@ -1,5 +1,5 @@
 // 3_Failover.js | EventoPe | MongoDB 9.0.8
-// Autor: Leo | Propósito: alta disponibilidad. Se APAGA el primario (simula que se cae el
+// Autor: Williams | Propósito: alta disponibilidad. Se APAGA el primario (simula que se cae el
 // servidor) y el replica set elige solo un nuevo primario; luego el nodo caído vuelve
 // como secundario y se pone al día.
 //
@@ -29,7 +29,7 @@ catch (e) { /* al apagarse cierra la conexión: es lo esperado */ }
 while (!nodo(27019).getDB("admin").hello().isWritablePrimary && Date.now() - inicio < 60000) sleep(500);
 print(hora() + "  n2 es el NUEVO PRIMARIO tras " + ((Date.now() - inicio) / 1000).toFixed(1) + " s");
 estado("F3. Después de la caída");
-// >>> CAPTURA: 09_failover.png
+// en: 09_failover.png
 
 // F4. El servicio sigue: se escribe en el nuevo primario.
 // w:1 porque con n1 caído la "mayoría" (2 de 3) incluiría a n3, que tiene 30 s de retraso.
@@ -37,7 +37,7 @@ const r = nodo(27019).getDB("eventope_nosql").notificaciones.insertOne(
   { id_cliente: NumberInt(2), tipo: "PROMOCION", canal: "EMAIL", mensaje: "FAILOVER-OK",
     fecha_envio: new Date(), leida: false }, { writeConcern: { w: 1 } });
 print("\nF4. Escritura en el nuevo primario n2: acknowledged=" + r.acknowledged);
-// >>> CAPTURA: 09_escritura_nuevo_primario.png
+// en: 09_escritura_nuevo_primario.png
 
 // ===========================================================================
 // F5 (PowerShell): volver a encender n1
@@ -46,7 +46,7 @@ print("\nF4. Escritura en el nuevo primario n2: acknowledged=" + r.acknowledged)
 //   mongosh --port 27019 --quiet --eval "rs.status().members.forEach(m => print(m.name, m.stateStr)); print('n1 tiene FAILOVER-OK: ' + new Mongo('mongodb://localhost:27018/?directConnection=true&readPreference=secondaryPreferred').getDB('eventope_nosql').notificaciones.countDocuments({mensaje:'FAILOVER-OK'}))"
 // Esperado: n1 vuelve; como tiene priority 2, a los pocos segundos recupera el rol de
 // PRIMARY (n2 vuelve a SECONDARY) y tiene la escritura hecha mientras estaba apagado (1).
-// >>> CAPTURA: 09_n1_reincorporado.png
+// en: 09_n1_reincorporado.png
 //
 // APAGAR TODO al terminar (libera RAM; el servicio 27017 sigue normal):
 //   foreach ($p in 27018..27020) { mongosh --port $p --quiet --eval "db.getSiblingDB('admin').adminCommand({shutdown:1, force:true})" }

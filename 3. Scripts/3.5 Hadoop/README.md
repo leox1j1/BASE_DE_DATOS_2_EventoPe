@@ -1,7 +1,7 @@
 # 3.5 Hadoop — EventoPe (analítica Big Data)
 
 Hadoop **3.5.0** (HDFS: `namenode` + `datanode`; YARN: `resourcemanager` + `nodemanager`) y **JupyterLab con
-PySpark 3.5.0** (Spark SQL + soporte Hive), todo en Docker con `docker-compose.yml` (guías S16 y S17).
+PySpark 3.5.0** (Spark SQL + soporte Hive), todo en Docker con `docker-compose.yml`.
 
 Es la capa que **une los 4 motores** por los mismos IDs:
 
@@ -20,7 +20,7 @@ Resultado: base Hive `eventope_dw` con **7 datasets Parquet** en HDFS (`/eventop
 
 ## Archivos
 - `docker-compose.yml`: el clúster. `hdfs-init` arregla los permisos y el NameNode se formatea solo la 1.ª vez,
-  así no hacen falta los pasos manuales de chown/format de la guía S16.
+  así no hacen falta pasos manuales de chown ni de formateo.
 - `notebooks/EventoPe_BigData.ipynb`: lectura de las 4 fuentes, modelo estrella, consulta cruzada, preguntas
   de negocio y verificación. Las contraseñas se piden al ejecutarlo (`getpass`), no quedan guardadas.
 - `datos_origen/cassandra/`: CSV exportado de Cassandra (se monta en `namenode` para subirlo a HDFS).
@@ -35,22 +35,22 @@ New-Item -ItemType Directory -Force "..\3.5 Hadoop\datos_origen\cassandra"
 docker cp cass1:/tmp/accesos_por_evento_dia.csv "..\3.5 Hadoop\datos_origen\cassandra\accesos_por_evento_dia.csv"
 docker compose stop
 ```
-→ `00_export_cassandra.png` (debe decir `800 rows exported`; 801 si se ejecutó el script 4 después de cargar). Apagar Cassandra libera RAM para Hadoop.
+en: `00_export_cassandra.png` (debe decir `800 rows exported`; 801 si se ejecutó el script 4 después de cargar). Apagar Cassandra libera RAM para Hadoop.
 
 **Paso 1. Levantar Hadoop + Jupyter** (carpeta `3.5 Hadoop`). PostgreSQL, MongoDB y Oracle deben estar encendidos.
 ```
 docker compose up -d
 docker compose ps
 ```
-→ `00_contenedores.png` (5 contenedores `Up`; `hdfs-init` aparece `Exited (0)`: es normal, solo corre al inicio).
+en: `00_contenedores.png` (5 contenedores `Up`; `hdfs-init` aparece `Exited (0)`: es normal, solo corre al inicio).
 
-**Paso 2. Ingesta a HDFS** (como Sqoop/Flume de S17, pero con `-put`):
+**Paso 2. Ingesta a HDFS** (carga por lotes, equivalente a Sqoop/Flume, con `-put`):
 ```
 docker exec namenode hdfs dfs -mkdir -p /eventope/raw/cassandra
 docker exec namenode hdfs dfs -put -f /datos_origen/cassandra/accesos_por_evento_dia.csv /eventope/raw/cassandra/
 docker exec namenode hdfs dfs -ls -R /eventope/raw
 ```
-→ `00_hdfs_ingesta.png`
+en: `00_hdfs_ingesta.png`
 
 **Paso 3. Notebook** — abrir http://localhost:8888/lab?token=eventope → carpeta `work` →
 `EventoPe_BigData.ipynb` → ejecutar celda por celda (Shift+Enter). La 1.ª vez la celda 2 descarga los
@@ -62,12 +62,12 @@ docker exec namenode hdfs dfs -ls -R /eventope/dw
 docker exec namenode hdfs dfs -du -h /eventope/dw
 docker exec namenode hdfs dfs -count /eventope/dw
 ```
-→ `10_hdfs_comandos.png`
+en: `10_hdfs_comandos_a.png` y `10_hdfs_comandos_b.png`
 ```
 docker exec namenode hdfs fsck /eventope/dw -files -blocks | Select-String "Status|Total blocks|Total files|replication"
 docker exec namenode hdfs dfsadmin -report | Select-String "Live datanodes|Configured Capacity|DFS Used"
 ```
-→ `10_hdfs_fsck_report.png`
+en: `10_hdfs_fsck_report.png`
 
 **Paso 4b. Replicación de HDFS (2 DataNodes, `dfs.replication = 2`)**
 ```
@@ -75,7 +75,7 @@ docker exec namenode hdfs dfsadmin -report | Select-String "Live datanodes|^Name
 docker exec namenode hdfs dfs -setrep -w 2 /eventope
 docker exec namenode bash -c "hdfs fsck /eventope/dw/fact_accesos -files -blocks -locations 2>/dev/null | grep -E 'Live_repl|Average block replication|Status' | cut -c1-160 | tail -6"
 ```
-→ `10_hdfs_replicacion.png` (`Live datanodes (2)`, cada bloque con `Live_repl=2` en las 2 IP, `Average block replication: 2.0`).
+en: `10_hdfs_replicacion.png` (`Live datanodes (2)`, cada bloque con `Live_repl=2` en las 2 IP, `Average block replication: 2.0`).
 `-setrep` solo hace falta para archivos escritos antes de tener 2 DataNodes; lo nuevo ya nace con 2 copias.
 ```
 docker stop datanode
@@ -83,18 +83,18 @@ docker ps -a --filter "name=datanode" --format "{{.Names}}  {{.Status}}"
 docker exec namenode bash -c "hdfs dfs -cat /eventope/raw/cassandra/accesos_por_evento_dia.csv 2>&1 | grep -v -E '^[[:space:]]+at |Unable to write' | head -5 | cut -c1-160"
 docker start datanode
 ```
-→ `10_hdfs_nodo_caido.png`: `datanode` aparece `Exited` y aun así salen las filas del CSV, leídas desde la copia
+en: `10_hdfs_nodo_caido.png`: `datanode` aparece `Exited` y aun así salen las filas del CSV, leídas desde la copia
 de `datanode2` (a veces antes sale un `WARN ... datanode/<unresolved>`: el cliente intentó primero la copia caída).
 
-**Paso 5. MapReduce en YARN** (procesamiento por lotes, S17): cuenta escaneos PERMITIDO/RECHAZADO del CSV de Cassandra
+**Paso 5. MapReduce en YARN** (procesamiento por lotes): cuenta escaneos PERMITIDO/RECHAZADO del CSV de Cassandra
 ```
 docker exec resourcemanager bash -c "hdfs dfs -rm -r -f /eventope/mapreduce; yarn jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.5.0.jar grep /eventope/raw/cassandra /eventope/mapreduce/resultado_puerta 'PERMITIDO|RECHAZADO'"
 docker exec namenode hdfs dfs -cat /eventope/mapreduce/resultado_puerta/part-r-00000
 docker exec resourcemanager yarn application -list -appStates ALL
 ```
-→ `11_mapreduce_yarn.png` (560 PERMITIDO / 240 RECHAZADO) y `11_yarn_aplicaciones.png` (2 trabajos FINISHED / SUCCEEDED)
+en: `11_mapreduce_yarn.png` (560 PERMITIDO / 240 RECHAZADO) y `11_yarn_aplicaciones.png` (2 trabajos FINISHED / SUCCEEDED)
 
-**Paso 6. Interfaces web** → `12_web_namenode.png` (http://localhost:9870 → Utilities → Browse the file system →
+**Paso 6. Interfaces web** en: `12_web_namenode.png` (http://localhost:9870 → Utilities → Browse the file system →
 `/eventope/dw`) y `12_web_yarn.png` (http://localhost:8088, trabajos terminados).
 
 **Al terminar:** `docker compose stop` (no borra HDFS).

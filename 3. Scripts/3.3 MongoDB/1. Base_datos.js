@@ -1,5 +1,5 @@
 // 1. Base_datos.js | EventoPe | MongoDB 9.0.8 (Community, servicio Windows, puerto 27017)
-// Autor: Leo | Propósito: crear la base "eventope_nosql" (contenido flexible de EventoPe).
+// Autor: Williams | Propósito: crear la base "eventope_nosql" (contenido flexible de EventoPe).
 //
 // Rol de MongoDB en EventoPe: datos semiestructurados que cambian de forma
 // (detalle de eventos, line-up, reseñas, navegación, notificaciones, favoritos,
@@ -15,7 +15,7 @@
 // 1.1 Versión del servidor y del shell
 db.version()
 version()
-// >>> CAPTURA: 01_version.png
+// en: 01_version.png
 
 // 1.2 Cambiar a la base del proyecto
 // (al pegar varias líneas Compass las trata como JavaScript: por eso
@@ -25,4 +25,4 @@ db.getName()
 
 // 1.3 Después de ejecutar "2. Colecciones.js", verificar que la base ya existe
 db.getMongo().getDBNames()
-// >>> CAPTURA: 01_base_datos.png  (debe aparecer eventope_nosql)
+// en: 01_base_datos.png  (debe aparecer eventope_nosql)

@@ -1,5 +1,5 @@
 -- 1. Base_datos.sql | EventoPe | Oracle AI Database 26ai Free (23.26.3)
--- Autor: Leo | Propósito: crear el espacio físico (tablespace) y el usuario/esquema
+-- Autor: Williams | Propósito: crear el espacio físico (tablespace) y el usuario/esquema
 -- propietario "eventope" dentro del PDB FREEPDB1 (dinero y control interno).
 --
 -- DÓNDE EJECUTAR: SQL Developer, conexión "Oracle_Local" (usuario SYSTEM,
@@ -12,7 +12,7 @@
 SELECT banner FROM v$version;
 SELECT name, open_mode FROM v$database;
 SELECT sys_context('USERENV','CON_NAME') AS contenedor FROM dual;
--- >>> CAPTURA: 01_version.png
+-- en: 01_version.png
 
 -- 1.1 Tablespace permanente para los datos de EventoPe
 CREATE TABLESPACE ts_eventope
@@ -22,7 +22,7 @@ CREATE TABLESPACE ts_eventope
   EXTENT MANAGEMENT LOCAL
   SEGMENT SPACE MANAGEMENT AUTO
   LOGGING;
--- >>> CAPTURA: 01_tablespace.png
+-- en: 01_tablespace.png
 
 -- 1.2 Verificar tablespace y ubicación del datafile
 SELECT tablespace_name, status, contents, logging
@@ -49,7 +49,7 @@ GRANT CREATE PROCEDURE TO eventope;
 -- 1.5 Verificar usuario y privilegios
 SELECT username, default_tablespace, account_status FROM dba_users WHERE username = 'EVENTOPE';
 SELECT privilege FROM dba_sys_privs WHERE grantee = 'EVENTOPE';
--- >>> CAPTURA: 01_usuario.png
+-- en: 01_usuario.png
 
 -- Después: crear en SQL Developer la conexión "eventope_owner"
 --   Usuario: eventope | Host: localhost | Puerto: 1521 | Servicio: FREEPDB1

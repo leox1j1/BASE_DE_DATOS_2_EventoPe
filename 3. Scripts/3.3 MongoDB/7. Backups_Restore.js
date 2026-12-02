@@ -1,5 +1,5 @@
 // 7. Backups_Restore.js | EventoPe | MongoDB 9.0.8 + Database Tools 100.20.1
-// Autor: Leo | Propósito: estrategia de respaldo y RESTAURACIÓN VERIFICADA.
+// Autor: Williams | Propósito: estrategia de respaldo y RESTAURACIÓN VERIFICADA.
 //
 // ESTRATEGIA
 // | Tipo                     | Herramienta                       | Frecuencia | Para qué                                  |
@@ -7,7 +7,7 @@
 // | Lógico completo de la BD | mongodump --gzip --archive        | Diario     | recuperar colecciones/datos borrados,     |
 // |                          |                                   |            | llevar la BD a otra PC                    |
 // | Punto en el tiempo       | mongodump --oplog (replica set)   | Diario     | restaurar hasta un instante exacto        |
-// |                          | + mongorestore --oplogReplay      |            | (se aplica en el replica set del lab 09)  |
+// |                          | + mongorestore --oplogReplay      |            | (se aplica en el replica set rs_eventope)|
 // | Copia viva               | Replica set de 3 nodos            | Continuo   | si cae el primario, otro nodo sigue       |
 // Retención: 7 archivos diarios. Usuario dedicado: u_backup_mongo (roles backup/restore,
 // mínimo privilegio: no puede leer con find ni administrar usuarios).
@@ -27,9 +27,9 @@
 //   mongodump --host localhost --port 27017 -u u_backup_mongo --authenticationDatabase admin --db eventope_nosql --gzip --archive="C:\backups\mongo\eventope_nosql_20261201.archive.gz"
 //
 // Debe listar cada colección "done dumping eventope_nosql.<coleccion> (N documents)".
-// >>> CAPTURA: 08_mongodump.png
+// en: 08_mongodump.png
 //   Get-ChildItem C:\backups\mongo
-// >>> CAPTURA: 08_backup_archivos.png
+// en: 08_backup_archivos.png
 
 // ===========================================================================
 // PARTE B. Restauración de prueba en otra base (PowerShell)
@@ -37,7 +37,7 @@
 //   mongorestore --host localhost --port 27017 -u u_backup_mongo --authenticationDatabase admin --gzip --archive="C:\backups\mongo\eventope_nosql_20261201.archive.gz" --nsInclude="eventope_nosql.*" --nsFrom="eventope_nosql.*" --nsTo="eventope_restore.*"
 //
 // Debe terminar con "N document(s) restored successfully. 0 document(s) failed to restore."
-// >>> CAPTURA: 08_restore_log.png
+// en: 08_restore_log.png
 
 // ===========================================================================
 // PARTE C. Verificación origen vs restaurado. Ejecutar ESTE archivo (PowerShell):
@@ -54,7 +54,7 @@ origen.getCollectionInfos({ type: "collection" }).map((c) => c.name)
   const a = origen.getCollection(c).countDocuments(), b = copia.getCollection(c).countDocuments();
   print(c.padEnd(24) + String(a).padStart(8) + String(b).padStart(12) + "  " + (a === b ? "SI" : "NO"));
 });
-// >>> CAPTURA: 08_conteos_comparados.png
+// en: 08_conteos_comparados.png
 
 print("\n=== C.2 También se restauraron índices, validación y la vista ===");
 print("índices origen/copia en comentarios_asistentes: " +
@@ -68,7 +68,7 @@ const suma = (d) => d.comentarios_asistentes.aggregate([{ $group: { _id: null, s
 print("suma calificaciones origen/copia: " + suma(origen) + " / " + suma(copia));
 const huella = (d) => JSON.stringify(d.eventos_detalle.findOne({ id_evento: 12 }, { _id: 0 }));
 print("documento del evento 12 idéntico: " + (huella(origen) === huella(copia) ? "SI" : "NO"));
-// >>> CAPTURA: 08_restore_verificado.png
+// en: 08_restore_verificado.png
 
 // ===========================================================================
 // PARTE D. Limpieza (opcional, después de las capturas) — como u_admin_mongo:
