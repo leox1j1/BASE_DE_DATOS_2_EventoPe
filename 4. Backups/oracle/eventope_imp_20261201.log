@@ -1,0 +1,37 @@
+;;; 
+Import: Release 23.26.3.0.0 - Production on Mar Dic 1 16:33:06 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+;;; 
+Conectado a: Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+La tabla maestra "SYSTEM"."SYS_IMPORT_FULL_01" se ha cargado/descargado correctamente
+Iniciando "SYSTEM"."SYS_IMPORT_FULL_01":  system/********@localhost:1521/FREEPDB1 DIRECTORY=backup_dir DUMPFILE=eventope_20261201.dmp LOGFILE=eventope_imp_20261201.log REMAP_SCHEMA=eventope:eventope_restore EXCLUDE=GRANT 
+Procesando el tipo de objeto SCHEMA_EXPORT/USER
+Procesando el tipo de objeto SCHEMA_EXPORT/SYSTEM_GRANT
+Procesando el tipo de objeto SCHEMA_EXPORT/DEFAULT_ROLE
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLESPACE_QUOTA
+Procesando el tipo de objeto SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA/LOGREP
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/TABLE
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/TABLE_DATA
+. . "EVENTOPE_RESTORE"."COMPROBANTE_PAGO"        47.3 KB     576 filas importadas
+. . "EVENTOPE_RESTORE"."AUDITORIA_OPERACION":"AUDIT_2026_Q3"   22.9 KB     236 filas importadas
+. . "EVENTOPE_RESTORE"."AUDITORIA_OPERACION":"AUDIT_2026_Q2"   21.5 KB     213 filas importadas
+. . "EVENTOPE_RESTORE"."AUDITORIA_OPERACION":"AUDIT_2026_Q1"   19.1 KB     179 filas importadas
+. . "EVENTOPE_RESTORE"."AUDITORIA_OPERACION":"AUDIT_2026_Q4"   17.2 KB     144 filas importadas
+. . "EVENTOPE_RESTORE"."REEMBOLSO"               11.3 KB      69 filas importadas
+. . "EVENTOPE_RESTORE"."LIQUIDACION_ORGANIZADOR"   10.5 KB      34 filas importadas
+. . "EVENTOPE_RESTORE"."USUARIO_INTERNO"          8.1 KB      12 filas importadas
+. . "EVENTOPE_RESTORE"."COMISION_CONFIG"          7.5 KB       3 filas importadas
+. . "EVENTOPE_RESTORE"."ROL"                      6.3 KB       5 filas importadas
+. . "EVENTOPE_RESTORE"."AUDITORIA_OPERACION":"AUDIT_2027_Q1"      0 KB       0 filas importadas
+. . "EVENTOPE_RESTORE"."AUDITORIA_OPERACION":"AUDIT_MAX"      0 KB       0 filas importadas
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/IDENTITY_COLUMN
+Procesando el tipo de objeto SCHEMA_EXPORT/PROCEDURE/PROCEDURE
+Procesando el tipo de objeto SCHEMA_EXPORT/PROCEDURE/ALTER_PROCEDURE
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/INDEX/INDEX
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+El trabajo "SYSTEM"."SYS_IMPORT_FULL_01" ha terminado correctamente en Mar Dic 1 16:33:32 2026 elapsed 0 00:00:23

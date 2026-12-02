@@ -1,0 +1,42 @@
+;;; 
+Export: Release 23.26.3.0.0 - Production on Mar Dic 1 16:26:50 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+;;; 
+Conectado a: Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Iniciando "SYSTEM"."SYS_EXPORT_SCHEMA_01":  system/********@localhost:1521/FREEPDB1 DIRECTORY=backup_dir SCHEMAS=eventope DUMPFILE=eventope_20261201.dmp LOGFILE=eventope_exp_20261201.log 
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/TABLE_DATA
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Procesando el tipo de objeto SCHEMA_EXPORT/USER
+Procesando el tipo de objeto SCHEMA_EXPORT/SYSTEM_GRANT
+Procesando el tipo de objeto SCHEMA_EXPORT/DEFAULT_ROLE
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLESPACE_QUOTA
+Procesando el tipo de objeto SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA/LOGREP
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/TABLE
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/IDENTITY_COLUMN
+Procesando el tipo de objeto SCHEMA_EXPORT/PROCEDURE/PROCEDURE
+Procesando el tipo de objeto SCHEMA_EXPORT/PROCEDURE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Procesando el tipo de objeto SCHEMA_EXPORT/PROCEDURE/ALTER_PROCEDURE
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/INDEX/INDEX
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Procesando el tipo de objeto SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+. . "EVENTOPE"."COMPROBANTE_PAGO"                47.3 KB     576 filas exportadas
+. . "EVENTOPE"."AUDITORIA_OPERACION":"AUDIT_2026_Q3"   22.9 KB     236 filas exportadas
+. . "EVENTOPE"."AUDITORIA_OPERACION":"AUDIT_2026_Q2"   21.5 KB     213 filas exportadas
+. . "EVENTOPE"."AUDITORIA_OPERACION":"AUDIT_2026_Q1"   19.1 KB     179 filas exportadas
+. . "EVENTOPE"."AUDITORIA_OPERACION":"AUDIT_2026_Q4"   17.2 KB     144 filas exportadas
+. . "EVENTOPE"."REEMBOLSO"                       11.3 KB      69 filas exportadas
+. . "EVENTOPE"."LIQUIDACION_ORGANIZADOR"         10.5 KB      34 filas exportadas
+. . "EVENTOPE"."USUARIO_INTERNO"                  8.1 KB      12 filas exportadas
+. . "EVENTOPE"."COMISION_CONFIG"                  7.5 KB       3 filas exportadas
+. . "EVENTOPE"."ROL"                              6.3 KB       5 filas exportadas
+. . "EVENTOPE"."AUDITORIA_OPERACION":"AUDIT_2027_Q1"      0 KB       0 filas exportadas
+. . "EVENTOPE"."AUDITORIA_OPERACION":"AUDIT_MAX"      0 KB       0 filas exportadas
+La tabla maestra "SYSTEM"."SYS_EXPORT_SCHEMA_01" se ha cargado/descargado correctamente
+******************************************************************************
+El juego de archivos de volcado para SYSTEM.SYS_EXPORT_SCHEMA_01 es:
+  C:\BACKUPS\ORACLE\EVENTOPE_20261201.DMP
+El trabajo "SYSTEM"."SYS_EXPORT_SCHEMA_01" ha terminado correctamente en Mar Dic 1 16:27:30 2026 elapsed 0 00:00:37
