@@ -24,6 +24,8 @@ Se enlazan con PostgreSQL por los mismos IDs (`id_evento`, `id_cliente`, `id_ent
 
 | 9 | `Replicacion/Scripts/1_Iniciar_ReplicaSet.js` → `2_Pruebas_Replicacion.js` → `3_Failover.js` | Replica set `rs_eventope` (27018 primario, 27019 secundario, 27020 secundario oculto con 30 s de retraso); comandos de arranque dentro del archivo 1 |
 
+| 10 | `Fragmentacion/Scripts/1_Iniciar_Cluster.js` → `2_Fragmentar_Colecciones.js` → `3_Pruebas_Fragmentacion.js` | Sharding: config server 27030, shards 27031 y 27032, router `mongos` 27040; `comentarios_asistentes` por hash `{id_evento: "hashed", id_cliente: 1}` y `notificaciones` por rango con zonas (clientes 1–250 / 251–500); comandos de arranque dentro del archivo 1 |
+
 Los respaldos (`.archive.gz`) se guardan en `C:\backups\mongo`, fuera del repo.
 
 **Después de la parte B la autenticación está activa**: todo script posterior se ejecuta con
@@ -40,6 +42,10 @@ Los respaldos (`.archive.gz`) se guardan en `C:\backups\mongo`, fuera del repo.
   primario visible en n2 a +1 s y en n3 (retrasado) recién a +36 s; lag medido n2 0 s / n3 33 s;
   escritura en secundario rechazada (NotWritablePrimary); failover: n2 nuevo primario en 5.3 s,
   n1 reincorporado como PRIMARY y con la escritura hecha durante su caída.
+- Fragmentación (sharding, 2 shards + config server + mongos): 3100 documentos cargados vía mongos;
+  reseñas 380 + 180 = 560 y notificaciones 421 + 379 = 800 (sin duplicados); zonas respetadas
+  (clientes 1–250 en sh1, 251–500 en sh2); consulta por `id_evento` → SINGLE_SHARD, consulta sin la
+  clave → SHARD_MERGE; índice único sobre `id_entrada` rechazado y reemplazado por uno con la clave.
 
 Los datos usan las mismas fórmulas que `3.1 Postgresql/6. Data.sql` (reseñas solo de entradas USADAS).
 Evidencias en `evidencias/` (01 base, 02 colecciones, 03 datos, ...).
