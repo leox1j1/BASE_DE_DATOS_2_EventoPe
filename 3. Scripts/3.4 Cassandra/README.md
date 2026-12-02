@@ -29,6 +29,7 @@ Tablas (7, una por consulta): `qr_tokens_activos` (TTL), `accesos_por_evento_dia
 | 7 | `7. Backups_Restore.cql` | desde aquí con `-u u_admin_cass` (pide la contraseña); snapshot, copia a `C:\backups\cassandra`, TRUNCATE + `nodetool import` |
 | 8 | `Replicacion/Scripts/1_Estado_Replicas.cql` → `2_Nodo_Caido.cql` → `3_Nodo_Recuperado.cql` | `docker stop/start` de un nodo entre script y script (indicado en cada archivo) |
 | 9 | `Fragmentacion/Scripts/1_Fragmentacion_Hash.cql` | keyspace de prueba RF=1 + `nodetool getendpoints/tablestats` |
+| 10 | `Scripts/1_Consultas_CQL.cql` | `docker exec -it cass1 cqlsh -u u_analista_cass -f "/scripts/Scripts/1_Consultas_CQL.cql"`: las 7 preguntas Q1–Q7, cada una sobre UNA partición |
 
 DbGate: New connection → Apache Cassandra → Server `cass1`, Port `9042`, Local Data Center `dc_lima`,
 usuario `cassandra` (antes del script 5) o `u_admin_cass` (después).
