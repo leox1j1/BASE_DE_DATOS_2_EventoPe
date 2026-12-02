@@ -70,13 +70,26 @@ GROUP BY r.nombre, u.nombres
 ORDER BY operaciones DESC, r.nombre;
 -- >>> CAPTURA: 10_o5_bitacora_por_usuario.png
 
--- O6. Optimización: comprobantes EMITIDOS de un evento -> el plan usa el índice compuesto
---     idx_comprobante_evento (id_evento_ref, estado) en vez de recorrer la tabla
-EXPLAIN PLAN FOR
-SELECT id_comprobante, serie, numero, monto_total, monto_comision
-FROM comprobante_pago
+-- O6. Optimización basada en costos: el optimizador usa el índice SOLO cuando conviene.
+--     Primero se actualizan las estadísticas (los datos se recargaron), luego se comparan 2 planes:
+--     a) comprobantes de UN cliente  -> ~2 de 576 filas (muy selectivo) -> idx_comprobante_cliente
+--     b) comprobantes de UN evento   -> ~15 de 576 filas, pocos bloques -> leer la tabla es más barato
+BEGIN
+  DBMS_STATS.GATHER_TABLE_STATS(USER, 'COMPROBANTE_PAGO', cascade => TRUE);
+END;
+/
+
+EXPLAIN PLAN SET STATEMENT_ID = 'o6_cliente' FOR
+SELECT id_comprobante, serie, numero, monto_total FROM comprobante_pago WHERE id_cliente_ref = 8;
+
+EXPLAIN PLAN SET STATEMENT_ID = 'o6_evento' FOR
+SELECT id_comprobante, serie, numero, monto_total FROM comprobante_pago
 WHERE id_evento_ref = 7 AND estado = 'EMITIDO';
 
-SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(format => 'BASIC +PREDICATE'));
--- Esperado: "INDEX RANGE SCAN | IDX_COMPROBANTE_EVENTO" con access("ID_EVENTO_REF"=7 AND "ESTADO"='EMITIDO')
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'o6_cliente', 'TYPICAL'));
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY(NULL, 'o6_evento',  'TYPICAL'));
+-- Esperado: a) INDEX RANGE SCAN de IDX_COMPROBANTE_CLIENTE (+ TABLE ACCESS BY INDEX ROWID);
+--           b) TABLE ACCESS FULL de COMPROBANTE_PAGO con un costo bajo: con 576 filas la tabla ocupa
+--              muy pocos bloques y el optimizador calcula que recorrerla cuesta menos que ir al índice.
+-- La mejora con volumen real se midió en "3. Indices.sql" (tabla grande: Cost 580 -> 3).
 -- >>> CAPTURA: 10_o6_plan_indice.png
