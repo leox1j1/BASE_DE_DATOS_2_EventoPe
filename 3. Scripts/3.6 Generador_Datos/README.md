@@ -1,0 +1,28 @@
+# 3.6 Generador_Datos — cómo se generan datos coherentes en los 5 motores
+
+En el diseño inicial se pensó un generador central. En la implementación final **cada motor genera sus
+datos con las MISMAS fórmulas** que `3.1 Postgresql/6. Data.sql`, escritas en el lenguaje de cada motor.
+Así ningún motor depende de otro para cargarse y no se necesita Python en la PC (Python corre dentro del
+contenedor de Cassandra).
+
+| Motor | Generador | Lenguaje |
+|---|---|---|
+| PostgreSQL (fuente de los IDs) | `3.1 Postgresql/6. Data.sql` | SQL con `generate_series` |
+| Oracle | `3.2 Oracle/6. Data.sql` | PL/SQL (bucles con las mismas fórmulas) |
+| MongoDB | `3.3 MongoDB/6. Data.js` | JavaScript (mongosh) |
+| Cassandra | `3.4 Cassandra/datos/generar_datos.py` → CSV → `6. Data.cql` (`COPY FROM`) | Python estándar (dentro del contenedor) |
+| Hadoop | no genera: Spark **lee** los 4 motores (`3.5 Hadoop/notebooks/EventoPe_BigData.ipynb`) | PySpark |
+
+Fórmulas compartidas (transacción `t`, entrada `j`, evento `e`):
+- cliente de `t` = `(t*7) % 500 + 1`; evento de `t` = `(t-1) % 40 + 1`
+- fecha de `t` = 2026-01-05 08:00 + `(t*37) % 320` días + `(t*13) % 600` minutos (hora de Lima)
+- `t` ANULADA si `t % 25 = 0`; PENDIENTE si `t % 20 = 0`; si no PAGADA
+- entrada `j` pertenece a la transacción `j` (o `j-600`); zona `j % 3 + 1`
+- evento CANCELADO si `e % 13 = 0`; FINALIZADO si su fecha es anterior al 29/11/2026; si no PROGRAMADO
+- entrada USADA si el evento está FINALIZADO, la compra no está anulada y `j % 5 ≠ 0`
+- comisión 3 %, 4 % o 5 % según `t % 3`
+
+Verificación de que los generadores coinciden (resultados reales): 560 entradas USADAS en PostgreSQL =
+560 reseñas en MongoDB = 560 ingresos PERMITIDOS en Cassandra; 552 comprobantes de Oracle con comisión y
+monto idénticos a PostgreSQL (conciliación en Spark). Las compras 601–603 existen solo en PostgreSQL porque
+se hicieron después de la carga con `sp_comprar_entrada`.
