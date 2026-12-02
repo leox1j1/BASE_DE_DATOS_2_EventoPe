@@ -1,0 +1,140 @@
+# docker-compose.yml | EventoPe | Hadoop 3.5.0 (HDFS + YARN) + JupyterLab con PySpark 3.5.0
+# Autor: Leo | Propósito: capa de analítica Big Data (guía S16), que une los 4 motores.
+#
+# | Contenedor      | Puerto | Rol                                                          |
+# |-----------------|--------|--------------------------------------------------------------|
+# | namenode        | 9870   | HDFS: guarda el "índice" de archivos y bloques (web UI)       |
+# | datanode        | 9864   | HDFS: guarda los bloques de datos                            |
+# | resourcemanager | 8088   | YARN: reparte CPU/memoria entre trabajos (web UI)            |
+# | nodemanager     | 8042   | YARN: ejecuta los trabajos en el nodo                        |
+# | jupyter         | 8888   | JupyterLab + PySpark (Spark SQL), token: eventope            |
+#
+# Diferencia con el laboratorio S16: allí PostgreSQL y MongoDB son contenedores con datos de
+# ejemplo; aquí Spark lee las bases REALES de EventoPe que corren en Windows, a través del
+# nombre especial host.docker.internal (= la PC anfitriona):
+#   PostgreSQL 18 (5432) -> JDBC      MongoDB 9.0 (27017) -> conector Spark
+#   Oracle 26ai (1521)   -> JDBC      Cassandra (Docker)  -> CSV exportado e ingestado a HDFS
+#
+# USO (PowerShell, carpeta "3.5 Hadoop"). ANTES: apagar Cassandra (docker compose stop en
+# "3.4 Cassandra") para liberar RAM; PostgreSQL, MongoDB y Oracle deben estar encendidos.
+#   docker compose up -d     -> arranca (la 1.a vez formatea HDFS solo)
+#   docker compose ps        -> 5 contenedores "Up" (hdfs-init solo corre al inicio y termina)
+#   docker compose stop      -> apaga sin borrar datos
+#   docker compose down -v   -> BORRA todo, incluido HDFS (solo para empezar de cero)
+
+name: eventope_bigdata
+
+x-hadoop-env: &hadoop-env
+  CORE-SITE.XML_fs.defaultFS: hdfs://namenode:9000
+  HDFS-SITE.XML_dfs.namenode.rpc-address: namenode:9000
+  HDFS-SITE.XML_dfs.namenode.name.dir: file:///tmp/hadoop-root/dfs/name
+  HDFS-SITE.XML_dfs.datanode.data.dir: file:///tmp/hadoop-root/dfs/data
+  HDFS-SITE.XML_dfs.replication: "1"              # 1 solo DataNode en el laboratorio
+  HDFS-SITE.XML_dfs.webhdfs.enabled: "true"
+  HDFS-SITE.XML_dfs.permissions.enabled: "false"
+  HDFS-SITE.XML_dfs.client.use.datanode.hostname: "true"
+  YARN-SITE.XML_yarn.resourcemanager.hostname: resourcemanager
+  YARN-SITE.XML_yarn.nodemanager.aux-services: mapreduce_shuffle
+  YARN-SITE.XML_yarn.nodemanager.resource.memory-mb: "2048"   # memoria que YARN reparte
+  YARN-SITE.XML_yarn.scheduler.minimum-allocation-mb: "256"
+  YARN-SITE.XML_yarn.nodemanager.vmem-check-enabled: "false"
+  MAPRED-SITE.XML_mapreduce.framework.name: yarn
+  MAPRED-SITE.XML_yarn.app.mapreduce.am.resource.mb: "512"    # por defecto 1536: no cabrían las tareas
+  MAPRED-SITE.XML_mapreduce.map.memory.mb: "512"
+  MAPRED-SITE.XML_mapreduce.reduce.memory.mb: "512"
+  MAPRED-SITE.XML_mapreduce.map.java.opts: -Xmx400m
+  MAPRED-SITE.XML_mapreduce.reduce.java.opts: -Xmx400m
+  MAPRED-SITE.XML_yarn.app.mapreduce.am.env: HADOOP_MAPRED_HOME=/opt/hadoop
+  MAPRED-SITE.XML_mapreduce.map.env: HADOOP_MAPRED_HOME=/opt/hadoop
+  MAPRED-SITE.XML_mapreduce.reduce.env: HADOOP_MAPRED_HOME=/opt/hadoop
+  HADOOP_HEAPSIZE_MAX: 512m
+
+services:
+  # Paso previo automático (reemplaza los "chown" manuales de la guía S16): los volúmenes
+  # nacen con dueño root y Hadoop corre como el usuario hadoop (uid 1001, gid 100).
+  hdfs-init:
+    image: apache/hadoop:3.5.0
+    container_name: hdfs-init
+    user: root
+    entrypoint: ["sh", "-c", "chown -R 1001:100 /tmp/hadoop-root/dfs/name /tmp/hadoop-root/dfs/data && echo permisos-ok"]
+    volumes:
+      - namenode_data:/tmp/hadoop-root/dfs/name
+      - datanode_data:/tmp/hadoop-root/dfs/data
+    networks: [bigdata_net]
+
+  namenode:
+    image: apache/hadoop:3.5.0
+    container_name: namenode
+    hostname: namenode
+    # Formatea HDFS SOLO la primera vez (si todavía no existe current/VERSION) y arranca
+    command: ["bash", "-c", "[ -f /tmp/hadoop-root/dfs/name/current/VERSION ] || hdfs namenode -format -nonInteractive; exec hdfs namenode"]
+    depends_on:
+      hdfs-init:
+        condition: service_completed_successfully
+    ports: ["9870:9870", "9000:9000"]
+    environment: *hadoop-env
+    volumes:
+      - namenode_data:/tmp/hadoop-root/dfs/name
+      - ./datos_origen:/datos_origen:ro                # CSV exportados (para hdfs dfs -put)
+    networks: [bigdata_net]
+
+  datanode:
+    image: apache/hadoop:3.5.0
+    container_name: datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+    ports: ["9864:9864"]
+    environment: *hadoop-env
+    volumes:
+      - datanode_data:/tmp/hadoop-root/dfs/data
+    networks: [bigdata_net]
+
+  resourcemanager:
+    image: apache/hadoop:3.5.0
+    container_name: resourcemanager
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    depends_on: [namenode, datanode]
+    ports: ["8088:8088"]
+    environment: *hadoop-env
+    networks: [bigdata_net]
+
+  nodemanager:
+    image: apache/hadoop:3.5.0
+    container_name: nodemanager
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    depends_on: [resourcemanager]
+    ports: ["8042:8042"]
+    environment: *hadoop-env
+    networks: [bigdata_net]
+
+  jupyter:
+    image: jupyter/pyspark-notebook:spark-3.5.0
+    container_name: jupyter
+    hostname: jupyter
+    ports: ["8888:8888", "4040:4040"]                  # 4040 = Spark UI mientras corre el notebook
+    user: root                                         # solo para arreglar permisos al iniciar;
+    environment:                                       # luego Jupyter corre como el usuario jovyan
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: eventope
+      CHOWN_EXTRA: /home/jovyan/.ivy2,/home/jovyan/metastore
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ./datos_origen:/home/jovyan/datos_origen:ro
+      - ivy_cache:/home/jovyan/.ivy2                  # conectores JDBC/Mongo descargados 1 sola vez
+      - hive_metastore:/home/jovyan/metastore          # catálogo de Hive (Derby): nombres de tablas
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [bigdata_net]
+
+volumes:
+  namenode_data:
+  datanode_data:
+  ivy_cache:
+  hive_metastore:
+
+networks:
+  bigdata_net:
+    name: bigdata_net

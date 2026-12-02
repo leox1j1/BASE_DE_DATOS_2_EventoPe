@@ -1,1 +1,7 @@
 globals_*.sql
+
+# Jupyter / Spark (3.5 Hadoop): archivos temporales que no son del proyecto
+.ipynb_checkpoints/
+derby.log
+metastore_db/
+spark-warehouse/
