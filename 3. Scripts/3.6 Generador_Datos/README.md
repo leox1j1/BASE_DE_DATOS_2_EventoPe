@@ -28,5 +28,6 @@ Fórmulas compartidas (transacción `t`, entrada `j`, evento `e`):
 
 Verificación de que los generadores coinciden (resultados reales): 560 entradas USADAS en PostgreSQL =
 560 reseñas en MongoDB = 560 ingresos PERMITIDOS en Cassandra; 552 comprobantes de Oracle con comisión y
-monto idénticos a PostgreSQL (conciliación en Spark). Las compras 601–603 existen solo en PostgreSQL porque
-se hicieron después de la carga con `sp_comprar_entrada`.
+monto idénticos a PostgreSQL y 0 ventas pagadas sin comprobante (conciliación en Spark, 03/12/2026).
+Una compra nueva hecha con `sp_comprar_entrada` existe solo en PostgreSQL hasta que se emita su comprobante:
+la conciliación la muestra como "pendiente de facturar".

@@ -14,5 +14,8 @@ hashes de las contraseñas de los roles.
 Notas:
 - Hadoop no tiene archivo de respaldo: sus 7 datasets se regeneran desde los 4 motores ejecutando el notebook
   `3.5 Hadoop/notebooks/EventoPe_BigData.ipynb`, y HDFS guarda sus bloques en volúmenes de Docker.
+- Todos estos respaldos se tomaron ANTES de la recarga del 03/12/2026 que corrigió las fechas de compra
+  (ahora siempre anteriores a su evento): los conteos e IDs son los mismos; cambian las fechas de compra.
+  Demuestran el procedimiento de respaldo y restauración verificado en cada motor.
 - Los snapshots de Cassandra son del 02/12/2026 00:36, **antes** de la recarga que corrigió las horas
   (ver `3.4 Cassandra/README.md`): los conteos e IDs son los mismos, las horas tienen el desfase antiguo.

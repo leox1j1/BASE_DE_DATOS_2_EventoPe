@@ -70,7 +70,7 @@ se alternan (por eso Cassandra llega a Hadoop como CSV).
 - Índices: PostgreSQL 52.865 ms → 0.578 ms; Oracle Cost 580 → 3; MongoDB 213 ms → 0 ms (COLLSCAN → IXSCAN);
   Cassandra 1.64 s (ALLOW FILTERING) → 0.126 s (SAI) → 0.006 s (por partición).
 - Replicación: PostgreSQL streaming async; MongoDB failover en 5.3 s; Cassandra con un nodo caído sigue
-  operando en `ONE` y recibe los hints al volver; HDFS con 2 DataNodes (evidencia pendiente de ejecución).
+  operando en `ONE` y recibe los hints al volver; HDFS guarda cada bloque en 2 DataNodes y lee con uno caído.
 - Fragmentación: poda de particiones en PostgreSQL y Oracle; MongoDB SINGLE_SHARD vs SHARD_MERGE; Cassandra
   282 + 278 particiones por nodo (RF=1); Hive con particiones por mes y fecha.
 - Respaldo y recuperación verificados en los 4 motores operacionales.

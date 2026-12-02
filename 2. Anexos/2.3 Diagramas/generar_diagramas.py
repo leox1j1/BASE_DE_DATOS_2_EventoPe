@@ -1,4 +1,4 @@
-﻿# Genera los diagramas de EventoPe como SVG (luego Chrome los pasa a PNG).
+# Genera los diagramas de EventoPe como SVG (luego Chrome los pasa a PNG).
 import os, html
 OUT = os.path.dirname(os.path.abspath(__file__))
 F = "Arial, Helvetica, sans-serif"
@@ -222,7 +222,7 @@ s.tabla("de", 685, 330, W, "dim_evento  (40)  ← PostgreSQL", [("PK", "id_event
   ("", "aforo", "int"), ("", "estado", "string")], HDC, ancho_tipo=175)
 s.tabla("dc", 685, 640, W, "dim_cliente  (500)  ← PostgreSQL", [("PK", "id_cliente", "int"), ("", "cliente", "string"),
   ("", "fecha_registro", "timestamp")], HDC, nota="sin DNI ni correo (minimización)", ancho_tipo=175)
-s.tabla("fv", 40, 120, W, "fact_ventas  (804)  ← PostgreSQL", [("PK", "id_entrada", "int"), ("", "id_transaccion", "int"),
+s.tabla("fv", 40, 120, W, "fact_ventas  (800)  ← PostgreSQL", [("PK", "id_entrada", "int"), ("", "id_transaccion", "int"),
   ("FK", "id_evento", "int"), ("FK", "id_cliente", "int"), ("", "zona", "string"), ("", "precio", "decimal(10,2)"),
   ("", "estado_entrada", "string"), ("", "estado_transaccion", "string"), ("", "metodo_pago", "string"),
   ("", "fecha", "timestamp"), ("P", "mes_compra", "string (yyyy-MM)")], HDC, ancho_tipo=175)
