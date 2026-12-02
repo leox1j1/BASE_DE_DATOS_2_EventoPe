@@ -5,3 +5,6 @@ globals_*.sql
 derby.log
 metastore_db/
 spark-warehouse/
+
+# Archivos temporales de Office (aparecen mientras un .xlsx/.docx/.pptx está abierto)
+~$*
