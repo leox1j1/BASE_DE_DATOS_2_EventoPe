@@ -1,5 +1,10 @@
 globals_*.sql
 
+# Material del curso y notas personales: NO se suben al repositorio
+CLAUDE.md
+clases/
+CONSIGNA Y EJEMPLO/
+
 # Jupyter / Spark (3.5 Hadoop): archivos temporales que no son del proyecto
 .ipynb_checkpoints/
 derby.log
