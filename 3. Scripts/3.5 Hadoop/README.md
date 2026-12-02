@@ -82,6 +82,17 @@ docker exec resourcemanager yarn application -list -appStates ALL
 
 **Al terminar:** `docker compose stop` (no borra HDFS).
 
+## Resultados reales (02/12/2026)
+- Fuentes: PostgreSQL 804 entradas (560 USADAS), 603 transacciones · MongoDB 560 reseñas · Oracle 576
+  comprobantes (552 EMITIDOS) y 34 liquidaciones · Cassandra 800 accesos (560 PERMITIDO = 560 USADAS de PG, 240 RECHAZADO).
+- 7 tablas Hive/Parquet en `/eventope/dw`: dim_evento 40, dim_cliente 500, fact_ventas 804, fact_accesos 800,
+  fact_comentarios 560, fact_liquidaciones 40, resumen_evento 40.
+- Conciliación PG–Oracle: 555 ventas PAGADAS; 552 con comprobante (comisión y monto idénticos en las 552);
+  3 sin comprobante (transacciones 601–603 de las pruebas de `sp_comprar_entrada` del 30/11).
+- Poda de particiones Hive: la consulta de ventas sep–nov lee 3 particiones (`PartitionFilters`).
+- HDFS: `fsck` HEALTHY, 51 archivos, 44 bloques, 1 DataNode vivo.
+- MapReduce en YARN (grep): 560 PERMITIDO / 240 RECHAZADO; 2 trabajos FINISHED / SUCCEEDED.
+
 ## Plan B para Oracle (si Oracle no está disponible el día de la demo)
 En SQL Developer (conexión `eventope_owner`): clic derecho en `COMPROBANTE_PAGO` → Exportar → formato `csv`,
 encabezado sí → `datos_origen\oracle\comprobante_pago.csv`; igual para `LIQUIDACION_ORGANIZADOR`.
