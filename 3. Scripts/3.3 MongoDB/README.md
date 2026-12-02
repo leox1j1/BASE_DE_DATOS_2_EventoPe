@@ -22,6 +22,8 @@ Se enlazan con PostgreSQL por los mismos IDs (`id_evento`, `id_cliente`, `id_ent
 
 | 8 | `7. Backups_Restore.js` | `mongodump`/`mongorestore` en PowerShell (comandos dentro del archivo) y verificación con `mongosh ... --file "7. Backups_Restore.js"` |
 
+| 9 | `Replicacion/Scripts/1_Iniciar_ReplicaSet.js` → `2_Pruebas_Replicacion.js` → `3_Failover.js` | Replica set `rs_eventope` (27018 primario, 27019 secundario, 27020 secundario oculto con 30 s de retraso); comandos de arranque dentro del archivo 1 |
+
 Los respaldos (`.archive.gz`) se guardan en `C:\backups\mongo`, fuera del repo.
 
 **Después de la parte B la autenticación está activa**: todo script posterior se ejecuta con
@@ -34,6 +36,10 @@ Los respaldos (`.archive.gz`) se guardan en `C:\backups\mongo`, fuera del repo.
 - Seguridad: autenticación activada; 5 usuarios y 3 roles propios con pruebas de permitido/denegado.
 - Respaldo: `mongodump` (96 KB) → `mongorestore` a `eventope_restore`: 3100 restaurados, 0 fallidos;
   conteos, índices, validación, vista y contenido idénticos.
+- Replicación (replica set `rs_eventope`, 3 nodos): mismos conteos en los 3 nodos; escritura en el
+  primario visible en n2 a +1 s y en n3 (retrasado) recién a +36 s; lag medido n2 0 s / n3 33 s;
+  escritura en secundario rechazada (NotWritablePrimary); failover: n2 nuevo primario en 5.3 s,
+  n1 reincorporado como PRIMARY y con la escritura hecha durante su caída.
 
 Los datos usan las mismas fórmulas que `3.1 Postgresql/6. Data.sql` (reseñas solo de entradas USADAS).
 Evidencias en `evidencias/` (01 base, 02 colecciones, 03 datos, ...).
