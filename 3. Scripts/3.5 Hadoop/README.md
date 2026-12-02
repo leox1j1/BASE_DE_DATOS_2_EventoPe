@@ -73,16 +73,18 @@ docker exec namenode hdfs dfsadmin -report | Select-String "Live datanodes|Confi
 ```
 docker exec namenode hdfs dfsadmin -report | Select-String "Live datanodes|^Name:"
 docker exec namenode hdfs dfs -setrep -w 2 /eventope
-docker exec namenode hdfs fsck /eventope/dw/fact_accesos -files -blocks -locations | Select-String "Live_repl|Average block replication|Status"
+docker exec namenode bash -c "hdfs fsck /eventope/dw/fact_accesos -files -blocks -locations 2>/dev/null | grep -E 'Live_repl|Average block replication|Status' | cut -c1-160 | tail -6"
 ```
 → `10_hdfs_replicacion.png` (`Live datanodes (2)`, cada bloque con `Live_repl=2` en las 2 IP, `Average block replication: 2.0`).
 `-setrep` solo hace falta para archivos escritos antes de tener 2 DataNodes; lo nuevo ya nace con 2 copias.
 ```
 docker stop datanode
-docker exec namenode hdfs dfs -cat /eventope/raw/cassandra/accesos_por_evento_dia.csv | Select-Object -First 3
+docker ps -a --filter "name=datanode" --format "{{.Names}}  {{.Status}}"
+docker exec namenode bash -c "hdfs dfs -cat /eventope/raw/cassandra/accesos_por_evento_dia.csv 2>&1 | grep -v -E '^[[:space:]]+at |Unable to write' | head -5 | cut -c1-160"
 docker start datanode
 ```
-→ `10_hdfs_nodo_caido.png` (con un DataNode apagado el archivo se sigue leyendo desde la otra copia).
+→ `10_hdfs_nodo_caido.png`: `datanode` aparece `Exited` y aun así salen las filas del CSV, leídas desde la copia
+de `datanode2` (a veces antes sale un `WARN ... datanode/<unresolved>`: el cliente intentó primero la copia caída).
 
 **Paso 5. MapReduce en YARN** (procesamiento por lotes, S17): cuenta escaneos PERMITIDO/RECHAZADO del CSV de Cassandra
 ```
@@ -97,15 +99,17 @@ docker exec resourcemanager yarn application -list -appStates ALL
 
 **Al terminar:** `docker compose stop` (no borra HDFS).
 
-## Resultados reales (02/12/2026)
-- Fuentes: PostgreSQL 804 entradas (560 USADAS), 603 transacciones · MongoDB 560 reseñas · Oracle 576
+## Resultados reales (03/12/2026, datos recargados con las fechas corregidas)
+- Fuentes: PostgreSQL 800 entradas (560 USADAS), 600 transacciones · MongoDB 560 reseñas · Oracle 576
   comprobantes (552 EMITIDOS) y 34 liquidaciones · Cassandra 800 accesos (560 PERMITIDO = 560 USADAS de PG, 240 RECHAZADO).
-- 7 tablas Hive/Parquet en `/eventope/dw`: dim_evento 40, dim_cliente 500, fact_ventas 804, fact_accesos 800,
+- 7 tablas Hive/Parquet en `/eventope/dw`: dim_evento 40, dim_cliente 500, fact_ventas 800, fact_accesos 800,
   fact_comentarios 560, fact_liquidaciones 40, resumen_evento 40.
-- Conciliación PG–Oracle: 555 ventas PAGADAS; 552 con comprobante (comisión y monto idénticos en las 552);
-  3 sin comprobante (transacciones 601–603 de las pruebas de `sp_comprar_entrada` del 30/11).
-- Poda de particiones Hive: la consulta de ventas sep–nov lee 3 particiones (`PartitionFilters`).
-- HDFS: `fsck` HEALTHY, 51 archivos, 44 bloques, 1 DataNode vivo.
+- Conciliación PG–Oracle: 552 ventas PAGADAS = 552 comprobantes EMITIDOS, comisión y monto idénticos en las 552,
+  0 sin comprobante. (Con la carga anterior aparecían 3 compras de prueba de `sp_comprar_entrada` sin comprobante:
+  la consulta sirve para detectar ventas aún no facturadas; se puede repetir en vivo con una compra nueva.)
+- Poda de particiones Hive: la consulta de ventas sep–nov lee solo esas 3 particiones (`PartitionFilters`).
+- HDFS: `fsck` HEALTHY; 2 DataNodes vivos, cada bloque con `Live_repl=2` (Average block replication 2.0);
+  con `datanode` apagado el CSV se sigue leyendo desde `datanode2`.
 - MapReduce en YARN (grep): 560 PERMITIDO / 240 RECHAZADO; 2 trabajos FINISHED / SUCCEEDED.
 
 ## Plan B para Oracle (si Oracle no está disponible el día de la demo)
