@@ -69,6 +69,21 @@ docker exec namenode hdfs dfsadmin -report | Select-String "Live datanodes|Confi
 ```
 → `10_hdfs_fsck_report.png`
 
+**Paso 4b. Replicación de HDFS (2 DataNodes, `dfs.replication = 2`)**
+```
+docker exec namenode hdfs dfsadmin -report | Select-String "Live datanodes|^Name:"
+docker exec namenode hdfs dfs -setrep -w 2 /eventope
+docker exec namenode hdfs fsck /eventope/dw/fact_accesos -files -blocks -locations | Select-String "Live_repl|Average block replication|Status"
+```
+→ `10_hdfs_replicacion.png` (`Live datanodes (2)`, cada bloque con `Live_repl=2` en las 2 IP, `Average block replication: 2.0`).
+`-setrep` solo hace falta para archivos escritos antes de tener 2 DataNodes; lo nuevo ya nace con 2 copias.
+```
+docker stop datanode
+docker exec namenode hdfs dfs -cat /eventope/raw/cassandra/accesos_por_evento_dia.csv | Select-Object -First 3
+docker start datanode
+```
+→ `10_hdfs_nodo_caido.png` (con un DataNode apagado el archivo se sigue leyendo desde la otra copia).
+
 **Paso 5. MapReduce en YARN** (procesamiento por lotes, S17): cuenta escaneos PERMITIDO/RECHAZADO del CSV de Cassandra
 ```
 docker exec resourcemanager bash -c "hdfs dfs -rm -r -f /eventope/mapreduce; yarn jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.5.0.jar grep /eventope/raw/cassandra /eventope/mapreduce/resultado_puerta 'PERMITIDO|RECHAZADO'"

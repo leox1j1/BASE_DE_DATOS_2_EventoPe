@@ -1,4 +1,4 @@
-# Genera los diagramas de EventoPe como SVG (luego Chrome los pasa a PNG).
+﻿# Genera los diagramas de EventoPe como SVG (luego Chrome los pasa a PNG).
 import os, html
 OUT = os.path.dirname(os.path.abspath(__file__))
 F = "Arial, Helvetica, sans-serif"
@@ -271,7 +271,7 @@ s.nodo(600, 800, 440, 160, "Almacenamiento en HDFS", [
   "/eventope/dw/<tabla>/part-*.parquet",
   "/eventope/dw/fact_ventas/mes_compra=2026-09/…",
   "/eventope/dw/fact_accesos/fecha=2026-02-09/…",
-  "Bloques HDFS en el DataNode (replicación 1 en lab)",
+  "Bloques en 2 DataNodes (dfs.replication = 2)",
   "Poda de particiones: WHERE mes_compra BETWEEN …",
   "lee solo esas carpetas (PartitionFilters)"], HDC, "#fffaf0")
 leyenda(s, 1090, 800, [("PK", "#c62828", "clave / grano del dataset"), ("FK", "#2e7d32", "unión con la dimensión"),
@@ -351,28 +351,31 @@ s.text(1200, 395, "QR dinámico: TTL + LWT (IF usado = false) contra la doble en
 # Hadoop
 s.rect(1185, 445, 670, 715, "#ffffff", HDC, 8, sw=1.6)
 s.text(1200, 468, "Hadoop 3.5 + Spark 3.5 — analítica (red bigdata_net)", 14, HDC, "bold")
-s.nodo(1205, 485, 200, 95, "namenode :9870/9000", ["HDFS: metadatos", "(índice de bloques)"], HDC)
-s.nodo(1445, 485, 200, 95, "datanode :9864", ["HDFS: bloques", "Parquet de eventope_dw"], HDC)
-s.nodo(1205, 610, 200, 95, "resourcemanager :8088", ["YARN: reparte", "CPU y memoria"], HDC)
-s.nodo(1445, 610, 200, 95, "nodemanager :8042", ["YARN: ejecuta", "MapReduce (grep)"], HDC)
-s.line([(1405, 532), (1445, 532)], HDC, both=True)
-s.line([(1405, 657), (1445, 657)], HDC, both=True)
+s.nodo(1205, 485, 190, 95, "namenode :9870/9000", ["HDFS: metadatos", "(índice de bloques)"], HDC)
+s.nodo(1415, 485, 190, 95, "datanode :9864", ["HDFS: bloques", "copia 1 de cada bloque"], HDC)
+s.nodo(1625, 485, 190, 95, "datanode2 :9865", ["HDFS: bloques", "copia 2 (replicación 2)"], HDC)
+s.nodo(1205, 610, 190, 95, "resourcemanager :8088", ["YARN: reparte", "CPU y memoria"], HDC)
+s.nodo(1415, 610, 190, 95, "nodemanager :8042", ["YARN: ejecuta", "MapReduce (grep)"], HDC)
+s.line([(1395, 532), (1415, 532)], HDC, both=True)
+s.line([(1605, 532), (1625, 532)], HDC, both=True)
+s.line([(1395, 657), (1415, 657)], HDC, both=True)
 s.nodo(1205, 740, 630, 150, "jupyter :8888 — JupyterLab + PySpark 3.5 (Spark SQL + Hive)", [
        "notebook EventoPe_BigData.ipynb · base Hive eventope_dw (catálogo Derby)",
        "7 datasets Parquet: dim_evento, dim_cliente, fact_ventas (P mes),",
        "fact_accesos (P fecha), fact_comentarios, fact_liquidaciones, resumen_evento",
        "consulta cruzada: ventas + asistencia + calificación + comisión por evento",
        "conciliación PG ↔ Oracle · lee de Windows vía host.docker.internal"], SPC, "#fff6f0")
-s.line([(1760, 740), (1760, 520), (1645, 520)], SPC)
-s.text(1765, 640, "escribe Parquet", 11, SPC, "bold")
-s.text(1200, 920, "Verificación: hdfs dfs -ls/-du/-count, hdfs fsck (HEALTHY), dfsadmin -report,", 11, "#3e4c59")
+s.line([(1720, 740), (1720, 580)], SPC)
+s.text(1712, 700, "escribe Parquet", 11, SPC, "bold", "end")
+s.text(1200, 920, "Verificación: hdfs dfs -ls/-du/-count, hdfs fsck (HEALTHY, replicación 2.0), dfsadmin -report,", 11, "#3e4c59")
 s.text(1200, 937, "yarn application -list (2 trabajos SUCCEEDED), relectura de Parquet desde HDFS", 11, "#3e4c59")
 # flujos hacia Spark (por pasillos libres; los nombres van en la leyenda de conexiones)
 s.line([(565, 250), (579, 250), (579, 736), (1156, 736), (1156, 830), (1205, 830)], PGC, dash=True)
 s.line([(565, 560), (574, 560), (574, 744), (1150, 744), (1150, 852), (1205, 852)], ORC, dash=True)
 s.line([(1110, 200), (1161, 200), (1161, 810), (1205, 810)], MGC, dash=True)
-s.line([(1855, 300), (1868, 300), (1868, 560), (1645, 560)], CSC, dash=True)
-s.text(1760, 586, "COPY TO csv → hdfs dfs -put", 11, CSC, "bold", "middle")
+s.line([(1855, 300), (1868, 300), (1868, 532), (1815, 532)], CSC, dash=True)
+s.text(1728, 612, "COPY TO csv", 11, CSC, "bold")
+s.text(1728, 627, "→ hdfs dfs -put", 11, CSC, "bold")
 s.text(1200, 975, "Conexiones hacia Spark (líneas punteadas)", 12.5, "#1f2933", "bold")
 for i, (col, t) in enumerate([(PGC, "PostgreSQL → JDBC, usuario u_auditor (solo lectura)"),
                               (ORC, "Oracle → JDBC ojdbc11, usuario u_auditor_fin (solo lectura)"),
@@ -399,7 +402,7 @@ filas = [("PostgreSQL", "ACID · partición por rango (trimestre) · réplica st
          ("Oracle", "ACID · partición por rango en auditoria_operacion · respaldo Data Pump"),
          ("MongoDB", "eventual · replica set de 3 nodos (oplog) · sharding hash y por zonas"),
          ("Cassandra", "eventual afinable (ONE / QUORUM / ALL) · anillo de 2 nodos RF=2 · hash Murmur3"),
-         ("Hadoop", "lote (batch) · bloques HDFS · particiones Hive por fecha y mes · Spark SQL")]
+         ("Hadoop", "lote (batch) · bloques HDFS con 2 copias · particiones Hive por fecha y mes · Spark SQL")]
 for i, (m, d) in enumerate(filas):
     s.text(55, 968 + 19 * i, m, 11.5, [PGC, ORC, MGC, CSC, HDC][i], "bold")
     s.text(160, 968 + 19 * i, d, 11.5, "#3e4c59")

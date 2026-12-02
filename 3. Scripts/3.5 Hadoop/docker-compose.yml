@@ -4,7 +4,8 @@
 # | Contenedor      | Puerto | Rol                                                          |
 # |-----------------|--------|--------------------------------------------------------------|
 # | namenode        | 9870   | HDFS: guarda el "índice" de archivos y bloques (web UI)       |
-# | datanode        | 9864   | HDFS: guarda los bloques de datos                            |
+# | datanode        | 9864   | HDFS: guarda bloques de datos (réplica 1)                    |
+# | datanode2       | 9865   | HDFS: guarda la 2.a copia de cada bloque (replicación = 2)   |
 # | resourcemanager | 8088   | YARN: reparte CPU/memoria entre trabajos (web UI)            |
 # | nodemanager     | 8042   | YARN: ejecuta los trabajos en el nodo                        |
 # | jupyter         | 8888   | JupyterLab + PySpark (Spark SQL), token: eventope            |
@@ -18,7 +19,7 @@
 # USO (PowerShell, carpeta "3.5 Hadoop"). ANTES: apagar Cassandra (docker compose stop en
 # "3.4 Cassandra") para liberar RAM; PostgreSQL, MongoDB y Oracle deben estar encendidos.
 #   docker compose up -d     -> arranca (la 1.a vez formatea HDFS solo)
-#   docker compose ps        -> 5 contenedores "Up" (hdfs-init solo corre al inicio y termina)
+#   docker compose ps        -> 6 contenedores "Up" (hdfs-init solo corre al inicio y termina)
 #   docker compose stop      -> apaga sin borrar datos
 #   docker compose down -v   -> BORRA todo, incluido HDFS (solo para empezar de cero)
 
@@ -29,7 +30,7 @@ x-hadoop-env: &hadoop-env
   HDFS-SITE.XML_dfs.namenode.rpc-address: namenode:9000
   HDFS-SITE.XML_dfs.namenode.name.dir: file:///tmp/hadoop-root/dfs/name
   HDFS-SITE.XML_dfs.datanode.data.dir: file:///tmp/hadoop-root/dfs/data
-  HDFS-SITE.XML_dfs.replication: "1"              # 1 solo DataNode en el laboratorio
+  HDFS-SITE.XML_dfs.replication: "2"              # cada bloque se guarda en los 2 DataNodes
   HDFS-SITE.XML_dfs.webhdfs.enabled: "true"
   HDFS-SITE.XML_dfs.permissions.enabled: "false"
   HDFS-SITE.XML_dfs.client.use.datanode.hostname: "true"
@@ -56,10 +57,11 @@ services:
     image: apache/hadoop:3.5.0
     container_name: hdfs-init
     user: root
-    entrypoint: ["sh", "-c", "chown -R 1001:100 /tmp/hadoop-root/dfs/name /tmp/hadoop-root/dfs/data && echo permisos-ok"]
+    entrypoint: ["sh", "-c", "chown -R 1001:100 /tmp/hadoop-root/dfs/name /tmp/hadoop-root/dfs/data /tmp/dn2 && echo permisos-ok"]
     volumes:
       - namenode_data:/tmp/hadoop-root/dfs/name
       - datanode_data:/tmp/hadoop-root/dfs/data
+      - datanode2_data:/tmp/dn2
     networks: [bigdata_net]
 
   namenode:
@@ -90,12 +92,24 @@ services:
       - datanode_data:/tmp/hadoop-root/dfs/data
     networks: [bigdata_net]
 
+  datanode2:
+    image: apache/hadoop:3.5.0
+    container_name: datanode2
+    hostname: datanode2
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+    ports: ["9865:9864"]
+    environment: *hadoop-env
+    volumes:
+      - datanode2_data:/tmp/hadoop-root/dfs/data
+    networks: [bigdata_net]
+
   resourcemanager:
     image: apache/hadoop:3.5.0
     container_name: resourcemanager
     hostname: resourcemanager
     command: ["yarn", "resourcemanager"]
-    depends_on: [namenode, datanode]
+    depends_on: [namenode, datanode, datanode2]
     ports: ["8088:8088"]
     environment: *hadoop-env
     networks: [bigdata_net]
@@ -132,6 +146,7 @@ services:
 volumes:
   namenode_data:
   datanode_data:
+  datanode2_data:
   ivy_cache:
   hive_metastore:
 
