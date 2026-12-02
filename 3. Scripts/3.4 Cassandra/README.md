@@ -37,6 +37,9 @@ Notas:
 - cqlsh muestra las horas en UTC (`+0000`): 23:30 UTC = 18:30 en Lima.
 - `qr_tokens_activos` tiene TTL de 30 días: si los tokens expiran, volver a ejecutar `6. Data.cql`.
 - El script 4 agrega 1 ingreso y 1 rechazo de la entrada 40 (por eso luego hay 801/802 accesos y 241 alertas).
+- Corrección del 02/12/2026: los CSV tenían horas con desfase `-0500` y `cqlsh COPY FROM` lo aplicó al revés
+  (horas 10 h antes). El generador ahora escribe en UTC (`+0000`) y los datos se recargaron (TRUNCATE + `6. Data.cql`).
+  Las capturas 03–09 tomadas antes muestran esas horas antiguas; conteos e IDs no cambian.
 - Los respaldos (`.tgz`, `schema_eventope_qr.cql`) viven en `C:\backups\cassandra`, fuera del repo.
 
 ## Resultados reales (02/12/2026)

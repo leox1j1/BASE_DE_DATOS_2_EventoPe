@@ -10,7 +10,10 @@ from datetime import datetime, timedelta, timezone
 
 LIMA = timezone(timedelta(hours=-5))
 SALIDA = os.path.dirname(os.path.abspath(__file__))
-TS = "%Y-%m-%d %H:%M:%S-0500"
+def ts(d):
+    # Las horas se calculan en hora de Lima y se escriben en UTC (+0000): cqlsh COPY FROM
+    # interpreta mal los desfases negativos como -0500 (los aplica al revés, 10 h de error).
+    return d.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S+0000")
 
 # ---------------- PostgreSQL: eventos, zonas, transacciones, entradas ----------------
 CATEG = ["Concierto", "Obra De Teatro", "Festival", "Danza", "Stand-Up", "Feria Cultural"]
@@ -76,46 +79,46 @@ for i, j in enumerate(usadas):
 escribir("qr_tokens_activos.csv",
          ["codigo_qr", "id_entrada", "id_evento", "id_cliente", "emitido", "usado"],
          [(codigo_qr(j), j, en["evento"], en["cliente"],
-           (EVENTOS[en["evento"]]["fh"] - timedelta(hours=3)).strftime(TS), en["estado"] == "USADA")
+           ts(EVENTOS[en["evento"]]["fh"] - timedelta(hours=3)), en["estado"] == "USADA")
           for j, en in ENTRADAS.items()])
 
 # 2) accesos_por_evento_dia: partición (id_evento, fecha) -> ingresos del día ordenados por hora
 escribir("accesos_por_evento_dia.csv",
          ["id_evento", "fecha", "hora_ingreso", "id_entrada", "id_cliente", "puerta", "resultado"],
-         [(e, h.strftime("%Y-%m-%d"), h.strftime(TS), j, c, p, r) for e, h, j, c, p, r, d in accesos])
+         [(e, h.strftime("%Y-%m-%d"), ts(h), j, c, p, r) for e, h, j, c, p, r, d in accesos])
 
 # 3) accesos_por_entrada: historial de escaneos de UNA entrada (¿ya ingresó?)
 escribir("accesos_por_entrada.csv",
          ["id_entrada", "fecha_hora", "id_evento", "puerta", "resultado"],
-         [(j, h.strftime(TS), e, p, r) for e, h, j, c, p, r, d in accesos])
+         [(j, ts(h), e, p, r) for e, h, j, c, p, r, d in accesos])
 
 # 4) alertas_fraude_por_evento: solo los rechazos
 escribir("alertas_fraude_por_evento.csv",
          ["id_evento", "fecha_hora", "id_entrada", "tipo_alerta", "puerta", "id_cliente"],
-         [(e, h.strftime(TS), j, d, p, c) for e, h, j, c, p, r, d in accesos if r == "RECHAZADO"])
+         [(e, ts(h), j, d, p, c) for e, h, j, c, p, r, d in accesos if r == "RECHAZADO"])
 
 # 5) escaneos_por_puerta: carga de cada puerta de un evento
 escribir("escaneos_por_puerta.csv",
          ["id_evento", "puerta", "fecha_hora", "id_entrada", "resultado"],
-         [(e, p, h.strftime(TS), j, r) for e, h, j, c, p, r, d in accesos])
+         [(e, p, ts(h), j, r) for e, h, j, c, p, r, d in accesos])
 
 # 6) ventas_por_hora_evento: cada compra en su bloque horario (curva de ventas del evento)
 filas = []
 for t, tr in TRANS.items():
     js = [j for j in (t, t + 600) if j <= 800]
     monto = sum(precio(tr["evento"], ENTRADAS[j]["zona_k"]) for j in js)
-    filas.append((tr["evento"], tr["fecha"].replace(minute=0).strftime(TS), t, tr["fecha"].strftime(TS),
+    filas.append((tr["evento"], ts(tr["fecha"].replace(minute=0)), t, ts(tr["fecha"]),
                   len(js), "%.2f" % monto, tr["estado"]))
 escribir("ventas_por_hora_evento.csv",
          ["id_evento", "hora_venta", "id_transaccion", "fecha", "cantidad", "monto", "estado"], filas)
 
 # 7) entradas_por_cliente: "mis entradas" con el evento embebido (tipo UDT evento_resumen)
 def udt(ev):
-    return "{nombre: '%s', lugar: '%s', fecha_hora: '%s'}" % (ev["nombre"], ev["lugar"], ev["fh"].strftime(TS))
+    return "{nombre: '%s', lugar: '%s', fecha_hora: '%s'}" % (ev["nombre"], ev["lugar"], ts(ev["fh"]))
 escribir("entradas_por_cliente.csv",
          ["id_cliente", "fecha_compra", "id_entrada", "id_evento", "evento", "zona", "precio",
           "codigo_entrada", "estado"],
-         [(en["cliente"], en["fecha_compra"].strftime(TS), j, en["evento"], udt(EVENTOS[en["evento"]]),
+         [(en["cliente"], ts(en["fecha_compra"]), j, en["evento"], udt(EVENTOS[en["evento"]]),
            ZONA[en["zona_k"]][0], "%.2f" % precio(en["evento"], en["zona_k"]), en["codigo"], en["estado"])
           for j, en in ENTRADAS.items()])
 

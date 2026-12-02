@@ -46,7 +46,7 @@ x-cassandra: &cassandra
     MAX_HEAP_SIZE: 1G          # memoria limitada: la PC tiene 16 GB (Docker usa máx. 6 GB)
     HEAP_NEWSIZE: 200M
   healthcheck:
-    test: ["CMD-SHELL", "nodetool statusbinary | grep -q running"]   # listo = acepta clientes CQL
+    test: ["CMD-SHELL", "nodetool statusbinary | grep -qx running"]   # listo = acepta clientes CQL
     interval: 15s
     timeout: 15s
     retries: 20
