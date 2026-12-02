@@ -39,10 +39,16 @@ GRANT UPDATE (estado) ON eventope.entrada_digital TO rol_taquilla;
 GRANT SELECT ON ALL TABLES IN SCHEMA eventope TO rol_auditor;
 
 -- 3. USUARIOS (LOGIN) con límite de conexiones
-CREATE ROLE u_admin    LOGIN PASSWORD 'Adm#2026pe' CONNECTION LIMIT 5;
-CREATE ROLE u_organiza LOGIN PASSWORD 'Org#2026pe' CONNECTION LIMIT 10;
-CREATE ROLE u_puerta   LOGIN PASSWORD 'Pta#2026pe' CONNECTION LIMIT 20;
-CREATE ROLE u_auditor  LOGIN PASSWORD 'Aud#2026pe' CONNECTION LIMIT 3 VALID UNTIL '2027-06-30';
+-- Las contraseñas NO se guardan en el repositorio (igual que en Oracle, MongoDB y Cassandra):
+-- al ejecutar, reemplazar cada <PASSWORD_...> por la clave de laboratorio, solo en la pestaña de
+-- pgAdmin, SIN guardar el archivo. (PostgreSQL guarda solo el hash SCRAM-SHA-256, nunca la clave.)
+CREATE ROLE u_admin    LOGIN PASSWORD '<PASSWORD_U_ADMIN>'    CONNECTION LIMIT 5;
+CREATE ROLE u_organiza LOGIN PASSWORD '<PASSWORD_U_ORGANIZA>' CONNECTION LIMIT 10;
+CREATE ROLE u_puerta   LOGIN PASSWORD '<PASSWORD_U_PUERTA>'   CONNECTION LIMIT 20;
+CREATE ROLE u_auditor  LOGIN PASSWORD '<PASSWORD_U_AUDITOR>'  CONNECTION LIMIT 3 VALID UNTIL '2027-06-30';
+-- Cambio de clave de un usuario que ya existe (mismo cuidado: no guardar el archivo con la clave):
+--   ALTER ROLE u_auditor PASSWORD '<PASSWORD_U_AUDITOR>';
+-- u_auditor es el usuario de solo lectura con el que Spark (3.5 Hadoop) lee PostgreSQL por JDBC.
 
 -- 4. ASIGNACIÓN DE ROLES A USUARIOS
 GRANT rol_admin_app   TO u_admin;
