@@ -1,0 +1,94 @@
+# docker-compose.yml | EventoPe | Apache Cassandra 5.0.9 (2 nodos) + DbGate
+# Autor: Leo | Propósito: clúster de 2 nodos en un mismo data center (dc_lima), como la
+# guía S14 (red Docker compartida + DbGate), pero con 2 nodos para replicar con RF=2.
+#
+# | Contenedor | Puerto en la PC | Rol                                                     |
+# |------------|-----------------|---------------------------------------------------------|
+# | cass1      | 9042            | nodo 1 y "seed" (punto de contacto para unirse al anillo) |
+# | cass2      | 9043            | nodo 2 (se une al anillo después de que cass1 está listo) |
+# | dbgate     | 3000            | cliente gráfico web: http://localhost:3000              |
+#
+# Cambios sobre la configuración por defecto (líneas sed del "command"):
+#   - PasswordAuthenticator + CassandraAuthorizer: usuarios, contraseñas y permisos (script 5)
+#   - user_defined_functions_enabled: funciones/agregados propios (script 4)
+#   - auth_read_consistency_level: LOCAL_ONE -> el inicio de sesión lee las credenciales de
+#     1 sola réplica; así se puede entrar aunque un nodo esté caído (con 2 nodos, el valor
+#     por defecto LOCAL_QUORUM exige los 2 y nadie podría iniciar sesión)
+# Usuario inicial de Cassandra: cassandra / cassandra (por defecto; se desactiva en el script 5).
+#
+# USO (PowerShell, en la carpeta "3.4 Cassandra"):
+#   docker compose up -d          -> crea y arranca (la 1.a vez tarda ~2-3 min)
+#   docker compose ps             -> cass1 y cass2 deben decir "healthy"
+#   docker compose stop           -> apaga sin borrar datos (libera RAM)
+#   docker compose start          -> vuelve a encender
+#   docker compose down -v        -> BORRA todo (contenedores y datos). Solo para empezar de cero.
+#
+# Carpeta "3.4 Cassandra" montada en /scripts dentro de los nodos: así cqlsh ejecuta los
+# .cql del repo con:  docker exec -it cass1 cqlsh -u cassandra -p cassandra -f "/scripts/<archivo>"
+
+name: eventope_cassandra
+
+x-cassandra: &cassandra
+  image: cassandra:5.0.9
+  command: >
+    bash -c "sed -i
+    -e 's/^authenticator:.*/authenticator: PasswordAuthenticator/'
+    -e 's/^authorizer:.*/authorizer: CassandraAuthorizer/'
+    -e 's/^user_defined_functions_enabled:.*/user_defined_functions_enabled: true/'
+    -e 's/^# auth_read_consistency_level:.*/auth_read_consistency_level: LOCAL_ONE/'
+    /etc/cassandra/cassandra.yaml && exec docker-entrypoint.sh cassandra -f"
+  environment: &cass_env
+    CASSANDRA_CLUSTER_NAME: eventope_cluster
+    CASSANDRA_DC: dc_lima
+    CASSANDRA_RACK: rack1
+    CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+    CASSANDRA_SEEDS: cass1
+    MAX_HEAP_SIZE: 1G          # memoria limitada: la PC tiene 16 GB (Docker usa máx. 6 GB)
+    HEAP_NEWSIZE: 200M
+  healthcheck:
+    test: ["CMD-SHELL", "nodetool statusbinary | grep -q running"]   # listo = acepta clientes CQL
+    interval: 15s
+    timeout: 15s
+    retries: 20
+    start_period: 60s
+  networks: [eventope_cass_net]
+  volumes:
+    - ./:/scripts
+
+services:
+  cass1:
+    <<: *cassandra
+    container_name: cass1
+    hostname: cass1
+    ports: ["9042:9042"]
+    volumes:
+      - ./:/scripts
+      - cass1_data:/var/lib/cassandra
+
+  cass2:
+    <<: *cassandra
+    container_name: cass2
+    hostname: cass2
+    ports: ["9043:9042"]
+    volumes:
+      - ./:/scripts
+      - cass2_data:/var/lib/cassandra
+    depends_on:
+      cass1:
+        condition: service_healthy   # un nodo a la vez: cass2 se une cuando cass1 ya está listo
+
+  dbgate:
+    image: dbgate/dbgate:7.3.6
+    container_name: dbgate
+    ports: ["3000:3000"]
+    volumes:
+      - dbgate_data:/root/.dbgate
+    networks: [eventope_cass_net]
+
+networks:
+  eventope_cass_net:
+
+volumes:
+  cass1_data:
+  cass2_data:
+  dbgate_data:

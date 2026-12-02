@@ -1,0 +1,801 @@
+id_cliente,fecha_compra,id_entrada,id_evento,evento,zona,precio,codigo_entrada,estado
+8,2026-02-11 08:13:00-0500,1,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00001-C4CA42,USADA
+15,2026-03-20 08:26:00-0500,2,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00002-C81E72,USADA
+22,2026-04-26 08:39:00-0500,3,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00003-ECCBC8,USADA
+29,2026-06-02 08:52:00-0500,4,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00004-A87FF6,USADA
+36,2026-07-09 09:05:00-0500,5,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00005-E4DA3B,VALIDA
+43,2026-08-15 09:18:00-0500,6,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00006-167909,USADA
+50,2026-09-21 09:31:00-0500,7,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00007-8F14E4,USADA
+57,2026-10-28 09:44:00-0500,8,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00008-C9F0F8,USADA
+64,2026-01-18 09:57:00-0500,9,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00009-45C48C,USADA
+71,2026-02-24 10:10:00-0500,10,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00010-D3D944,VALIDA
+78,2026-04-02 10:23:00-0500,11,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00011-6512BD,USADA
+85,2026-05-09 10:36:00-0500,12,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00012-C20AD4,USADA
+92,2026-06-15 10:49:00-0500,13,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00013-C51CE4,VALIDA
+99,2026-07-22 11:02:00-0500,14,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00014-AAB323,USADA
+106,2026-08-28 11:15:00-0500,15,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00015-9BF31C,VALIDA
+113,2026-10-04 11:28:00-0500,16,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00016-C74D97,USADA
+120,2026-11-10 11:41:00-0500,17,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00017-70EFDF,USADA
+127,2026-01-31 11:54:00-0500,18,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00018-6F4922,USADA
+134,2026-03-09 12:07:00-0500,19,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00019-1F0E3D,USADA
+141,2026-04-15 12:20:00-0500,20,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00020-98F137,VALIDA
+148,2026-05-22 12:33:00-0500,21,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00021-3C59DC,USADA
+155,2026-06-28 12:46:00-0500,22,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00022-B6D767,USADA
+162,2026-08-04 12:59:00-0500,23,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00023-37693C,USADA
+169,2026-09-10 13:12:00-0500,24,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00024-1FF1DE,USADA
+176,2026-10-17 13:25:00-0500,25,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00025-8E296A,ANULADA
+183,2026-01-07 13:38:00-0500,26,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00026-4E732C,VALIDA
+190,2026-02-13 13:51:00-0500,27,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00027-02E74F,USADA
+197,2026-03-22 14:04:00-0500,28,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00028-33E75F,USADA
+204,2026-04-28 14:17:00-0500,29,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00029-6EA9AB,USADA
+211,2026-06-04 14:30:00-0500,30,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00030-34173C,VALIDA
+218,2026-07-11 14:43:00-0500,31,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00031-C16A53,USADA
+225,2026-08-17 14:56:00-0500,32,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00032-6364D3,USADA
+232,2026-09-23 15:09:00-0500,33,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00033-182BE0,USADA
+239,2026-10-30 15:22:00-0500,34,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00034-E36985,USADA
+246,2026-01-20 15:35:00-0500,35,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00035-1C383C,VALIDA
+253,2026-02-26 15:48:00-0500,36,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00036-19CA14,USADA
+260,2026-04-04 16:01:00-0500,37,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00037-A5BFC9,USADA
+267,2026-05-11 16:14:00-0500,38,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00038-A5771B,VALIDA
+274,2026-06-17 16:27:00-0500,39,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00039-D67D8A,VALIDA
+281,2026-07-24 16:40:00-0500,40,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00040-D64592,VALIDA
+288,2026-08-30 16:53:00-0500,41,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00041-3416A7,USADA
+295,2026-10-06 17:06:00-0500,42,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00042-A1D0C6,USADA
+302,2026-11-12 17:19:00-0500,43,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00043-17E621,USADA
+309,2026-02-02 17:32:00-0500,44,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00044-F71771,USADA
+316,2026-03-11 17:45:00-0500,45,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00045-6C8349,VALIDA
+323,2026-04-17 17:58:00-0500,46,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00046-D9D4F4,USADA
+330,2026-05-24 08:11:00-0500,47,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00047-67C6A1,USADA
+337,2026-06-30 08:24:00-0500,48,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00048-642E92,USADA
+344,2026-08-06 08:37:00-0500,49,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00049-F457C5,USADA
+351,2026-09-12 08:50:00-0500,50,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00050-C0C7C7,ANULADA
+358,2026-10-19 09:03:00-0500,51,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00051-283802,USADA
+365,2026-01-09 09:16:00-0500,52,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00052-9A1158,USADA
+372,2026-02-15 09:29:00-0500,53,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00053-D82C8D,VALIDA
+379,2026-03-24 09:42:00-0500,54,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00054-A684EC,USADA
+386,2026-04-30 09:55:00-0500,55,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00055-B53B3A,VALIDA
+393,2026-06-06 10:08:00-0500,56,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00056-9F6140,USADA
+400,2026-07-13 10:21:00-0500,57,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00057-72B32A,USADA
+407,2026-08-19 10:34:00-0500,58,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00058-66F041,USADA
+414,2026-09-25 10:47:00-0500,59,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00059-093F65,USADA
+421,2026-11-01 11:00:00-0500,60,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00060-072B03,VALIDA
+428,2026-01-22 11:13:00-0500,61,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00061-7F39F8,USADA
+435,2026-02-28 11:26:00-0500,62,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00062-44F683,USADA
+442,2026-04-06 11:39:00-0500,63,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00063-03AFDB,USADA
+449,2026-05-13 11:52:00-0500,64,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00064-EA5D2F,USADA
+456,2026-06-19 12:05:00-0500,65,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00065-FC490C,VALIDA
+463,2026-07-26 12:18:00-0500,66,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00066-3295C7,VALIDA
+470,2026-09-01 12:31:00-0500,67,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00067-735B90,USADA
+477,2026-10-08 12:44:00-0500,68,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00068-A3F390,USADA
+484,2026-11-14 12:57:00-0500,69,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00069-14BFA6,USADA
+491,2026-02-04 13:10:00-0500,70,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00070-7CBBC4,VALIDA
+498,2026-03-13 13:23:00-0500,71,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00071-E2C420,USADA
+5,2026-04-19 13:36:00-0500,72,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00072-32BB90,USADA
+12,2026-05-26 13:49:00-0500,73,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00073-D2DDEA,USADA
+19,2026-07-02 14:02:00-0500,74,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00074-AD61AB,USADA
+26,2026-08-08 14:15:00-0500,75,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00075-D09BF4,ANULADA
+33,2026-09-14 14:28:00-0500,76,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00076-FBD793,USADA
+40,2026-10-21 14:41:00-0500,77,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00077-28DD2C,USADA
+47,2026-01-11 14:54:00-0500,78,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00078-35F4A8,VALIDA
+54,2026-02-17 15:07:00-0500,79,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00079-D1FE17,VALIDA
+61,2026-03-26 15:20:00-0500,80,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00080-F033AB,VALIDA
+68,2026-05-02 15:33:00-0500,81,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",General,50.00,EVP-00081-43EC51,USADA
+75,2026-06-08 15:46:00-0500,82,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",Preferencial,108.00,EVP-00082-9778D5,USADA
+82,2026-07-15 15:59:00-0500,83,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",VIP,210.00,EVP-00083-FE9FC2,USADA
+89,2026-08-21 16:12:00-0500,84,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",General,80.00,EVP-00084-68D30A,USADA
+96,2026-09-27 16:25:00-0500,85,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",Preferencial,72.00,EVP-00085-3EF815,VALIDA
+103,2026-11-03 16:38:00-0500,86,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",VIP,150.00,EVP-00086-93DB85,USADA
+110,2026-01-24 16:51:00-0500,87,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",General,60.00,EVP-00087-C7E124,USADA
+117,2026-03-02 17:04:00-0500,88,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",Preferencial,126.00,EVP-00088-2A38A4,USADA
+124,2026-04-08 17:17:00-0500,89,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",VIP,240.00,EVP-00089-764796,USADA
+131,2026-05-15 17:30:00-0500,90,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",General,40.00,EVP-00090-861398,VALIDA
+138,2026-06-21 17:43:00-0500,91,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",Preferencial,90.00,EVP-00091-54229A,USADA
+145,2026-07-28 17:56:00-0500,92,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",VIP,180.00,EVP-00092-92CC22,USADA
+152,2026-09-03 08:09:00-0500,93,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",General,70.00,EVP-00093-98DCE8,VALIDA
+159,2026-10-10 08:22:00-0500,94,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",Preferencial,144.00,EVP-00094-F4B9EC,USADA
+166,2026-11-16 08:35:00-0500,95,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",VIP,120.00,EVP-00095-812B4B,VALIDA
+173,2026-02-06 08:48:00-0500,96,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",General,50.00,EVP-00096-26657D,USADA
+180,2026-03-15 09:01:00-0500,97,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",Preferencial,108.00,EVP-00097-E2EF52,USADA
+187,2026-04-21 09:14:00-0500,98,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",VIP,210.00,EVP-00098-ED3D2C,USADA
+194,2026-05-28 09:27:00-0500,99,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",General,80.00,EVP-00099-AC627A,USADA
+201,2026-07-04 09:40:00-0500,100,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",Preferencial,72.00,EVP-00100-F89913,ANULADA
+208,2026-08-10 09:53:00-0500,101,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",VIP,150.00,EVP-00101-38B3EF,USADA
+215,2026-09-16 10:06:00-0500,102,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",General,60.00,EVP-00102-EC8956,USADA
+222,2026-10-23 10:19:00-0500,103,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",Preferencial,126.00,EVP-00103-6974CE,USADA
+229,2026-01-13 10:32:00-0500,104,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",VIP,240.00,EVP-00104-C9E107,USADA
+236,2026-02-19 10:45:00-0500,105,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",General,40.00,EVP-00105-65B9EE,VALIDA
+243,2026-03-28 10:58:00-0500,106,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",Preferencial,90.00,EVP-00106-F0935E,VALIDA
+250,2026-05-04 11:11:00-0500,107,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",VIP,180.00,EVP-00107-A97DA6,USADA
+257,2026-06-10 11:24:00-0500,108,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",General,70.00,EVP-00108-A3C65C,USADA
+264,2026-07-17 11:37:00-0500,109,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",Preferencial,144.00,EVP-00109-2723D0,USADA
+271,2026-08-23 11:50:00-0500,110,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",VIP,120.00,EVP-00110-5F93F9,VALIDA
+278,2026-09-29 12:03:00-0500,111,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",General,50.00,EVP-00111-698D51,USADA
+285,2026-11-05 12:16:00-0500,112,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",Preferencial,108.00,EVP-00112-7F6FFA,USADA
+292,2026-01-26 12:29:00-0500,113,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",VIP,210.00,EVP-00113-73278A,USADA
+299,2026-03-04 12:42:00-0500,114,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",General,80.00,EVP-00114-5FD0B3,USADA
+306,2026-04-10 12:55:00-0500,115,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",Preferencial,72.00,EVP-00115-2B4492,VALIDA
+313,2026-05-17 13:08:00-0500,116,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",VIP,150.00,EVP-00116-C45147,USADA
+320,2026-06-23 13:21:00-0500,117,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",General,60.00,EVP-00117-EB160D,USADA
+327,2026-07-30 13:34:00-0500,118,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",Preferencial,126.00,EVP-00118-5EF059,VALIDA
+334,2026-09-05 13:47:00-0500,119,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",VIP,240.00,EVP-00119-07E1CD,VALIDA
+341,2026-10-12 14:00:00-0500,120,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",General,40.00,EVP-00120-DA4FB5,VALIDA
+348,2026-11-18 14:13:00-0500,121,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00121-4C56FF,USADA
+355,2026-02-08 14:26:00-0500,122,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00122-A0A080,USADA
+362,2026-03-17 14:39:00-0500,123,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00123-202CB9,USADA
+369,2026-04-23 14:52:00-0500,124,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00124-C8FFE9,USADA
+376,2026-05-30 15:05:00-0500,125,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00125-3DEF18,ANULADA
+383,2026-07-06 15:18:00-0500,126,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00126-069059,USADA
+390,2026-08-12 15:31:00-0500,127,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00127-EC5DEC,USADA
+397,2026-09-18 15:44:00-0500,128,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00128-76DC61,USADA
+404,2026-10-25 15:57:00-0500,129,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00129-D1F491,USADA
+411,2026-01-15 16:10:00-0500,130,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00130-9B8619,VALIDA
+418,2026-02-21 16:23:00-0500,131,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00131-1AFA34,USADA
+425,2026-03-30 16:36:00-0500,132,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00132-65DED5,USADA
+432,2026-05-06 16:49:00-0500,133,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00133-9FC3D7,VALIDA
+439,2026-06-12 17:02:00-0500,134,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00134-02522A,USADA
+446,2026-07-19 17:15:00-0500,135,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00135-7F1DE2,VALIDA
+453,2026-08-25 17:28:00-0500,136,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00136-42A0E1,USADA
+460,2026-10-01 17:41:00-0500,137,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00137-3988C7,USADA
+467,2026-11-07 17:54:00-0500,138,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00138-013D40,USADA
+474,2026-01-28 08:07:00-0500,139,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00139-E00DA0,USADA
+481,2026-03-06 08:20:00-0500,140,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00140-138597,VALIDA
+488,2026-04-12 08:33:00-0500,141,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00141-0F28B5,USADA
+495,2026-05-19 08:46:00-0500,142,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00142-A8BAA5,USADA
+2,2026-06-25 08:59:00-0500,143,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00143-903CE9,USADA
+9,2026-08-01 09:12:00-0500,144,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00144-0A09C8,USADA
+16,2026-09-07 09:25:00-0500,145,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00145-2B24D4,VALIDA
+23,2026-10-14 09:38:00-0500,146,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00146-A5E001,VALIDA
+30,2026-11-20 09:51:00-0500,147,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00147-8D5E95,USADA
+37,2026-02-10 10:04:00-0500,148,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00148-47D1E9,USADA
+44,2026-03-19 10:17:00-0500,149,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00149-F22170,USADA
+51,2026-04-25 10:30:00-0500,150,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00150-7EF605,ANULADA
+58,2026-06-01 10:43:00-0500,151,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00151-A8F15E,USADA
+65,2026-07-08 10:56:00-0500,152,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00152-37A749,USADA
+72,2026-08-14 11:09:00-0500,153,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00153-B3E3E3,USADA
+79,2026-09-20 11:22:00-0500,154,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00154-1D7F7A,USADA
+86,2026-10-27 11:35:00-0500,155,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00155-2A79EA,VALIDA
+93,2026-01-17 11:48:00-0500,156,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00156-1C9AC0,USADA
+100,2026-02-23 12:01:00-0500,157,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00157-6C4B76,USADA
+107,2026-04-01 12:14:00-0500,158,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00158-064096,VALIDA
+114,2026-05-08 12:27:00-0500,159,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00159-140F69,VALIDA
+121,2026-06-14 12:40:00-0500,160,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00160-B73CE3,VALIDA
+128,2026-07-21 12:53:00-0500,161,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00161-BD4C9A,USADA
+135,2026-08-27 13:06:00-0500,162,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00162-82AA4B,USADA
+142,2026-10-03 13:19:00-0500,163,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00163-0777D5,USADA
+149,2026-11-09 13:32:00-0500,164,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00164-FA7CDF,USADA
+156,2026-01-30 13:45:00-0500,165,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00165-976652,VALIDA
+163,2026-03-08 13:58:00-0500,166,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00166-7E7757,USADA
+170,2026-04-14 14:11:00-0500,167,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00167-5878A7,USADA
+177,2026-05-21 14:24:00-0500,168,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00168-006F52,USADA
+184,2026-06-27 14:37:00-0500,169,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00169-363663,USADA
+191,2026-08-03 14:50:00-0500,170,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00170-149E96,VALIDA
+198,2026-09-09 15:03:00-0500,171,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00171-A4A042,USADA
+205,2026-10-16 15:16:00-0500,172,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00172-1FF8A7,USADA
+212,2026-01-06 15:29:00-0500,173,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00173-F7E6C8,VALIDA
+219,2026-02-12 15:42:00-0500,174,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00174-BF8229,USADA
+226,2026-03-21 15:55:00-0500,175,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00175-821612,ANULADA
+233,2026-04-27 16:08:00-0500,176,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00176-38AF86,USADA
+240,2026-06-03 16:21:00-0500,177,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00177-96DA2F,USADA
+247,2026-07-10 16:34:00-0500,178,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00178-8F8551,USADA
+254,2026-08-16 16:47:00-0500,179,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00179-8F5329,USADA
+261,2026-09-22 17:00:00-0500,180,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00180-045117,VALIDA
+268,2026-10-29 17:13:00-0500,181,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00181-FC2213,USADA
+275,2026-01-19 17:26:00-0500,182,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00182-4C5BDE,USADA
+282,2026-02-25 17:39:00-0500,183,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00183-CEDEBB,USADA
+289,2026-04-03 17:52:00-0500,184,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00184-6CDD60,USADA
+296,2026-05-10 08:05:00-0500,185,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00185-EECCA5,VALIDA
+303,2026-06-16 08:18:00-0500,186,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00186-9872ED,VALIDA
+310,2026-07-23 08:31:00-0500,187,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00187-31FEFC,USADA
+317,2026-08-29 08:44:00-0500,188,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00188-9DCB88,USADA
+324,2026-10-05 08:57:00-0500,189,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00189-A2557A,USADA
+331,2026-11-11 09:10:00-0500,190,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00190-CFECDB,VALIDA
+338,2026-02-01 09:23:00-0500,191,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00191-0AA188,USADA
+345,2026-03-10 09:36:00-0500,192,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00192-58A2FC,USADA
+352,2026-04-16 09:49:00-0500,193,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00193-BD686F,USADA
+359,2026-05-23 10:02:00-0500,194,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00194-A597E5,USADA
+366,2026-06-29 10:15:00-0500,195,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00195-0336DC,VALIDA
+373,2026-08-05 10:28:00-0500,196,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00196-084B6F,USADA
+380,2026-09-11 10:41:00-0500,197,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00197-85D8CE,USADA
+387,2026-10-18 10:54:00-0500,198,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00198-0E6597,VALIDA
+394,2026-01-08 11:07:00-0500,199,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00199-84D9EE,VALIDA
+401,2026-02-14 11:20:00-0500,200,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00200-3644A6,ANULADA
+408,2026-03-23 11:33:00-0500,201,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",General,50.00,EVP-00201-757B50,USADA
+415,2026-04-29 11:46:00-0500,202,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",Preferencial,108.00,EVP-00202-854D6F,USADA
+422,2026-06-05 11:59:00-0500,203,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",VIP,210.00,EVP-00203-E2C0BE,USADA
+429,2026-07-12 12:12:00-0500,204,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",General,80.00,EVP-00204-274AD4,USADA
+436,2026-08-18 12:25:00-0500,205,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",Preferencial,72.00,EVP-00205-EAE27D,VALIDA
+443,2026-09-24 12:38:00-0500,206,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",VIP,150.00,EVP-00206-7EABE3,USADA
+450,2026-10-31 12:51:00-0500,207,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",General,60.00,EVP-00207-69ADC1,USADA
+457,2026-01-21 13:04:00-0500,208,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",Preferencial,126.00,EVP-00208-091D58,USADA
+464,2026-02-27 13:17:00-0500,209,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",VIP,240.00,EVP-00209-B1D10E,USADA
+471,2026-04-05 13:30:00-0500,210,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",General,40.00,EVP-00210-6F3EF7,VALIDA
+478,2026-05-12 13:43:00-0500,211,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",Preferencial,90.00,EVP-00211-EB1637,USADA
+485,2026-06-18 13:56:00-0500,212,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",VIP,180.00,EVP-00212-1534B7,USADA
+492,2026-07-25 14:09:00-0500,213,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",General,70.00,EVP-00213-979D47,VALIDA
+499,2026-08-31 14:22:00-0500,214,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",Preferencial,144.00,EVP-00214-CA46C1,USADA
+6,2026-10-07 14:35:00-0500,215,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",VIP,120.00,EVP-00215-3B8A61,VALIDA
+13,2026-11-13 14:48:00-0500,216,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",General,50.00,EVP-00216-45FBC6,USADA
+20,2026-02-03 15:01:00-0500,217,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",Preferencial,108.00,EVP-00217-63DC7E,USADA
+27,2026-03-12 15:14:00-0500,218,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",VIP,210.00,EVP-00218-E96ED4,USADA
+34,2026-04-18 15:27:00-0500,219,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",General,80.00,EVP-00219-C0E190,USADA
+41,2026-05-25 15:40:00-0500,220,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",Preferencial,72.00,EVP-00220-EC8CE6,VALIDA
+48,2026-07-01 15:53:00-0500,221,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",VIP,150.00,EVP-00221-060AD9,USADA
+55,2026-08-07 16:06:00-0500,222,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",General,60.00,EVP-00222-BCBE33,USADA
+62,2026-09-13 16:19:00-0500,223,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",Preferencial,126.00,EVP-00223-115F89,USADA
+69,2026-10-20 16:32:00-0500,224,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",VIP,240.00,EVP-00224-13FE9D,USADA
+76,2026-01-10 16:45:00-0500,225,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",General,40.00,EVP-00225-D1C38A,ANULADA
+83,2026-02-16 16:58:00-0500,226,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",Preferencial,90.00,EVP-00226-9CFDF1,VALIDA
+90,2026-03-25 17:11:00-0500,227,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",VIP,180.00,EVP-00227-705F21,USADA
+97,2026-05-01 17:24:00-0500,228,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",General,70.00,EVP-00228-74DB12,USADA
+104,2026-06-07 17:37:00-0500,229,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",Preferencial,144.00,EVP-00229-57AEEE,USADA
+111,2026-07-14 17:50:00-0500,230,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",VIP,120.00,EVP-00230-6DA900,VALIDA
+118,2026-08-20 08:03:00-0500,231,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",General,50.00,EVP-00231-9B04D1,USADA
+125,2026-09-26 08:16:00-0500,232,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",Preferencial,108.00,EVP-00232-BE83AB,USADA
+132,2026-11-02 08:29:00-0500,233,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",VIP,210.00,EVP-00233-E16542,USADA
+139,2026-01-23 08:42:00-0500,234,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",General,80.00,EVP-00234-289DFF,USADA
+146,2026-03-01 08:55:00-0500,235,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",Preferencial,72.00,EVP-00235-577EF1,VALIDA
+153,2026-04-07 09:08:00-0500,236,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",VIP,150.00,EVP-00236-01161A,USADA
+160,2026-05-14 09:21:00-0500,237,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",General,60.00,EVP-00237-539FD5,USADA
+167,2026-06-20 09:34:00-0500,238,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",Preferencial,126.00,EVP-00238-AC1DD2,VALIDA
+174,2026-07-27 09:47:00-0500,239,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",VIP,240.00,EVP-00239-555D67,VALIDA
+181,2026-09-02 10:00:00-0500,240,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",General,40.00,EVP-00240-335F53,VALIDA
+188,2026-10-09 10:13:00-0500,241,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00241-F340F1,USADA
+195,2026-11-15 10:26:00-0500,242,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00242-E4A622,USADA
+202,2026-02-05 10:39:00-0500,243,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00243-CB70AB,USADA
+209,2026-03-14 10:52:00-0500,244,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00244-918890,USADA
+216,2026-04-20 11:05:00-0500,245,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00245-0266E3,VALIDA
+223,2026-05-27 11:18:00-0500,246,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00246-38DB3A,USADA
+230,2026-07-03 11:31:00-0500,247,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00247-3CEC07,USADA
+237,2026-08-09 11:44:00-0500,248,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00248-621BF6,USADA
+244,2026-09-15 11:57:00-0500,249,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00249-077E29,USADA
+251,2026-10-22 12:10:00-0500,250,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00250-6C9882,ANULADA
+258,2026-01-12 12:23:00-0500,251,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00251-19F3CD,USADA
+265,2026-02-18 12:36:00-0500,252,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00252-03C6B0,USADA
+272,2026-03-27 12:49:00-0500,253,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00253-C24CD7,VALIDA
+279,2026-05-03 13:02:00-0500,254,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00254-C52F1B,USADA
+286,2026-06-09 13:15:00-0500,255,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00255-FE131D,VALIDA
+293,2026-07-16 13:28:00-0500,256,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00256-F71849,USADA
+300,2026-08-22 13:41:00-0500,257,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00257-D96409,USADA
+307,2026-09-28 13:54:00-0500,258,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00258-502E4A,USADA
+314,2026-11-04 14:07:00-0500,259,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00259-CFA086,USADA
+321,2026-01-25 14:20:00-0500,260,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00260-A4F236,VALIDA
+328,2026-03-03 14:33:00-0500,261,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00261-B1A59B,USADA
+335,2026-04-09 14:46:00-0500,262,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00262-36660E,USADA
+342,2026-05-16 14:59:00-0500,263,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00263-8C19F5,USADA
+349,2026-06-22 15:12:00-0500,264,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00264-D6BAF6,USADA
+356,2026-07-29 15:25:00-0500,265,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00265-E56954,VALIDA
+363,2026-09-04 15:38:00-0500,266,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00266-F76640,VALIDA
+370,2026-10-11 15:51:00-0500,267,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00267-EDA80A,USADA
+377,2026-11-17 16:04:00-0500,268,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00268-8F121C,USADA
+384,2026-02-07 16:17:00-0500,269,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00269-06138B,USADA
+391,2026-03-16 16:30:00-0500,270,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00270-390597,VALIDA
+398,2026-04-22 16:43:00-0500,271,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00271-7F100B,USADA
+405,2026-05-29 16:56:00-0500,272,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00272-7A614F,USADA
+412,2026-07-05 17:09:00-0500,273,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00273-4734BA,USADA
+419,2026-08-11 17:22:00-0500,274,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00274-D947BF,USADA
+426,2026-09-17 17:35:00-0500,275,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00275-63923F,ANULADA
+433,2026-10-24 17:48:00-0500,276,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00276-DB8E1A,USADA
+440,2026-01-14 08:01:00-0500,277,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00277-20F075,USADA
+447,2026-02-20 08:14:00-0500,278,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00278-07CDFD,VALIDA
+454,2026-03-29 08:27:00-0500,279,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00279-D39577,VALIDA
+461,2026-05-05 08:40:00-0500,280,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00280-92C8C9,VALIDA
+468,2026-06-11 08:53:00-0500,281,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00281-E3796A,USADA
+475,2026-07-18 09:06:00-0500,282,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00282-6A9AED,USADA
+482,2026-08-24 09:19:00-0500,283,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00283-0F49C8,USADA
+489,2026-09-30 09:32:00-0500,284,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00284-46BA9F,USADA
+496,2026-11-06 09:45:00-0500,285,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00285-0E0193,VALIDA
+3,2026-01-27 09:58:00-0500,286,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00286-16A5CD,USADA
+10,2026-03-05 10:11:00-0500,287,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00287-918317,USADA
+17,2026-04-11 10:24:00-0500,288,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00288-48AEDB,USADA
+24,2026-05-18 10:37:00-0500,289,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00289-839AB4,USADA
+31,2026-06-24 10:50:00-0500,290,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00290-F90F2A,VALIDA
+38,2026-07-31 11:03:00-0500,291,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00291-9C838D,USADA
+45,2026-09-06 11:16:00-0500,292,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00292-170000,USADA
+52,2026-10-13 11:29:00-0500,293,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00293-53C3BC,VALIDA
+59,2026-11-19 11:42:00-0500,294,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00294-688396,USADA
+66,2026-02-09 11:55:00-0500,295,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00295-49182F,VALIDA
+73,2026-03-18 12:08:00-0500,296,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00296-D296C1,USADA
+80,2026-04-24 12:21:00-0500,297,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00297-9FD818,USADA
+87,2026-05-31 12:34:00-0500,298,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00298-26E359,USADA
+94,2026-07-07 12:47:00-0500,299,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00299-EF0D39,USADA
+101,2026-08-13 13:00:00-0500,300,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00300-94F6D7,ANULADA
+108,2026-09-19 13:13:00-0500,301,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00301-34ED06,USADA
+115,2026-10-26 13:26:00-0500,302,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00302-577BCC,USADA
+122,2026-01-16 13:39:00-0500,303,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00303-11B984,USADA
+129,2026-02-22 13:52:00-0500,304,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00304-37BC2F,USADA
+136,2026-03-31 14:05:00-0500,305,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00305-496E05,VALIDA
+143,2026-05-07 14:18:00-0500,306,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00306-B2EB73,VALIDA
+150,2026-06-13 14:31:00-0500,307,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00307-8E98D8,USADA
+157,2026-07-20 14:44:00-0500,308,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00308-A8C88A,USADA
+164,2026-08-26 14:57:00-0500,309,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00309-EDDEA8,USADA
+171,2026-10-02 15:10:00-0500,310,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00310-06EB61,VALIDA
+178,2026-11-08 15:23:00-0500,311,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00311-9DFCD5,USADA
+185,2026-01-29 15:36:00-0500,312,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00312-950A41,USADA
+192,2026-03-07 15:49:00-0500,313,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00313-158F30,USADA
+199,2026-04-13 16:02:00-0500,314,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00314-758874,USADA
+206,2026-05-20 16:15:00-0500,315,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00315-AD13A2,VALIDA
+213,2026-06-26 16:28:00-0500,316,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00316-3FE94A,USADA
+220,2026-08-02 16:41:00-0500,317,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00317-5B8ADD,USADA
+227,2026-09-08 16:54:00-0500,318,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00318-432ACA,VALIDA
+234,2026-10-15 17:07:00-0500,319,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00319-8D3BBA,VALIDA
+241,2026-01-05 17:20:00-0500,320,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00320-320722,VALIDA
+248,2026-02-11 17:33:00-0500,321,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",General,50.00,EVP-00321-CAF1A3,USADA
+255,2026-03-20 17:46:00-0500,322,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",Preferencial,108.00,EVP-00322-5737C6,USADA
+262,2026-04-26 17:59:00-0500,323,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",VIP,210.00,EVP-00323-BC6DC4,USADA
+269,2026-06-02 08:12:00-0500,324,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",General,80.00,EVP-00324-F2FC99,USADA
+276,2026-07-09 08:25:00-0500,325,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",Preferencial,72.00,EVP-00325-89F0FD,ANULADA
+283,2026-08-15 08:38:00-0500,326,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",VIP,150.00,EVP-00326-A66658,USADA
+290,2026-09-21 08:51:00-0500,327,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",General,60.00,EVP-00327-B83AAC,USADA
+297,2026-10-28 09:04:00-0500,328,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",Preferencial,126.00,EVP-00328-CD0069,USADA
+304,2026-01-18 09:17:00-0500,329,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",VIP,240.00,EVP-00329-6FAA80,USADA
+311,2026-02-24 09:30:00-0500,330,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",General,40.00,EVP-00330-FE73F6,VALIDA
+318,2026-04-02 09:43:00-0500,331,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",Preferencial,90.00,EVP-00331-6DA37D,USADA
+325,2026-05-09 09:56:00-0500,332,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",VIP,180.00,EVP-00332-C042F4,USADA
+332,2026-06-15 10:09:00-0500,333,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",General,70.00,EVP-00333-310DCB,VALIDA
+339,2026-07-22 10:22:00-0500,334,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",Preferencial,144.00,EVP-00334-2F2B26,USADA
+346,2026-08-28 10:35:00-0500,335,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",VIP,120.00,EVP-00335-F9B902,VALIDA
+353,2026-10-04 10:48:00-0500,336,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",General,50.00,EVP-00336-685545,USADA
+360,2026-11-10 11:01:00-0500,337,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",Preferencial,108.00,EVP-00337-357A6F,USADA
+367,2026-01-31 11:14:00-0500,338,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",VIP,210.00,EVP-00338-819F46,USADA
+374,2026-03-09 11:27:00-0500,339,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",General,80.00,EVP-00339-040259,USADA
+381,2026-04-15 11:40:00-0500,340,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",Preferencial,72.00,EVP-00340-40008B,VALIDA
+388,2026-05-22 11:53:00-0500,341,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",VIP,150.00,EVP-00341-3DD48A,USADA
+395,2026-06-28 12:06:00-0500,342,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",General,60.00,EVP-00342-58238E,USADA
+402,2026-08-04 12:19:00-0500,343,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",Preferencial,126.00,EVP-00343-3AD7C2,USADA
+409,2026-09-10 12:32:00-0500,344,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",VIP,240.00,EVP-00344-B3967A,USADA
+416,2026-10-17 12:45:00-0500,345,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",General,40.00,EVP-00345-D81F9C,VALIDA
+423,2026-01-07 12:58:00-0500,346,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",Preferencial,90.00,EVP-00346-13F989,VALIDA
+430,2026-02-13 13:11:00-0500,347,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",VIP,180.00,EVP-00347-C5FF25,USADA
+437,2026-03-22 13:24:00-0500,348,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",General,70.00,EVP-00348-01386B,USADA
+444,2026-04-28 13:37:00-0500,349,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",Preferencial,144.00,EVP-00349-0BB4AE,USADA
+451,2026-06-04 13:50:00-0500,350,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",VIP,120.00,EVP-00350-9DE6D1,ANULADA
+458,2026-07-11 14:03:00-0500,351,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",General,50.00,EVP-00351-EFE937,USADA
+465,2026-08-17 14:16:00-0500,352,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",Preferencial,108.00,EVP-00352-371BCE,USADA
+472,2026-09-23 14:29:00-0500,353,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",VIP,210.00,EVP-00353-138BB0,USADA
+479,2026-10-30 14:42:00-0500,354,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",General,80.00,EVP-00354-8DD48D,USADA
+486,2026-01-20 14:55:00-0500,355,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",Preferencial,72.00,EVP-00355-82CEC9,VALIDA
+493,2026-02-26 15:08:00-0500,356,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",VIP,150.00,EVP-00356-6C524F,USADA
+500,2026-04-04 15:21:00-0500,357,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",General,60.00,EVP-00357-FB7B9F,USADA
+7,2026-05-11 15:34:00-0500,358,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",Preferencial,126.00,EVP-00358-AA942A,VALIDA
+14,2026-06-17 15:47:00-0500,359,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",VIP,240.00,EVP-00359-C058F5,VALIDA
+21,2026-07-24 16:00:00-0500,360,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",General,40.00,EVP-00360-E7B24B,VALIDA
+28,2026-08-30 16:13:00-0500,361,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00361-52720E,USADA
+35,2026-10-06 16:26:00-0500,362,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00362-C3E878,USADA
+42,2026-11-12 16:39:00-0500,363,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00363-004114,USADA
+49,2026-02-02 16:52:00-0500,364,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00364-BAC916,USADA
+56,2026-03-11 17:05:00-0500,365,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00365-9BE40C,VALIDA
+63,2026-04-17 17:18:00-0500,366,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00366-5EF698,USADA
+70,2026-05-24 17:31:00-0500,367,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00367-05049E,USADA
+77,2026-06-30 17:44:00-0500,368,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00368-CF004F,USADA
+84,2026-08-06 17:57:00-0500,369,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00369-0C74B7,USADA
+91,2026-09-12 08:10:00-0500,370,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00370-D709F3,VALIDA
+98,2026-10-19 08:23:00-0500,371,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00371-41F1F1,USADA
+105,2026-01-09 08:36:00-0500,372,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00372-24B16F,USADA
+112,2026-02-15 08:49:00-0500,373,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00373-FFD52F,VALIDA
+119,2026-03-24 09:02:00-0500,374,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00374-AD972F,USADA
+126,2026-04-30 09:15:00-0500,375,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00375-F61D69,ANULADA
+133,2026-06-06 09:28:00-0500,376,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00376-142949,USADA
+140,2026-07-13 09:41:00-0500,377,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00377-D34AB1,USADA
+147,2026-08-19 09:54:00-0500,378,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00378-8BF121,USADA
+154,2026-09-25 10:07:00-0500,379,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00379-A02FFD,USADA
+161,2026-11-01 10:20:00-0500,380,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00380-BCA82E,VALIDA
+168,2026-01-22 10:33:00-0500,381,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00381-00EC53,USADA
+175,2026-02-28 10:46:00-0500,382,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00382-4F6FFE,USADA
+182,2026-04-06 10:59:00-0500,383,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00383-BEED13,USADA
+189,2026-05-13 11:12:00-0500,384,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00384-0584CE,USADA
+196,2026-06-19 11:25:00-0500,385,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00385-DC912A,VALIDA
+203,2026-07-26 11:38:00-0500,386,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00386-39461A,VALIDA
+210,2026-09-01 11:51:00-0500,387,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00387-8EFB10,USADA
+217,2026-10-08 12:04:00-0500,388,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00388-D9FC5B,USADA
+224,2026-11-14 12:17:00-0500,389,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00389-C86A7E,USADA
+231,2026-02-04 12:30:00-0500,390,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00390-A01A03,VALIDA
+238,2026-03-13 12:43:00-0500,391,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00391-5A4B25,USADA
+245,2026-04-19 12:56:00-0500,392,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00392-F73B76,USADA
+252,2026-05-26 13:09:00-0500,393,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00393-70C639,USADA
+259,2026-07-02 13:22:00-0500,394,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00394-28F0B8,USADA
+266,2026-08-08 13:35:00-0500,395,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00395-154384,VALIDA
+273,2026-09-14 13:48:00-0500,396,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00396-F8C1F2,USADA
+280,2026-10-21 14:01:00-0500,397,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00397-E46DE7,USADA
+287,2026-01-11 14:14:00-0500,398,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00398-B7B16E,VALIDA
+294,2026-02-17 14:27:00-0500,399,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00399-352FE2,VALIDA
+301,2026-03-26 14:40:00-0500,400,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00400-18D804,ANULADA
+308,2026-05-02 14:53:00-0500,401,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00401-816B11,USADA
+315,2026-06-08 15:06:00-0500,402,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00402-69CB3E,USADA
+322,2026-07-15 15:19:00-0500,403,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00403-BBF94B,USADA
+329,2026-08-21 15:32:00-0500,404,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00404-4F4ADC,USADA
+336,2026-09-27 15:45:00-0500,405,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00405-BBCBFF,VALIDA
+343,2026-11-03 15:58:00-0500,406,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00406-8CB22B,USADA
+350,2026-01-24 16:11:00-0500,407,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00407-F4F6DC,USADA
+357,2026-03-02 16:24:00-0500,408,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00408-0D0FD7,USADA
+364,2026-04-08 16:37:00-0500,409,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00409-A96B65,USADA
+371,2026-05-15 16:50:00-0500,410,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00410-1068C6,VALIDA
+378,2026-06-21 17:03:00-0500,411,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00411-17D63B,USADA
+385,2026-07-28 17:16:00-0500,412,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00412-B9228E,USADA
+392,2026-09-03 17:29:00-0500,413,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00413-0DEB1C,VALIDA
+399,2026-10-10 17:42:00-0500,414,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00414-66808E,USADA
+406,2026-11-16 17:55:00-0500,415,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00415-42E7AA,VALIDA
+413,2026-02-06 08:08:00-0500,416,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00416-8FE009,USADA
+420,2026-03-15 08:21:00-0500,417,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00417-41AE36,USADA
+427,2026-04-21 08:34:00-0500,418,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00418-D1F255,USADA
+434,2026-05-28 08:47:00-0500,419,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00419-7EACB5,USADA
+441,2026-07-04 09:00:00-0500,420,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00420-B6F047,VALIDA
+448,2026-08-10 09:13:00-0500,421,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00421-E0C641,USADA
+455,2026-09-16 09:26:00-0500,422,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00422-F85454,USADA
+462,2026-10-23 09:39:00-0500,423,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00423-FAA9AF,USADA
+469,2026-01-13 09:52:00-0500,424,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00424-3C7781,USADA
+476,2026-02-19 10:05:00-0500,425,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00425-25B282,ANULADA
+483,2026-03-28 10:18:00-0500,426,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00426-6ECBDD,VALIDA
+490,2026-05-04 10:31:00-0500,427,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00427-189977,USADA
+497,2026-06-10 10:44:00-0500,428,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00428-8D7D8E,USADA
+4,2026-07-17 10:57:00-0500,429,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00429-75FC09,USADA
+11,2026-08-23 11:10:00-0500,430,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00430-F74909,VALIDA
+18,2026-09-29 11:23:00-0500,431,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00431-663682,USADA
+25,2026-11-05 11:36:00-0500,432,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00432-248E84,USADA
+32,2026-01-26 11:49:00-0500,433,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00433-019D38,USADA
+39,2026-03-04 12:02:00-0500,434,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00434-A49E94,USADA
+46,2026-04-10 12:15:00-0500,435,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00435-DDB306,VALIDA
+53,2026-05-17 12:28:00-0500,436,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00436-2421FC,USADA
+60,2026-06-23 12:41:00-0500,437,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00437-FCCB60,USADA
+67,2026-07-30 12:54:00-0500,438,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00438-1651CF,VALIDA
+74,2026-09-05 13:07:00-0500,439,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00439-EED5AF,VALIDA
+81,2026-10-12 13:20:00-0500,440,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00440-A8ABB4,VALIDA
+88,2026-11-18 13:33:00-0500,441,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",General,50.00,EVP-00441-15D4E8,USADA
+95,2026-02-08 13:46:00-0500,442,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",Preferencial,108.00,EVP-00442-C203D8,USADA
+102,2026-03-17 13:59:00-0500,443,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",VIP,210.00,EVP-00443-13F3CF,USADA
+109,2026-04-23 14:12:00-0500,444,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",General,80.00,EVP-00444-550A14,USADA
+116,2026-05-30 14:25:00-0500,445,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",Preferencial,72.00,EVP-00445-67F7FB,VALIDA
+123,2026-07-06 14:38:00-0500,446,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",VIP,150.00,EVP-00446-1A5B1E,USADA
+130,2026-08-12 14:51:00-0500,447,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",General,60.00,EVP-00447-9A9687,USADA
+137,2026-09-18 15:04:00-0500,448,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",Preferencial,126.00,EVP-00448-9B70E8,USADA
+144,2026-10-25 15:17:00-0500,449,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",VIP,240.00,EVP-00449-D61E4B,USADA
+151,2026-01-15 15:30:00-0500,450,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",General,40.00,EVP-00450-F5F859,ANULADA
+158,2026-02-21 15:43:00-0500,451,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",Preferencial,90.00,EVP-00451-941E1A,USADA
+165,2026-03-30 15:56:00-0500,452,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",VIP,180.00,EVP-00452-9431C8,USADA
+172,2026-05-06 16:09:00-0500,453,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",General,70.00,EVP-00453-49AE49,VALIDA
+179,2026-06-12 16:22:00-0500,454,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",Preferencial,144.00,EVP-00454-E44FEA,USADA
+186,2026-07-19 16:35:00-0500,455,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",VIP,120.00,EVP-00455-821FA7,VALIDA
+193,2026-08-25 16:48:00-0500,456,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",General,50.00,EVP-00456-250CF8,USADA
+200,2026-10-01 17:01:00-0500,457,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",Preferencial,108.00,EVP-00457-42998C,USADA
+207,2026-11-07 17:14:00-0500,458,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",VIP,210.00,EVP-00458-D07E70,USADA
+214,2026-01-28 17:27:00-0500,459,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",General,80.00,EVP-00459-7FE1F8,USADA
+221,2026-03-06 17:40:00-0500,460,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",Preferencial,72.00,EVP-00460-98B297,VALIDA
+228,2026-04-12 17:53:00-0500,461,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",VIP,150.00,EVP-00461-0353AB,USADA
+235,2026-05-19 08:06:00-0500,462,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",General,60.00,EVP-00462-51D92B,USADA
+242,2026-06-25 08:19:00-0500,463,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",Preferencial,126.00,EVP-00463-428FCA,USADA
+249,2026-08-01 08:32:00-0500,464,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",VIP,240.00,EVP-00464-F1B6F2,USADA
+256,2026-09-07 08:45:00-0500,465,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",General,40.00,EVP-00465-68CE19,VALIDA
+263,2026-10-14 08:58:00-0500,466,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",Preferencial,90.00,EVP-00466-E836D8,VALIDA
+270,2026-11-20 09:11:00-0500,467,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",VIP,180.00,EVP-00467-AB817C,USADA
+277,2026-02-10 09:24:00-0500,468,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",General,70.00,EVP-00468-877A9B,USADA
+284,2026-03-19 09:37:00-0500,469,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",Preferencial,144.00,EVP-00469-DC6A64,USADA
+291,2026-04-25 09:50:00-0500,470,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",VIP,120.00,EVP-00470-263373,VALIDA
+298,2026-06-01 10:03:00-0500,471,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",General,50.00,EVP-00471-8E6B42,USADA
+305,2026-07-08 10:16:00-0500,472,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",Preferencial,108.00,EVP-00472-EF575E,USADA
+312,2026-08-14 10:29:00-0500,473,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",VIP,210.00,EVP-00473-2050E0,USADA
+319,2026-09-20 10:42:00-0500,474,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",General,80.00,EVP-00474-25DDC0,USADA
+326,2026-10-27 10:55:00-0500,475,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",Preferencial,72.00,EVP-00475-5EF0B4,ANULADA
+333,2026-01-17 11:08:00-0500,476,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",VIP,150.00,EVP-00476-598B3E,USADA
+340,2026-02-23 11:21:00-0500,477,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",General,60.00,EVP-00477-74071A,USADA
+347,2026-04-01 11:34:00-0500,478,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",Preferencial,126.00,EVP-00478-CFEE39,VALIDA
+354,2026-05-08 11:47:00-0500,479,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",VIP,240.00,EVP-00479-D18F65,VALIDA
+361,2026-06-14 12:00:00-0500,480,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",General,40.00,EVP-00480-6EA2EF,VALIDA
+368,2026-07-21 12:13:00-0500,481,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00481-9461CC,USADA
+375,2026-08-27 12:26:00-0500,482,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00482-F770B6,USADA
+382,2026-10-03 12:39:00-0500,483,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00483-E1E32E,USADA
+389,2026-11-09 12:52:00-0500,484,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00484-EBA0DC,USADA
+396,2026-01-30 13:05:00-0500,485,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00485-218A0A,VALIDA
+403,2026-03-08 13:18:00-0500,486,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00486-7D04BB,USADA
+410,2026-04-14 13:31:00-0500,487,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00487-A516A8,USADA
+417,2026-05-21 13:44:00-0500,488,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00488-C3C59E,USADA
+424,2026-06-27 13:57:00-0500,489,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00489-854D9F,USADA
+431,2026-08-03 14:10:00-0500,490,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00490-C41000,VALIDA
+438,2026-09-09 14:23:00-0500,491,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00491-559CB9,USADA
+445,2026-10-16 14:36:00-0500,492,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00492-55A7CF,USADA
+452,2026-01-06 14:49:00-0500,493,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00493-2F5570,VALIDA
+459,2026-02-12 15:02:00-0500,494,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00494-1BE3BC,USADA
+466,2026-03-21 15:15:00-0500,495,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00495-350510,VALIDA
+473,2026-04-27 15:28:00-0500,496,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00496-B534BA,USADA
+480,2026-06-03 15:41:00-0500,497,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00497-7380AD,USADA
+487,2026-07-10 15:54:00-0500,498,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00498-05F971,USADA
+494,2026-08-16 16:07:00-0500,499,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00499-3CF166,USADA
+1,2026-09-22 16:20:00-0500,500,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00500-CEE631,ANULADA
+8,2026-10-29 16:33:00-0500,501,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00501-5B69B9,USADA
+15,2026-01-19 16:46:00-0500,502,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00502-B5B41F,USADA
+22,2026-02-25 16:59:00-0500,503,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00503-285E19,USADA
+29,2026-04-03 17:12:00-0500,504,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00504-B337E8,USADA
+36,2026-05-10 17:25:00-0500,505,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00505-E8C065,VALIDA
+43,2026-06-16 17:38:00-0500,506,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00506-FF4D5F,VALIDA
+50,2026-07-23 17:51:00-0500,507,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00507-2D6CC4,USADA
+57,2026-08-29 08:04:00-0500,508,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00508-389BC7,USADA
+64,2026-10-05 08:17:00-0500,509,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00509-E2230B,USADA
+71,2026-11-11 08:30:00-0500,510,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00510-087408,VALIDA
+78,2026-02-01 08:43:00-0500,511,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00511-A76088,USADA
+85,2026-03-10 08:56:00-0500,512,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00512-10A7CD,USADA
+92,2026-04-16 09:09:00-0500,513,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00513-3DC487,USADA
+99,2026-05-23 09:22:00-0500,514,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00514-59B90E,USADA
+106,2026-06-29 09:35:00-0500,515,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00515-2B8A61,VALIDA
+113,2026-08-05 09:48:00-0500,516,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00516-F3F27A,USADA
+120,2026-09-11 10:01:00-0500,517,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00517-38913E,USADA
+127,2026-10-18 10:14:00-0500,518,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00518-EBD962,VALIDA
+134,2026-01-08 10:27:00-0500,519,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00519-63538F,VALIDA
+141,2026-02-14 10:40:00-0500,520,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00520-CF6735,VALIDA
+148,2026-03-23 10:53:00-0500,521,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00521-07563A,USADA
+155,2026-04-29 11:06:00-0500,522,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00522-53FDE9,USADA
+162,2026-06-05 11:19:00-0500,523,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00523-2BB232,USADA
+169,2026-07-12 11:32:00-0500,524,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00524-BA2FD3,USADA
+176,2026-08-18 11:45:00-0500,525,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00525-69421F,ANULADA
+183,2026-09-24 11:58:00-0500,526,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00526-85422A,USADA
+190,2026-10-31 12:11:00-0500,527,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00527-13F320,USADA
+197,2026-01-21 12:24:00-0500,528,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00528-F4BE00,USADA
+204,2026-02-27 12:37:00-0500,529,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00529-37F0E8,USADA
+211,2026-04-05 12:50:00-0500,530,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00530-D64A34,VALIDA
+218,2026-05-12 13:03:00-0500,531,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00531-0FCBC6,USADA
+225,2026-06-18 13:16:00-0500,532,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00532-298F95,USADA
+232,2026-07-25 13:29:00-0500,533,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00533-DF877F,VALIDA
+239,2026-08-31 13:42:00-0500,534,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00534-C39986,USADA
+246,2026-10-07 13:55:00-0500,535,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00535-33E807,VALIDA
+253,2026-11-13 14:08:00-0500,536,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00536-65658F,USADA
+260,2026-02-03 14:21:00-0500,537,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00537-5EA164,USADA
+267,2026-03-12 14:34:00-0500,538,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00538-7BCDF7,USADA
+274,2026-04-18 14:47:00-0500,539,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00539-573703,USADA
+281,2026-05-25 15:00:00-0500,540,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00540-9B72E3,VALIDA
+288,2026-07-01 15:13:00-0500,541,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00541-16C222,USADA
+295,2026-08-07 15:26:00-0500,542,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00542-7DCD34,USADA
+302,2026-09-13 15:39:00-0500,543,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00543-814481,USADA
+309,2026-10-20 15:52:00-0500,544,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00544-97E852,USADA
+316,2026-01-10 16:05:00-0500,545,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00545-647BBA,VALIDA
+323,2026-02-16 16:18:00-0500,546,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00546-ED265B,VALIDA
+330,2026-03-25 16:31:00-0500,547,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00547-C75B6F,USADA
+337,2026-05-01 16:44:00-0500,548,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00548-8D3420,USADA
+344,2026-06-07 16:57:00-0500,549,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00549-CCB1D4,USADA
+351,2026-07-14 17:10:00-0500,550,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00550-01F78B,ANULADA
+358,2026-08-20 17:23:00-0500,551,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00551-7F24D2,USADA
+365,2026-09-26 17:36:00-0500,552,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00552-94C7BB,USADA
+372,2026-11-02 17:49:00-0500,553,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00553-F38762,USADA
+379,2026-01-23 08:02:00-0500,554,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00554-5E3881,USADA
+386,2026-03-01 08:15:00-0500,555,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00555-15DE21,VALIDA
+393,2026-04-07 08:28:00-0500,556,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00556-11B921,USADA
+400,2026-05-14 08:41:00-0500,557,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00557-6E2713,USADA
+407,2026-06-20 08:54:00-0500,558,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00558-1BB91F,VALIDA
+414,2026-07-27 09:07:00-0500,559,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00559-3A0772,VALIDA
+421,2026-09-02 09:20:00-0500,560,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00560-A9A665,VALIDA
+428,2026-10-09 09:33:00-0500,561,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",General,50.00,EVP-00561-58AE74,USADA
+435,2026-11-15 09:46:00-0500,562,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",Preferencial,108.00,EVP-00562-4E4B5F,USADA
+442,2026-02-05 09:59:00-0500,563,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",VIP,210.00,EVP-00563-8EEFCF,USADA
+449,2026-03-14 10:12:00-0500,564,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",General,80.00,EVP-00564-1728EF,USADA
+456,2026-04-20 10:25:00-0500,565,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",Preferencial,72.00,EVP-00565-CBCB58,VALIDA
+463,2026-05-27 10:38:00-0500,566,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",VIP,150.00,EVP-00566-DB85E2,USADA
+470,2026-07-03 10:51:00-0500,567,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",General,60.00,EVP-00567-99C5E0,USADA
+477,2026-08-09 11:04:00-0500,568,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",Preferencial,126.00,EVP-00568-DD4585,USADA
+484,2026-09-15 11:17:00-0500,569,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",VIP,240.00,EVP-00569-8B16EB,USADA
+491,2026-10-22 11:30:00-0500,570,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",General,40.00,EVP-00570-A86C45,VALIDA
+498,2026-01-12 11:43:00-0500,571,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",Preferencial,90.00,EVP-00571-C9892A,USADA
+5,2026-02-18 11:56:00-0500,572,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",VIP,180.00,EVP-00572-E6B4B2,USADA
+12,2026-03-27 12:09:00-0500,573,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",General,70.00,EVP-00573-E5F6AD,VALIDA
+19,2026-05-03 12:22:00-0500,574,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",Preferencial,144.00,EVP-00574-F0E52B,USADA
+26,2026-06-09 12:35:00-0500,575,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",VIP,120.00,EVP-00575-FFEABD,ANULADA
+33,2026-07-16 12:48:00-0500,576,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",General,50.00,EVP-00576-A7AEED,USADA
+40,2026-08-22 13:01:00-0500,577,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",Preferencial,108.00,EVP-00577-FDE926,USADA
+47,2026-09-28 13:14:00-0500,578,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",VIP,210.00,EVP-00578-A8849B,USADA
+54,2026-11-04 13:27:00-0500,579,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",General,80.00,EVP-00579-258BE1,USADA
+61,2026-01-25 13:40:00-0500,580,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",Preferencial,72.00,EVP-00580-069D3B,VALIDA
+68,2026-03-03 13:53:00-0500,581,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",VIP,150.00,EVP-00581-C6E19E,USADA
+75,2026-04-09 14:06:00-0500,582,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",General,60.00,EVP-00582-46922A,USADA
+82,2026-05-16 14:19:00-0500,583,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",Preferencial,126.00,EVP-00583-9AD6AA,USADA
+89,2026-06-22 14:32:00-0500,584,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",VIP,240.00,EVP-00584-F5DEAE,USADA
+96,2026-07-29 14:45:00-0500,585,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",General,40.00,EVP-00585-A9A1D5,VALIDA
+103,2026-09-04 14:58:00-0500,586,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",Preferencial,90.00,EVP-00586-605FF7,VALIDA
+110,2026-10-11 15:11:00-0500,587,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",VIP,180.00,EVP-00587-766EBC,USADA
+117,2026-11-17 15:24:00-0500,588,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",General,70.00,EVP-00588-DACA41,USADA
+124,2026-02-07 15:37:00-0500,589,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",Preferencial,144.00,EVP-00589-30BB38,USADA
+131,2026-03-16 15:50:00-0500,590,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",VIP,120.00,EVP-00590-08B255,VALIDA
+138,2026-04-22 16:03:00-0500,591,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",General,50.00,EVP-00591-349389,USADA
+145,2026-05-29 16:16:00-0500,592,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",Preferencial,108.00,EVP-00592-DBE272,USADA
+152,2026-07-05 16:29:00-0500,593,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",VIP,210.00,EVP-00593-ACC3E0,USADA
+159,2026-08-11 16:42:00-0500,594,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",General,80.00,EVP-00594-076A0C,USADA
+166,2026-09-17 16:55:00-0500,595,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",Preferencial,72.00,EVP-00595-04ECB1,VALIDA
+173,2026-10-24 17:08:00-0500,596,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",VIP,150.00,EVP-00596-B2EEB7,USADA
+180,2026-01-14 17:21:00-0500,597,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",General,60.00,EVP-00597-08C543,USADA
+187,2026-02-20 17:34:00-0500,598,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",Preferencial,126.00,EVP-00598-6ACA97,VALIDA
+194,2026-03-29 17:47:00-0500,599,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",VIP,240.00,EVP-00599-3435C3,VALIDA
+201,2026-05-05 08:00:00-0500,600,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",General,40.00,EVP-00600-D490D7,ANULADA
+8,2026-02-11 08:13:00-0500,601,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00601-B2F627,USADA
+15,2026-03-20 08:26:00-0500,602,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00602-C3992E,USADA
+22,2026-04-26 08:39:00-0500,603,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00603-D86EA6,USADA
+29,2026-06-02 08:52:00-0500,604,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00604-9CF81D,USADA
+36,2026-07-09 09:05:00-0500,605,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00605-C361BC,VALIDA
+43,2026-08-15 09:18:00-0500,606,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00606-44C4C1,USADA
+50,2026-09-21 09:31:00-0500,607,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00607-DC82D6,USADA
+57,2026-10-28 09:44:00-0500,608,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00608-996A7F,USADA
+64,2026-01-18 09:57:00-0500,609,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00609-D7A728,USADA
+71,2026-02-24 10:10:00-0500,610,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00610-00AC8E,VALIDA
+78,2026-04-02 10:23:00-0500,611,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00611-8EBDA5,USADA
+85,2026-05-09 10:36:00-0500,612,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00612-F76A89,USADA
+92,2026-06-15 10:49:00-0500,613,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00613-F29C21,VALIDA
+99,2026-07-22 11:02:00-0500,614,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00614-851DDF,USADA
+106,2026-08-28 11:15:00-0500,615,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00615-58D4D1,VALIDA
+113,2026-10-04 11:28:00-0500,616,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00616-7750CA,USADA
+120,2026-11-10 11:41:00-0500,617,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00617-5D44EE,USADA
+127,2026-01-31 11:54:00-0500,618,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00618-EB6FDC,USADA
+134,2026-03-09 12:07:00-0500,619,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00619-CDC0D6,USADA
+141,2026-04-15 12:20:00-0500,620,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00620-B73DFE,VALIDA
+148,2026-05-22 12:33:00-0500,621,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00621-85FC37,USADA
+155,2026-06-28 12:46:00-0500,622,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00622-3871BD,USADA
+162,2026-08-04 12:59:00-0500,623,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00623-A733FA,USADA
+169,2026-09-10 13:12:00-0500,624,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00624-48AB2F,USADA
+176,2026-10-17 13:25:00-0500,625,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00625-233509,ANULADA
+183,2026-01-07 13:38:00-0500,626,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00626-45645A,VALIDA
+190,2026-02-13 13:51:00-0500,627,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00627-185C29,USADA
+197,2026-03-22 14:04:00-0500,628,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00628-42E77B,USADA
+204,2026-04-28 14:17:00-0500,629,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00629-051E4E,USADA
+211,2026-06-04 14:30:00-0500,630,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00630-9CC138,VALIDA
+218,2026-07-11 14:43:00-0500,631,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00631-B7BB35,USADA
+225,2026-08-17 14:56:00-0500,632,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00632-ABD815,USADA
+232,2026-09-23 15:09:00-0500,633,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00633-26DD0D,USADA
+239,2026-10-30 15:22:00-0500,634,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00634-6766AA,USADA
+246,2026-01-20 15:35:00-0500,635,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00635-6A10BB,VALIDA
+253,2026-02-26 15:48:00-0500,636,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00636-C5AB0B,USADA
+260,2026-04-04 16:01:00-0500,637,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00637-A53240,USADA
+267,2026-05-11 16:14:00-0500,638,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00638-4C27CE,VALIDA
+274,2026-06-17 16:27:00-0500,639,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00639-0F9661,VALIDA
+281,2026-07-24 16:40:00-0500,640,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00640-4FFCE0,VALIDA
+288,2026-08-30 16:53:00-0500,641,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00641-67E103,USADA
+295,2026-10-06 17:06:00-0500,642,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00642-291597,USADA
+302,2026-11-12 17:19:00-0500,643,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00643-9B698E,USADA
+309,2026-02-02 17:32:00-0500,644,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00644-8C7BBB,USADA
+316,2026-03-11 17:45:00-0500,645,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00645-5E9F92,VALIDA
+323,2026-04-17 17:58:00-0500,646,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00646-0FF39B,USADA
+330,2026-05-24 08:11:00-0500,647,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00647-303ED4,USADA
+337,2026-06-30 08:24:00-0500,648,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00648-443CB0,USADA
+344,2026-08-06 08:37:00-0500,649,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00649-55B37C,USADA
+351,2026-09-12 08:50:00-0500,650,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00650-884D24,ANULADA
+358,2026-10-19 09:03:00-0500,651,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00651-55743C,USADA
+365,2026-01-09 09:16:00-0500,652,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00652-30EF30,USADA
+372,2026-02-15 09:29:00-0500,653,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00653-EAAE33,VALIDA
+379,2026-03-24 09:42:00-0500,654,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00654-AB233B,USADA
+386,2026-04-30 09:55:00-0500,655,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00655-3D2D8C,VALIDA
+393,2026-06-06 10:08:00-0500,656,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00656-26408F,USADA
+400,2026-07-13 10:21:00-0500,657,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00657-B4288D,USADA
+407,2026-08-19 10:34:00-0500,658,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00658-2F37D1,USADA
+414,2026-09-25 10:47:00-0500,659,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00659-0FF803,USADA
+421,2026-11-01 11:00:00-0500,660,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00660-68264B,VALIDA
+428,2026-01-22 11:13:00-0500,661,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00661-3A066B,USADA
+435,2026-02-28 11:26:00-0500,662,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00662-BE3159,USADA
+442,2026-04-06 11:39:00-0500,663,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00663-875715,USADA
+449,2026-05-13 11:52:00-0500,664,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00664-2291D2,USADA
+456,2026-06-19 12:05:00-0500,665,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00665-841172,VALIDA
+463,2026-07-26 12:18:00-0500,666,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00666-FAE0B2,VALIDA
+470,2026-09-01 12:31:00-0500,667,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00667-B5DC4E,USADA
+477,2026-10-08 12:44:00-0500,668,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00668-192FC0,USADA
+484,2026-11-14 12:57:00-0500,669,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00669-5C0492,USADA
+491,2026-02-04 13:10:00-0500,670,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00670-17C276,VALIDA
+498,2026-03-13 13:23:00-0500,671,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00671-5DD9DB,USADA
+5,2026-04-19 13:36:00-0500,672,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00672-2DEA61,USADA
+12,2026-05-26 13:49:00-0500,673,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00673-9F396F,USADA
+19,2026-07-02 14:02:00-0500,674,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00674-0D7DE1,USADA
+26,2026-08-08 14:15:00-0500,675,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00675-8FECB2,ANULADA
+33,2026-09-14 14:28:00-0500,676,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00676-DC6A70,USADA
+40,2026-10-21 14:41:00-0500,677,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00677-71A3CB,USADA
+47,2026-01-11 14:54:00-0500,678,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00678-9FE859,VALIDA
+54,2026-02-17 15:07:00-0500,679,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00679-CA9C26,VALIDA
+61,2026-03-26 15:20:00-0500,680,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00680-FCCB3C,VALIDA
+68,2026-05-02 15:33:00-0500,681,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",General,50.00,EVP-00681-1595AF,USADA
+75,2026-06-08 15:46:00-0500,682,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",Preferencial,108.00,EVP-00682-08D986,USADA
+82,2026-07-15 15:59:00-0500,683,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",VIP,210.00,EVP-00683-246819,USADA
+89,2026-08-21 16:12:00-0500,684,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",General,80.00,EVP-00684-556F39,USADA
+96,2026-09-27 16:25:00-0500,685,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",Preferencial,72.00,EVP-00685-3328BD,VALIDA
+103,2026-11-03 16:38:00-0500,686,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",VIP,150.00,EVP-00686-109A0C,USADA
+110,2026-01-24 16:51:00-0500,687,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",General,60.00,EVP-00687-7F5D04,USADA
+117,2026-03-02 17:04:00-0500,688,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",Preferencial,126.00,EVP-00688-F79921,USADA
+124,2026-04-08 17:17:00-0500,689,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",VIP,240.00,EVP-00689-07A96B,USADA
+131,2026-05-15 17:30:00-0500,690,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",General,40.00,EVP-00690-C06D06,VALIDA
+138,2026-06-21 17:43:00-0500,691,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",Preferencial,90.00,EVP-00691-10A5AB,USADA
+145,2026-07-28 17:56:00-0500,692,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",VIP,180.00,EVP-00692-E555EB,USADA
+152,2026-09-03 08:09:00-0500,693,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",General,70.00,EVP-00693-53E3A7,VALIDA
+159,2026-10-10 08:22:00-0500,694,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",Preferencial,144.00,EVP-00694-548731,USADA
+166,2026-11-16 08:35:00-0500,695,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",VIP,120.00,EVP-00695-E4BB4C,VALIDA
+173,2026-02-06 08:48:00-0500,696,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",General,50.00,EVP-00696-0CB929,USADA
+180,2026-03-15 09:01:00-0500,697,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",Preferencial,108.00,EVP-00697-8A0E11,USADA
+187,2026-04-21 09:14:00-0500,698,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",VIP,210.00,EVP-00698-99BCFC,USADA
+194,2026-05-28 09:27:00-0500,699,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",General,80.00,EVP-00699-AFD483,USADA
+201,2026-07-04 09:40:00-0500,700,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",Preferencial,72.00,EVP-00700-E5841D,ANULADA
+208,2026-08-10 09:53:00-0500,701,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",VIP,150.00,EVP-00701-B4A528,USADA
+215,2026-09-16 10:06:00-0500,702,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",General,60.00,EVP-00702-B1EEC3,USADA
+222,2026-10-23 10:19:00-0500,703,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",Preferencial,126.00,EVP-00703-D6C651,USADA
+229,2026-01-13 10:32:00-0500,704,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",VIP,240.00,EVP-00704-F64EAC,USADA
+236,2026-02-19 10:45:00-0500,705,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",General,40.00,EVP-00705-4A47D2,VALIDA
+243,2026-03-28 10:58:00-0500,706,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",Preferencial,90.00,EVP-00706-9C82C7,VALIDA
+250,2026-05-04 11:11:00-0500,707,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",VIP,180.00,EVP-00707-500E75,USADA
+257,2026-06-10 11:24:00-0500,708,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",General,70.00,EVP-00708-AE0EB3,USADA
+264,2026-07-17 11:37:00-0500,709,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",Preferencial,144.00,EVP-00709-1ECFB4,USADA
+271,2026-08-23 11:50:00-0500,710,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",VIP,120.00,EVP-00710-E70611,VALIDA
+278,2026-09-29 12:03:00-0500,711,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",General,50.00,EVP-00711-608159,USADA
+285,2026-11-05 12:16:00-0500,712,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",Preferencial,108.00,EVP-00712-19BC91,USADA
+292,2026-01-26 12:29:00-0500,713,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",VIP,210.00,EVP-00713-07C580,USADA
+299,2026-03-04 12:42:00-0500,714,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",General,80.00,EVP-00714-D14220,USADA
+306,2026-04-10 12:55:00-0500,715,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",Preferencial,72.00,EVP-00715-8DF707,VALIDA
+313,2026-05-17 13:08:00-0500,716,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",VIP,150.00,EVP-00716-E7F8A7,USADA
+320,2026-06-23 13:21:00-0500,717,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",General,60.00,EVP-00717-788D98,USADA
+327,2026-07-30 13:34:00-0500,718,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",Preferencial,126.00,EVP-00718-50C3D7,VALIDA
+334,2026-09-05 13:47:00-0500,719,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",VIP,240.00,EVP-00719-2AFE45,VALIDA
+341,2026-10-12 14:00:00-0500,720,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",General,40.00,EVP-00720-5F2C22,VALIDA
+348,2026-11-18 14:13:00-0500,721,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",Preferencial,90.00,EVP-00721-ABA3B6,USADA
+355,2026-02-08 14:26:00-0500,722,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",VIP,180.00,EVP-00722-C8ED21,USADA
+362,2026-03-17 14:39:00-0500,723,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",General,70.00,EVP-00723-08419B,USADA
+369,2026-04-23 14:52:00-0500,724,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",Preferencial,144.00,EVP-00724-7F1171,USADA
+376,2026-05-30 15:05:00-0500,725,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",VIP,120.00,EVP-00725-82F2B3,ANULADA
+383,2026-07-06 15:18:00-0500,726,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",General,50.00,EVP-00726-0D3180,USADA
+390,2026-08-12 15:31:00-0500,727,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",Preferencial,108.00,EVP-00727-FB8970,USADA
+397,2026-09-18 15:44:00-0500,728,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",VIP,210.00,EVP-00728-D4C2E4,USADA
+404,2026-10-25 15:57:00-0500,729,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",General,80.00,EVP-00729-5751EC,USADA
+411,2026-01-15 16:10:00-0500,730,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",Preferencial,72.00,EVP-00730-D5CFEA,VALIDA
+418,2026-02-21 16:23:00-0500,731,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",VIP,150.00,EVP-00731-59C330,USADA
+425,2026-03-30 16:36:00-0500,732,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",General,60.00,EVP-00732-BA3866,USADA
+432,2026-05-06 16:49:00-0500,733,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",Preferencial,126.00,EVP-00733-6C2979,VALIDA
+439,2026-06-12 17:02:00-0500,734,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",VIP,240.00,EVP-00734-E995F9,USADA
+446,2026-07-19 17:15:00-0500,735,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",General,40.00,EVP-00735-6CD67D,VALIDA
+453,2026-08-25 17:28:00-0500,736,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",Preferencial,90.00,EVP-00736-6BC24F,USADA
+460,2026-10-01 17:41:00-0500,737,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",VIP,180.00,EVP-00737-A5CDD4,USADA
+467,2026-11-07 17:54:00-0500,738,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",General,70.00,EVP-00738-217EED,USADA
+474,2026-01-28 08:07:00-0500,739,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",Preferencial,144.00,EVP-00739-DF263D,USADA
+481,2026-03-06 08:20:00-0500,740,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",VIP,120.00,EVP-00740-EDFBE1,VALIDA
+488,2026-04-12 08:33:00-0500,741,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",General,50.00,EVP-00741-2E65F2,USADA
+495,2026-05-19 08:46:00-0500,742,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",Preferencial,108.00,EVP-00742-E94550,USADA
+2,2026-06-25 08:59:00-0500,743,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",VIP,210.00,EVP-00743-5C572E,USADA
+9,2026-08-01 09:12:00-0500,744,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",General,80.00,EVP-00744-0537FB,USADA
+16,2026-09-07 09:25:00-0500,745,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",Preferencial,72.00,EVP-00745-5F0F5E,VALIDA
+23,2026-10-14 09:38:00-0500,746,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",VIP,150.00,EVP-00746-185E65,VALIDA
+30,2026-11-20 09:51:00-0500,747,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",General,60.00,EVP-00747-8D317B,USADA
+37,2026-02-10 10:04:00-0500,748,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",Preferencial,126.00,EVP-00748-E49B8B,USADA
+44,2026-03-19 10:17:00-0500,749,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",VIP,240.00,EVP-00749-B056EB,USADA
+51,2026-04-25 10:30:00-0500,750,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",General,40.00,EVP-00750-B137FD,ANULADA
+58,2026-06-01 10:43:00-0500,751,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",Preferencial,90.00,EVP-00751-912D2B,USADA
+65,2026-07-08 10:56:00-0500,752,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",VIP,180.00,EVP-00752-A1D33D,USADA
+72,2026-08-14 11:09:00-0500,753,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",General,70.00,EVP-00753-6F2268,USADA
+79,2026-09-20 11:22:00-0500,754,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",Preferencial,144.00,EVP-00754-872488,USADA
+86,2026-10-27 11:35:00-0500,755,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",VIP,120.00,EVP-00755-CCB098,VALIDA
+93,2026-01-17 11:48:00-0500,756,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",General,50.00,EVP-00756-2823F4,USADA
+100,2026-02-23 12:01:00-0500,757,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",Preferencial,108.00,EVP-00757-470E7A,USADA
+107,2026-04-01 12:14:00-0500,758,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",VIP,210.00,EVP-00758-BF6276,VALIDA
+114,2026-05-08 12:27:00-0500,759,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",General,80.00,EVP-00759-FA14D4,VALIDA
+121,2026-06-14 12:40:00-0500,760,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",Preferencial,72.00,EVP-00760-2CA65F,VALIDA
+128,2026-07-21 12:53:00-0500,761,1,"{nombre: 'Concierto Edición 1', lugar: 'Estadio Nacional', fecha_hora: '2026-02-09 20:00:00-0500'}",VIP,150.00,EVP-00761-88AE63,USADA
+135,2026-08-27 13:06:00-0500,762,2,"{nombre: 'Obra De Teatro Edición 2', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-02-17 20:00:00-0500'}",General,60.00,EVP-00762-06997F,USADA
+142,2026-10-03 13:19:00-0500,763,3,"{nombre: 'Festival Edición 3', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-02-25 20:00:00-0500'}",Preferencial,126.00,EVP-00763-EEFC9E,USADA
+149,2026-11-09 13:32:00-0500,764,4,"{nombre: 'Danza Edición 4', lugar: 'Arena Perú', fecha_hora: '2026-03-05 20:00:00-0500'}",VIP,240.00,EVP-00764-5807A6,USADA
+156,2026-01-30 13:45:00-0500,765,5,"{nombre: 'Stand-Up Edición 5', lugar: 'Parque de la Exposición', fecha_hora: '2026-03-13 20:00:00-0500'}",General,40.00,EVP-00765-D840CC,VALIDA
+163,2026-03-08 13:58:00-0500,766,6,"{nombre: 'Feria Cultural Edición 6', lugar: 'Teatro Segura', fecha_hora: '2026-03-21 20:00:00-0500'}",Preferencial,90.00,EVP-00766-959A55,USADA
+170,2026-04-14 14:11:00-0500,767,7,"{nombre: 'Concierto Edición 7', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-03-29 20:00:00-0500'}",VIP,180.00,EVP-00767-F2201F,USADA
+177,2026-05-21 14:24:00-0500,768,8,"{nombre: 'Obra De Teatro Edición 8', lugar: 'Centro de Convenciones', fecha_hora: '2026-04-06 20:00:00-0500'}",General,70.00,EVP-00768-3A835D,USADA
+184,2026-06-27 14:37:00-0500,769,9,"{nombre: 'Festival Edición 9', lugar: 'Estadio Nacional', fecha_hora: '2026-04-14 20:00:00-0500'}",Preferencial,144.00,EVP-00769-288CC0,USADA
+191,2026-08-03 14:50:00-0500,770,10,"{nombre: 'Danza Edición 10', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-04-22 20:00:00-0500'}",VIP,120.00,EVP-00770-4EA06F,VALIDA
+198,2026-09-09 15:03:00-0500,771,11,"{nombre: 'Stand-Up Edición 11', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-04-30 20:00:00-0500'}",General,50.00,EVP-00771-B7EE6F,USADA
+205,2026-10-16 15:16:00-0500,772,12,"{nombre: 'Feria Cultural Edición 12', lugar: 'Arena Perú', fecha_hora: '2026-05-08 20:00:00-0500'}",Preferencial,108.00,EVP-00772-E57C6B,USADA
+212,2026-01-06 15:29:00-0500,773,13,"{nombre: 'Concierto Edición 13', lugar: 'Parque de la Exposición', fecha_hora: '2026-05-16 20:00:00-0500'}",VIP,210.00,EVP-00773-86B122,VALIDA
+219,2026-02-12 15:42:00-0500,774,14,"{nombre: 'Obra De Teatro Edición 14', lugar: 'Teatro Segura', fecha_hora: '2026-05-24 20:00:00-0500'}",General,80.00,EVP-00774-4E0928,USADA
+226,2026-03-21 15:55:00-0500,775,15,"{nombre: 'Festival Edición 15', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-06-01 20:00:00-0500'}",Preferencial,72.00,EVP-00775-C0F168,ANULADA
+233,2026-04-27 16:08:00-0500,776,16,"{nombre: 'Danza Edición 16', lugar: 'Centro de Convenciones', fecha_hora: '2026-06-09 20:00:00-0500'}",VIP,150.00,EVP-00776-8C6744,USADA
+240,2026-06-03 16:21:00-0500,777,17,"{nombre: 'Stand-Up Edición 17', lugar: 'Estadio Nacional', fecha_hora: '2026-06-17 20:00:00-0500'}",General,60.00,EVP-00777-F1C159,USADA
+247,2026-07-10 16:34:00-0500,778,18,"{nombre: 'Feria Cultural Edición 18', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-06-25 20:00:00-0500'}",Preferencial,126.00,EVP-00778-E07413,USADA
+254,2026-08-16 16:47:00-0500,779,19,"{nombre: 'Concierto Edición 19', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-07-03 20:00:00-0500'}",VIP,240.00,EVP-00779-67D96D,USADA
+261,2026-09-22 17:00:00-0500,780,20,"{nombre: 'Obra De Teatro Edición 20', lugar: 'Arena Perú', fecha_hora: '2026-07-11 20:00:00-0500'}",General,40.00,EVP-00780-A8E864,VALIDA
+268,2026-10-29 17:13:00-0500,781,21,"{nombre: 'Festival Edición 21', lugar: 'Parque de la Exposición', fecha_hora: '2026-07-19 20:00:00-0500'}",Preferencial,90.00,EVP-00781-7143D7,USADA
+275,2026-01-19 17:26:00-0500,782,22,"{nombre: 'Danza Edición 22', lugar: 'Teatro Segura', fecha_hora: '2026-07-27 20:00:00-0500'}",VIP,180.00,EVP-00782-72DA7F,USADA
+282,2026-02-25 17:39:00-0500,783,23,"{nombre: 'Stand-Up Edición 23', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-08-04 20:00:00-0500'}",General,70.00,EVP-00783-6E0721,USADA
+289,2026-04-03 17:52:00-0500,784,24,"{nombre: 'Feria Cultural Edición 24', lugar: 'Centro de Convenciones', fecha_hora: '2026-08-12 20:00:00-0500'}",Preferencial,144.00,EVP-00784-FC8001,USADA
+296,2026-05-10 08:05:00-0500,785,25,"{nombre: 'Concierto Edición 25', lugar: 'Estadio Nacional', fecha_hora: '2026-08-20 20:00:00-0500'}",VIP,120.00,EVP-00785-4B04A6,VALIDA
+303,2026-06-16 08:18:00-0500,786,26,"{nombre: 'Obra De Teatro Edición 26', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-08-28 20:00:00-0500'}",General,50.00,EVP-00786-61B4A6,VALIDA
+310,2026-07-23 08:31:00-0500,787,27,"{nombre: 'Festival Edición 27', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-09-05 20:00:00-0500'}",Preferencial,108.00,EVP-00787-3621F1,USADA
+317,2026-08-29 08:44:00-0500,788,28,"{nombre: 'Danza Edición 28', lugar: 'Arena Perú', fecha_hora: '2026-09-13 20:00:00-0500'}",VIP,210.00,EVP-00788-C15DA1,USADA
+324,2026-10-05 08:57:00-0500,789,29,"{nombre: 'Stand-Up Edición 29', lugar: 'Parque de la Exposición', fecha_hora: '2026-09-21 20:00:00-0500'}",General,80.00,EVP-00789-68053A,USADA
+331,2026-11-11 09:10:00-0500,790,30,"{nombre: 'Feria Cultural Edición 30', lugar: 'Teatro Segura', fecha_hora: '2026-09-29 20:00:00-0500'}",Preferencial,72.00,EVP-00790-2DACE7,VALIDA
+338,2026-02-01 09:23:00-0500,791,31,"{nombre: 'Concierto Edición 31', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-10-07 20:00:00-0500'}",VIP,150.00,EVP-00791-DF7F28,USADA
+345,2026-03-10 09:36:00-0500,792,32,"{nombre: 'Obra De Teatro Edición 32', lugar: 'Centro de Convenciones', fecha_hora: '2026-10-15 20:00:00-0500'}",General,60.00,EVP-00792-96EA64,USADA
+352,2026-04-16 09:49:00-0500,793,33,"{nombre: 'Festival Edición 33', lugar: 'Estadio Nacional', fecha_hora: '2026-10-23 20:00:00-0500'}",Preferencial,126.00,EVP-00793-DA8CE5,USADA
+359,2026-05-23 10:02:00-0500,794,34,"{nombre: 'Danza Edición 34', lugar: 'Teatro Municipal de Lima', fecha_hora: '2026-10-31 20:00:00-0500'}",VIP,240.00,EVP-00794-82489C,USADA
+366,2026-06-29 10:15:00-0500,795,35,"{nombre: 'Stand-Up Edición 35', lugar: 'Gran Teatro Nacional', fecha_hora: '2026-11-08 20:00:00-0500'}",General,40.00,EVP-00795-7C590F,VALIDA
+373,2026-08-05 10:28:00-0500,796,36,"{nombre: 'Feria Cultural Edición 36', lugar: 'Arena Perú', fecha_hora: '2026-11-16 20:00:00-0500'}",Preferencial,90.00,EVP-00796-35CF86,USADA
+380,2026-09-11 10:41:00-0500,797,37,"{nombre: 'Concierto Edición 37', lugar: 'Parque de la Exposición', fecha_hora: '2026-11-24 20:00:00-0500'}",VIP,180.00,EVP-00797-BEB22F,USADA
+387,2026-10-18 10:54:00-0500,798,38,"{nombre: 'Obra De Teatro Edición 38', lugar: 'Teatro Segura', fecha_hora: '2026-12-02 20:00:00-0500'}",General,70.00,EVP-00798-9E3CFC,VALIDA
+394,2026-01-08 11:07:00-0500,799,39,"{nombre: 'Festival Edición 39', lugar: 'Anfiteatro Costa Verde', fecha_hora: '2026-12-10 20:00:00-0500'}",Preferencial,144.00,EVP-00799-28267A,VALIDA
+401,2026-02-14 11:20:00-0500,800,40,"{nombre: 'Danza Edición 40', lugar: 'Centro de Convenciones', fecha_hora: '2026-12-18 20:00:00-0500'}",VIP,120.00,EVP-00800-7A5392,ANULADA
