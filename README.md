@@ -30,7 +30,7 @@ Diagramas: `2. Anexos/2.3 Diagramas/` (arquitectura con todos los nodos y diagra
 `DiagramaLogico.png` de cada motor.
 
 Informe final: `1. Informe_Base_Datos.docx` (editable) y `1. Informe_Base_Datos.pdf`.
-Presentación de la sustentación: `5. Presentacion_EventoPe.pptx` (con notas del expositor en cada diapositiva).
+Presentación de la sustentación: `5. Presentacion_EventoPe.pptx`.
 
 ## Estructura del repositorio
 
