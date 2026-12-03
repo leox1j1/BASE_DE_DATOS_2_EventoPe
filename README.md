@@ -35,7 +35,7 @@ Presentación de la sustentación: `5. Presentacion_EventoPe.pptx` (con notas de
 ## Estructura del repositorio
 
 ```
-2. Anexos/      2.2 Diccionario_datos.xlsx (35 entidades) · 2.3 Diagramas/ (PNG + SVG + generador)
+2. Anexos/      2.1 Project_Charter.docx · 2.2 Diccionario_datos.xlsx (35 entidades) · 2.3 Diagramas/ (PNG + SVG + generador)
 3. Scripts/     una carpeta por motor con: 1. Base_datos · 2. Tablas · 3. Indices · 4. Procedure_Functions ·
                 5. Usuario · 6. Data · 7. Backups_Restore · Fragmentacion/ · Replicacion/ · Scripts/ (consultas) ·
                 evidencias/ (capturas) · README.md (orden de ejecución y resultados reales)
